@@ -43,3 +43,10 @@ Resultado: aceito como veio — adicionada a regra de perguntar o aceite pelo
 sistema de perguntas do agente, com as três opções, detalhamento dos ajustes
 e atualização do resultado após a resposta. Previsto o uso do chat apenas se
 a ferramenta estiver indisponível ou não for permitida no modo atual.
+
+## 2026-12-03 — DaviAlencar2 — conversão da especificação para Markdown
+
+Prompt:
+> **transforme o pdf de especificacao em, um md**
+
+Resultado: aceito como veio.
