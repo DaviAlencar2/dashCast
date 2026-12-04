@@ -53,7 +53,7 @@ O checkout completo permite selecionar os commits do push ou pull request.
 Para funcionalidades e correções de comportamento, siga o ciclo:
 
 1. **Vermelho:** escreva primeiro um teste que expresse o requisito ou reproduza
-   o defeito. Execute-o e confirme que falha pelo motivo esperado.
+   o defeito. Execute-o e confirme que falha pelo motivo esperado (não existir código, na primeira vez).
 2. **Verde:** implemente o código necessário para fazer esse teste passar.
 3. **Refatoração:** melhore a implementação mantendo os testes verdes e execute
    os testes relacionados para procurar regressões.
@@ -117,6 +117,7 @@ Para funcionalidades e correções de comportamento, siga o ciclo:
   configuração exigir credenciais, use variáveis de ambiente, mantenha o
   arquivo real de segredos fora do Git e documente apenas valores fictícios
   em `.env.example`.
+- Sempre que terminar de entregar uma feature, algum pedido ou artefato, verifique o `docs/CHECKLIST.md` em busca de algum critério que possa ser atualizado.
 
 ## Planos e especificações
 
@@ -127,6 +128,7 @@ Para funcionalidades e correções de comportamento, siga o ciclo:
   simular decisões anteriores ou esconder diferenças em relação à entrega.
 - Use nomes descritivos, por exemplo `docs/2026-11-19-plano-inscricoes.md`.
   Não é necessário criar um plano para toda alteração pequena.
+- Utilize pastas para subdividir por user story os artefatos gerados, facilitando revisão.
 
 ## Registro de prompts
 
