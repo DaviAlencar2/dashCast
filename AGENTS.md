@@ -53,7 +53,7 @@ O checkout completo permite selecionar os commits do push ou pull request.
 Para funcionalidades e correções de comportamento, siga o ciclo:
 
 1. **Vermelho:** escreva primeiro um teste que expresse o requisito ou reproduza
-   o defeito. Execute-o e confirme que falha pelo motivo esperado.
+   o defeito. Execute-o e confirme que falha pelo motivo esperado (não existir código, na primeira vez).
 2. **Verde:** implemente o código necessário para fazer esse teste passar.
 3. **Refatoração:** melhore a implementação mantendo os testes verdes e execute
    os testes relacionados para procurar regressões.
@@ -117,6 +117,7 @@ Para funcionalidades e correções de comportamento, siga o ciclo:
   configuração exigir credenciais, use variáveis de ambiente, mantenha o
   arquivo real de segredos fora do Git e documente apenas valores fictícios
   em `.env.example`.
+- Sempre que terminar de entregar uma feature, algum pedido ou artefato, verifique o `docs/CHECKLIST.md` em busca de algum critério que possa ser atualizado.
 
 ## Planos e especificações
 
@@ -127,6 +128,7 @@ Para funcionalidades e correções de comportamento, siga o ciclo:
   simular decisões anteriores ou esconder diferenças em relação à entrega.
 - Use nomes descritivos, por exemplo `docs/2026-11-19-plano-inscricoes.md`.
   Não é necessário criar um plano para toda alteração pequena.
+- Utilize pastas para subdividir por user story os artefatos gerados, facilitando revisão.
 
 ## Registro de prompts
 
@@ -145,6 +147,9 @@ Para funcionalidades e correções de comportamento, siga o ciclo:
 - Registre a avaliação real: `aceito como veio`, `aceito com ajustes` ou
   `descartado`, explicando os ajustes quando houver. Enquanto o integrante não
   tiver revisado a saída, use `pendente de revisão`.
+- Não acrescente ao resultado em `PROMPTS.md` frases sobre o canal ou a
+  ferramenta pela qual o aceite foi informado. Registre a avaliação de forma
+  direta, sem explicar que veio de uma pergunta do agente ou do chat.
 - Não invente nomes, aceites, testes ou registros retroativos. Se nem o nome
   nem o nome de usuário estiverem disponíveis, registre `integrante não informado`
   para o responsável completar. Não altere a configuração Git para preencher
@@ -168,9 +173,17 @@ Resultado: <avaliação real e ajustes, se houver>
   entrada em `PROMPTS.md`, apresente o resultado e as validações realizadas e
   solicite a avaliação do integrante. Faça isso depois de preparar a entrega
   para revisão, sem usar o aceite como condição para começar o trabalho.
-- Use o sistema de perguntas do agente, quando disponível e permitido no modo
-  atual, como `request_user_input_async` ou `request_user_input`. Ofereça estas
-  três opções, sem selecionar ou submeter uma resposta pelo integrante:
+- Prefira uma pergunta nativamente bloqueante, quando disponível e permitida
+  no modo atual, como `request_user_input` quando oferecer esse comportamento.
+  Nesse caso, deixe a própria ferramenta aguardar a resposta do integrante.
+- Se não houver pergunta bloqueante disponível, use a pergunta normal do
+  agente, inclusive a assíncrona, como `request_user_input_async`, quando
+  disponível e permitida. Não simule bloqueio com `sleep`, polling, ciclos de
+  espera ou chamadas repetidas para manter a tarefa aberta. Após apresentar a
+  entrega e fazer a pergunta, conclua normalmente se não houver mais trabalho,
+  mesmo sem resposta, mantendo o registro como `pendente de revisão`.
+- Em qualquer modalidade, ofereça estas três opções, sem selecionar ou
+  submeter uma resposta pelo integrante:
   - `aceito como veio`;
   - `aceito com ajustes` — peça que o integrante indique os ajustes;
   - `descartado`.
