@@ -74,16 +74,22 @@ Como streamer, quero encerrar a sessão de transmissão ao vivo, para congelar o
 
 ## Divisão proposta
 
-Cada integrante assume a spec, a implementação e os testes das suas cinco histórias. A sequência abaixo permite desenvolver em paralelo e indica quando conferir o comportamento entre as entregas.
+A divisão segue a sugestão do Arthur. Davi assume o fluxo das mensagens no chat, do envio à exclusão. Arthur assume o ciclo da transmissão e as regras de moderação. Cada integrante responde pela spec, pela interface, pelas regras de negócio e pelos testes das suas cinco histórias. Os pontos são estimativas iniciais de esforço relativo para revisão após o detalhamento das specs.
 
-| Etapa | Davi Leite Alencar Bezerra | Arthur Felipe Araujo da Silva | Verificação em conjunto |
-| --- | --- | --- | --- |
-| 1 | US8 · Iniciar transmissão | US9 · Conceder e revogar moderação | Identificar o canal da sessão e verificar em qual canal a permissão vale. |
-| 2 | US1 · Enviar mensagem | US5 · Aplicar timeout e US6 · Configurar modo lento | Exercitar o envio permitido e cada impedimento no chat da mesma transmissão. |
-| 3 | US2 · Participar de chat restrito e US3 · Enviar super chat | US4 · Reportar mensagem e US7 · Excluir mensagem | Conferir o acesso por assinatura, a visibilidade do destaque, a chegada do reporte e a retirada da mensagem do feed. |
-| 4 | US10 · Encerrar transmissão | Revisar o fluxo de moderação com Davi | Encerrar uma live com conversa, verificar o bloqueio de novos envios e a preservação do histórico. |
+| Davi Leite Alencar Bezerra | Pontos | Arthur Felipe Araujo da Silva | Pontos |
+| --- | ---: | --- | ---: |
+| US1 · Enviar mensagem no chat | 8 | US5 · Aplicar timeout | 5 |
+| US2 · Participar de chat restrito | 5 | US6 · Configurar modo lento | 3 |
+| US3 · Enviar super chat | 3 | US8 · Iniciar transmissão | 5 |
+| US4 · Reportar mensagem ofensiva | 2 | US9 · Gerenciar moderadores | 3 |
+| US7 · Excluir mensagem inadequada | 2 | US10 · Encerrar transmissão | 4 |
+| **Total** | **20** | **Total** | **20** |
 
-Davi acompanha a transmissão da abertura ao arquivamento. Arthur acompanha as permissões e a atuação da moderação sobre o chat. Os dois ficam responsáveis por histórias com recusas explícitas. Nos testes de recusa, conferir a mensagem apresentada e que a operação recusada não alterou os dados.
+### Pontos de integração
+
+- **Envio e ciclo da live (US1, US8 e US10).** Combinar como o chat identifica a transmissão e consulta seu estado. Integrar a abertura da sala, o envio de mensagens durante a live e o bloqueio de novos envios após o encerramento, com preservação do histórico.
+- **Envio e restrições (US1, US5 e US6).** Combinar como o chat consulta o timeout ativo e o intervalo do modo lento. Validar juntos o envio permitido e as duas recusas, com uma mensagem compreensível ao espectador.
+- **Mensagens e permissões (US4, US7 e US9).** Combinar como o chat identifica os moderadores do canal. Validar a entrega do reporte à moderação e verificar que, após a revogação da permissão, o usuário perde a capacidade de excluir mensagens naquele canal.
 
 ## Documentos consultados
 
