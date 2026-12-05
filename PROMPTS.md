@@ -76,3 +76,12 @@ Prompt:
 
 Resultado: aceito como veio — adicionada a orientação em `AGENTS.md` e
 removida a frase sobre a origem do aceite na entrada do guia ZeeSpec.
+
+## 2026-12-04 — Arthur Araujo — visão conceitual do sistema
+
+Prompt:
+> altere para que fique apenas o conceito do sistema, especificadades devem vir das specs e USs, altere tanto no padrao quanto na resposta
+
+Resultado: aceito como veio — simplificados `docs/PADRAO-SDD.md` e
+`docs/SPEC-GERAL.md` para apresentar o conceito do sistema. Regras específicas,
+dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinentes.
