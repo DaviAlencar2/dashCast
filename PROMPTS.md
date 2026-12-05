@@ -44,6 +44,13 @@ sistema de perguntas do agente, com as três opções, detalhamento dos ajustes
 e atualização do resultado após a resposta. Previsto o uso do chat apenas se
 a ferramenta estiver indisponível ou não for permitida no modo atual.
 
+## 2026-12-03 — DaviAlencar2 — conversão da especificação para Markdown
+
+Prompt:
+> **transforme o pdf de especificacao em, um md**
+
+Resultado: aceito como veio.
+
 ## 2026-12-04 — Arthur Araujo — ajuda para preencher o padrão ZeeSpec
 
 Prompt (duas mensagens relevantes, transcritas integralmente):
@@ -85,3 +92,17 @@ Prompt:
 Resultado: aceito como veio — simplificados `docs/PADRAO-SDD.md` e
 `docs/SPEC-GERAL.md` para apresentar o conceito do sistema. Regras específicas,
 dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinentes.
+
+## 2026-12-05 — DaviAlencar2 — histórias de usuário e divisão proposta
+
+Prompt:
+> quero um novo documento com todas as us, ja exitse um deocumento com us mas ele nao tem todas as us te mfalhas nele analise tudo e crie um documento com todas as us e uma propotsa de diovisao e faça o commit e push
+
+Resultado: pendente de revisão.
+
+## 2026-12-05 — DaviAlencar2 — divisão de histórias conforme sugestão do Arthur
+
+Prompt:
+> pode refazer a divisao levando em conta o que arthur sugeriu
+
+Resultado: pendente de revisão.
