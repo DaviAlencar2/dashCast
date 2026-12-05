@@ -50,3 +50,45 @@ Prompt:
 > **transforme o pdf de especificacao em, um md**
 
 Resultado: aceito como veio.
+
+## 2026-12-04 — Arthur Araujo — ajuda para preencher o padrão ZeeSpec
+
+Prompt (duas mensagens relevantes, transcritas integralmente):
+> to tentando responder o zeespec padrao para o sistema com suas 60 perguntas mas algumas parecem muito abertas e dificeis de entender, passe por cada uma e de uma ideia geral do que querem responder, procure no site deles o maximo de esclarecimento possivell
+>
+> adicione essa ajuda no documento do padrao que defini no projeto
+
+Resultado: aceito como veio — ampliado `docs/PADRAO-SDD.md` com explicações
+das 60 perguntas, exemplos contextualizados no DashCast, orientações para
+registrar dúvidas e fontes oficiais consultadas. As interpretações e os exemplos
+foram separados das orientações do ZeeSpec e não constituem aprovação de novas
+regras. Preservados os enunciados, o link já acrescentado pelo integrante e a
+seção de especificação de feature; `docs/SPEC-GERAL.md` não foi alterado.
+
+## 2026-12-04 — Arthur Araujo — aceite sem espera artificial
+
+Prompt:
+> defina no agents md entao que use pergunta bloqueante onde houver disponivel, caso nao haja, faca a pergunta normal mas nao tente esperar a resposta do usuario gastando token, se acabar acabou
+
+Resultado: aceito como veio — atualizado `AGENTS.md` para preferir pergunta
+nativamente bloqueante quando disponível e permitida no modo atual. Na ausência
+dela, usar a pergunta normal ou assíncrona sem simular bloqueio com `sleep`,
+polling ou chamadas repetidas. Se não houver mais trabalho, concluir normalmente
+e manter o aceite pendente até a resposta real do integrante.
+
+## 2026-12-04 — Arthur Araujo — registro direto do aceite
+
+Prompt:
+> alem disso, nao quero no prompts md que voce diga que a resposta veio da pergunta no agent, nao gaste token com essa frase, especifique isso no agents
+
+Resultado: aceito como veio — adicionada a orientação em `AGENTS.md` e
+removida a frase sobre a origem do aceite na entrada do guia ZeeSpec.
+
+## 2026-12-04 — Arthur Araujo — visão conceitual do sistema
+
+Prompt:
+> altere para que fique apenas o conceito do sistema, especificadades devem vir das specs e USs, altere tanto no padrao quanto na resposta
+
+Resultado: aceito como veio — simplificados `docs/PADRAO-SDD.md` e
+`docs/SPEC-GERAL.md` para apresentar o conceito do sistema. Regras específicas,
+dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinentes.
