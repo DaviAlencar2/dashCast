@@ -92,3 +92,10 @@ Prompt:
 Resultado: aceito como veio — simplificados `docs/PADRAO-SDD.md` e
 `docs/SPEC-GERAL.md` para apresentar o conceito do sistema. Regras específicas,
 dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinentes.
+
+## 2026-12-05 — DaviAlencar2 — histórias de usuário e divisão proposta
+
+Prompt:
+> quero um novo documento com todas as us, ja exitse um deocumento com us mas ele nao tem todas as us te mfalhas nele analise tudo e crie um documento com todas as us e uma propotsa de diovisao e faça o commit e push
+
+Resultado: pendente de revisão.
