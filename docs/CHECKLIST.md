@@ -1,0 +1,460 @@
+# DashCast — Checklist de conclusão do projeto
+
+**Disciplina:** Rapid Application Development (RAD) — IFPB, 2026.2  
+**Entrega e apresentação:** 09/12/2026, às 14h40  
+**Repositório:** `DaviAlencar2/dashCast`  
+**Referência da avaliação:** commit `e46b3e9af2`, ramo `main`, em 04/12/2026 às 14h07.
+
+## Como utilizar
+
+- `[x]` **[Atendido]**: requisito considerado atendido na devolutiva de 04/12; deve ser preservado e revalidado na entrega.
+- `[ ]` **[Parcial]**: há evidência de atendimento incompleto ou insuficiente na devolutiva.
+- `[ ]` **[Pendente]**: requisito ainda não atendido ou ação necessária sem evidência de conclusão.
+- `[ ]` **[A verificar]**: confirmação necessária, resultado contraditório ou validação final ainda não realizada.
+- `[ ]` **[Condicional]**: depende da arquitetura ou da existência do recurso indicado.
+- `[ ]` **[Recomendação]**: melhoria ou prática recomendada, não obrigatória.
+
+Os rótulos são textuais para preservar a compatibilidade com checkboxes nativos do GitHub. Ao concluir um item, marque `[x]` e atualize seu rótulo. Não foram atribuídos percentuais individuais de conclusão sem evidência.
+
+O checklist combina a especificação do professor (§§4–14) e a devolutiva do DashCast (p. 1–7). Não representa uma nova auditoria do repositório. O objetivo é concluir as dez histórias, não apenas as cinco demonstradas.
+
+## 1. Critérios eliminatórios (§12)
+
+**Situação inicial:** Parcial: 1 | Pendente: 1 | A verificar: 2.
+
+Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
+
+- [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
+- [ ] **[Parcial]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior.
+- [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
+- [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
+
+**Atenção:** a devolutiva registra pipeline verde e commits de ambos os integrantes, mas não existe Compose no commit avaliado. Os 100% de cobertura referem-se ao esqueleto do Django, sem testes ou código de domínio, e não comprovam o atendimento do requisito final.
+
+## 2. Proposta e escopo (§4)
+
+**Situação inicial:** Atendido: 5 | Pendente: 2 | A verificar: 2.
+
+- [ ] **[A verificar]** Confirmar aprovação registrada da proposta até 16/11/2026, no documento submetido ao Classroom.
+- [x] **[Atendido]** Definir o sistema DashCast e os papéis Espectador, Moderador e Streamer.
+- [x] **[Atendido]** Definir dez histórias de usuário.
+- [x] **[Atendido]** Garantir pelo menos duas histórias por papel (Espectador: 4; Moderador: 3; Streamer: 3).
+- [x] **[Atendido]** Incluir pelo menos três histórias com critérios de recusa (a proposta tem quatro: US1, US2, US5 e US8).
+- [ ] **[A verificar]** Confirmar que a proposta contém nome, finalidade, descrição dos papéis, nomes completos, usuários GitHub e link do repositório, e que está acessível ao professor.
+- [x] **[Atendido]** Identificar os usuários GitHub de todos os integrantes.
+- [ ] **[Pendente]** Manter as dez histórias no formato papel, ação e objetivo, sem descrever funcionamento interno como história.
+- [ ] **[Pendente]** Garantir correspondência entre o sistema entregue e a proposta aprovada.
+
+## 3. Implementação das histórias de usuário
+
+**Situação inicial:** Pendente: 42.
+
+Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as histórias e as regras explicitadas na devolutiva; não determinam uma arquitetura específica.
+
+### US1 — Enviar mensagem no chat (Espectador)
+
+- [ ] **[Pendente]** Permitir enviar mensagens no chat de uma transmissão ao vivo.
+- [ ] **[Pendente]** Exibir as mensagens aos participantes, viabilizando interação em tempo real.
+- [ ] **[Pendente]** Implementar a regra de recusa por intervalo de slow mode ainda não cumprido.
+- [ ] **[Pendente]** Implementar a regra de recusa por timeout ativo.
+- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
+- [ ] **[Pendente]** Testar envio permitido, recusa por slow mode e recusa por timeout.
+
+### US2 — Participar de chat restrito (Espectador)
+
+- [ ] **[Pendente]** Permitir participação em chat configurado para apenas assinantes.
+- [ ] **[Pendente]** Representar e verificar assinatura ativa do espectador no canal.
+- [ ] **[Pendente]** Recusar envio no modo apenas assinantes sem assinatura ativa.
+- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
+- [ ] **[Pendente]** Testar envio por assinante autorizado e recusa de espectador sem assinatura ativa.
+
+### US3 — Enviar super chat (Espectador)
+
+- [ ] **[Pendente]** Permitir envio de mensagem destacada (super chat).
+- [ ] **[Pendente]** Exibir a mensagem destacada fixada no topo do chat durante a transmissão.
+- [ ] **[Pendente]** Testar o fluxo de envio e exibição do destaque.
+
+### US4 — Reportar mensagem ofensiva (Espectador)
+
+- [ ] **[Pendente]** Permitir reportar mensagem ofensiva à equipe de moderação.
+- [ ] **[Pendente]** Disponibilizar o reporte à equipe responsável pela moderação.
+- [ ] **[Pendente]** Testar o fluxo de reporte e sua disponibilização à moderação.
+
+### US5 — Aplicar timeout (Moderador)
+
+- [ ] **[Pendente]** Permitir silenciar temporariamente um espectador do chat.
+- [ ] **[Pendente]** Impedir que o espectador envie mensagens enquanto o timeout estiver ativo.
+- [ ] **[Pendente]** Recusar timeout cujo alvo seja o streamer do canal.
+- [ ] **[Pendente]** Recusar timeout cujo alvo seja outro moderador do canal.
+- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
+- [ ] **[Pendente]** Testar aplicação válida, recusa contra streamer e recusa contra moderador.
+
+### US6 — Configurar slow mode (Moderador)
+
+- [ ] **[Pendente]** Permitir configurar o intervalo do modo lento do chat.
+- [ ] **[Pendente]** Aplicar o intervalo configurado ao envio de mensagens (US1).
+- [ ] **[Pendente]** Testar configuração e aplicação do intervalo.
+
+### US7 — Excluir mensagem inadequada (Moderador)
+
+- [ ] **[Pendente]** Permitir excluir mensagem inadequada do chat.
+- [ ] **[Pendente]** Garantir que a mensagem excluída deixe de ser visível no feed dos espectadores.
+- [ ] **[Pendente]** Testar exclusão e efeito sobre o feed.
+
+### US8 — Iniciar transmissão (Streamer)
+
+- [ ] **[Pendente]** Permitir iniciar uma nova sessão de transmissão ao vivo com chat integrado.
+- [ ] **[Pendente]** Disponibilizar a sala de bate-papo da sessão iniciada.
+- [ ] **[Pendente]** Recusar a abertura de outra sessão ao vivo se já houver uma ativa no mesmo canal.
+- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
+- [ ] **[Pendente]** Testar abertura válida e tentativa de abertura duplicada.
+
+### US9 — Gerenciar moderadores (Streamer)
+
+- [ ] **[Pendente]** Permitir conceder permissões de moderação a espectador do próprio canal.
+- [ ] **[Pendente]** Permitir revogar essas permissões.
+- [ ] **[Pendente]** Fazer as permissões concedidas ou revogadas produzirem efeito nas operações de moderação.
+- [ ] **[Pendente]** Testar concessão, revogação e autorização resultante.
+
+### US10 — Encerrar transmissão (Streamer)
+
+- [ ] **[Pendente]** Permitir encerrar a sessão de transmissão ao vivo.
+- [ ] **[Pendente]** Congelar o chat para novas mensagens após o encerramento.
+- [ ] **[Pendente]** Arquivar o histórico da conversa.
+- [ ] **[Pendente]** Testar encerramento, bloqueio de novas mensagens e preservação do histórico.
+
+## 4. Autenticação, autorização e integração funcional (§§4, 8 e 11)
+
+**Situação inicial:** Pendente: 7.
+
+- [ ] **[Pendente]** Disponibilizar autenticação para os papéis previstos na proposta.
+- [ ] **[Pendente]** Diferenciar o que Espectador, Moderador e Streamer podem visualizar e executar.
+- [ ] **[Pendente]** Aplicar as permissões no back-end, não apenas ocultar elementos na interface.
+- [ ] **[Pendente]** Respeitar o escopo do canal nas operações que dependem dele, como concessão de moderação e timeout.
+- [ ] **[Pendente]** Disponibilizar interfaces funcionais para executar as dez histórias de ponta a ponta.
+- [ ] **[Pendente]** Garantir que as recusas não produzam alterações indevidas no banco.
+- [ ] **[Pendente]** Versionar os apps, models, views, URLs, templates e migrations necessários à implementação escolhida.
+
+Os itens de integração acima são desdobramentos das histórias e dos critérios de autorização. A especificação não impõe nomes de apps, models ou mecanismo de comunicação em tempo real.
+
+## 5. Tecnologia e dependências (§§5 e 5.1)
+
+**Situação inicial:** Atendido: 7 | Pendente: 1 | A verificar: 1 | Condicional: 4.
+
+- [x] **[Atendido]** Utilizar Django 5.2 LTS ou superior (devolutiva: 6.1.3).
+- [x] **[Atendido]** Utilizar Python 3.12 ou superior (devolutiva: 3.14).
+- [x] **[Atendido]** Utilizar `uv` como gerenciador de dependências.
+- [x] **[Atendido]** Versionar `pyproject.toml` e `uv.lock`.
+- [x] **[Atendido]** Não manter `requirements.txt` manualmente.
+- [x] **[Atendido]** Garantir coerência entre o lockfile e o projeto (`uv sync --locked`).
+- [x] **[Atendido]** Adotar front-end com templates Django, conforme arquitetura identificada na devolutiva.
+- [ ] **[Pendente]** Configurar o banco de dados (SQLite é suficiente; PostgreSQL é permitido).
+- [ ] **[A verificar]** Revalidar instalação das dependências após a implementação completa.
+
+Se o grupo mudar para front-end separado, passam a valer os seguintes requisitos condicionais:
+
+- [ ] **[Condicional]** Expor API REST com Django REST Framework.
+- [ ] **[Condicional]** Executar o front-end em servidor e porta próprios.
+- [ ] **[Condicional]** Configurar CORS no back-end.
+- [ ] **[Condicional]** Manter back-end e front-end em pastas separadas no mesmo repositório.
+
+Esses quatro itens não se aplicavam na avaliação de 04/12. Não é necessário introduzir DRF apenas para atender à especificação se forem mantidos os templates Django sem API.
+
+## 6. Docker Compose (§5.2)
+
+**Situação inicial:** Pendente: 7 | Condicional: 3.
+
+- [ ] **[Pendente]** Criar `docker-compose.yml` funcional na raiz do repositório.
+- [ ] **[Pendente]** Disponibilizar o back-end e todos os serviços necessários com um único `docker compose up`.
+- [ ] **[Condicional]** Incluir PostgreSQL no mesmo Compose, caso seja o banco escolhido.
+- [ ] **[Condicional]** Incluir front-end no Compose, caso seja separado.
+- [ ] **[Pendente]** Garantir inicialização do banco e aplicação das migrations sem intervenção manual.
+- [ ] **[Pendente]** Garantir que o sistema fique acessível no navegador após subir.
+- [ ] **[Pendente]** Documentar portas e endereços no README.
+- [ ] **[Condicional]** Entregar `.env.example` com valores funcionais de exemplo, caso existam variáveis de ambiente necessárias.
+- [ ] **[Pendente]** Evitar que o avaliador precise inventar variáveis ou realizar configuração manual não prevista.
+- [ ] **[Pendente]** Validar o Compose a partir de um clone limpo, preferencialmente em outro computador e sem depender de imagens em cache.
+
+Deploy público não é exigido.
+
+## 7. Dados iniciais (§5.3)
+
+**Situação inicial:** Pendente: 13.
+
+- [ ] **[Pendente]** Implementar fixture, comando de gerência ou script de bootstrap versionado.
+- [ ] **[Pendente]** Carregar automaticamente os dados no Compose ou disponibilizar um comando de carga de uma linha no README.
+- [ ] **[Pendente]** Criar pelo menos uma conta de teste para Espectador.
+- [ ] **[Pendente]** Criar pelo menos uma conta de teste para Moderador.
+- [ ] **[Pendente]** Criar pelo menos uma conta de teste para Streamer.
+- [ ] **[Pendente]** Documentar usuários e senhas de demonstração no README.
+- [ ] **[Pendente]** Disponibilizar volume suficiente de dados para listagens, buscas, filtros e relatórios existentes no sistema.
+- [ ] **[Pendente]** Preparar cenário de slow mode e timeout para US1.
+- [ ] **[Pendente]** Preparar cenário de chat apenas para assinantes, com espectador autorizado e não autorizado, para US2.
+- [ ] **[Pendente]** Preparar cenário de moderador, streamer e espectador para US5.
+- [ ] **[Pendente]** Preparar cenário de canal com sessão ao vivo ativa para US8.
+- [ ] **[Pendente]** Garantir que o avaliador não precise cadastrar manualmente os dados para demonstrar as funcionalidades.
+- [ ] **[Pendente]** Validar a carga em banco inicialmente vazio.
+
+Recomendação de implementação (não obrigatória): comando `seed` idempotente, por exemplo `uv run manage.py seed`, utilizando contas fictícias exclusivas da demonstração.
+
+## 8. Esteira de qualidade — pre-commit (§6)
+
+**Situação inicial:** Atendido: 11 | Pendente: 1 | A verificar: 3.
+
+- [x] **[Atendido]** Versionar `.pre-commit-config.yaml`.
+- [ ] **[A verificar]** Confirmar instalação da esteira na máquina de ambos os integrantes (`pre-commit install --install-hooks`, utilizando o ambiente do projeto).
+- [x] **[Atendido]** Configurar `ruff-check` com `--fix`.
+- [x] **[Atendido]** Configurar `ruff-format`.
+- [x] **[Atendido]** Configurar `pip-audit` para auditar o projeto, com `args: ["."]` ou exportação do lockfile e `-r`.
+- [ ] **[A verificar]** Confirmar que o README informa qual estratégia de auditoria foi escolhida e por quê (§6.2).
+- [x] **[Atendido]** Configurar `conventional-pre-commit` no estágio `commit-msg`.
+- [x] **[Atendido]** Configurar `default_install_hook_types: [pre-commit, commit-msg]`.
+- [x] **[Atendido]** Configurar hook local `uv run manage.py check`.
+- [x] **[Atendido]** Configurar hook local `uv run manage.py makemigrations --check`.
+- [x] **[Atendido]** Configurar hook local que execute testes e relatório de cobertura.
+- [x] **[Atendido]** Configurar cobertura com `source = ["."]`, exclusões da especificação e `fail_under = 95`.
+- [ ] **[A verificar]** Confirmar `show_missing = true` na configuração final.
+- [x] **[Atendido]** Executar `pre-commit run --all-files` com sucesso no commit avaliado.
+- [ ] **[Pendente]** Executar novamente `pre-commit run --all-files` com todo o sistema implementado.
+
+Configuração de referência da especificação (§6.5):
+
+```toml
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "*/migrations/*", "*/tests/*", "manage.py",
+    "*/settings*", "*/wsgi.py", "*/asgi.py", "*/venv/*",
+]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+```
+
+## 9. Pipeline GitHub Actions (§7)
+
+**Situação inicial:** Atendido: 9 | A verificar: 2.
+
+- [x] **[Atendido]** Versionar workflow em `.github/workflows/`.
+- [x] **[Atendido]** Executar workflow a cada `push`.
+- [x] **[Atendido]** Executar workflow a cada `pull_request`.
+- [x] **[Atendido]** Executar a esteira do pre-commit no CI.
+- [x] **[Atendido]** Validar explicitamente as mensagens dos commits que chegaram no push ou PR.
+- [x] **[Atendido]** Executar a suíte de testes no CI.
+- [x] **[Atendido]** Publicar o resultado da cobertura.
+- [x] **[Atendido]** Documentar no README como o CI valida mensagens de commit.
+- [x] **[Atendido]** Pipeline verde no commit avaliado.
+- [ ] **[A verificar]** Revalidar pipeline no ramo principal após integrar todas as funcionalidades.
+- [ ] **[A verificar]** Garantir pipeline verde no commit entregue e no momento da apresentação.
+
+## 10. Testes e cobertura (§8)
+
+**Situação inicial:** Atendido: 1 | Parcial: 1 | Pendente: 20 | A verificar: 1 | Condicional: 1.
+
+### Estrutura e execução
+
+- [x] **[Atendido]** Utilizar runner padrão do Django, sem pytest ou outro executor.
+- [ ] **[Pendente]** Implementar testes unitários reais, isolados de URLs e views.
+- [ ] **[Pendente]** Implementar testes de integração reais, exercitando requisição, URL, view, model, banco e resposta, conforme aplicável.
+- [ ] **[Pendente]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
+- [ ] **[Pendente]** Garantir que nenhum teste dependa do banco de desenvolvimento.
+- [ ] **[Pendente]** Garantir que nenhum teste esteja marcado para ser pulado.
+- [ ] **[Pendente]** Garantir que a suíte execute efetivamente testes e passe por completo.
+- [ ] **[A verificar]** Garantir que a suíte passe com `--shuffle`.
+- [ ] **[Parcial]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5.
+
+### Recusas obrigatórias
+
+A especificação exige pelo menos três histórias com recusa. A devolutiva identificou quatro e cobra a implementação e os testes de todas elas. Cada cenário deve verificar o comportamento permitido e o recusado.
+
+- [ ] **[Pendente]** US1: testar envio permitido após o intervalo e sem timeout.
+- [ ] **[Pendente]** US1: testar recusa por slow mode.
+- [ ] **[Pendente]** US1: testar recusa por timeout ativo.
+- [ ] **[Pendente]** US2: testar envio permitido por assinante ativo.
+- [ ] **[Pendente]** US2: testar recusa por ausência de assinatura ativa no modo restrito.
+- [ ] **[Pendente]** US5: testar timeout permitido contra espectador.
+- [ ] **[Pendente]** US5: testar recusa de timeout contra streamer.
+- [ ] **[Pendente]** US5: testar recusa de timeout contra outro moderador.
+- [ ] **[Pendente]** US8: testar abertura permitida de transmissão.
+- [ ] **[Pendente]** US8: testar recusa quando já existir sessão ao vivo no canal.
+- [ ] **[Condicional]** Testar as regras pelas duas portas (interface web e API), se houver API.
+
+### Autorização
+
+- [ ] **[Pendente]** Testar operações permitidas aos papéis autorizados.
+- [ ] **[Pendente]** Testar operações recusadas aos papéis não autorizados.
+- [ ] **[Pendente]** Verificar a resposta nas operações de autorização.
+- [ ] **[Pendente]** Verificar o estado do banco após as operações de autorização, incluindo ausência de efeitos indevidos em recusas.
+
+### Comandos de validação
+
+```bash
+uv sync --locked
+uv run manage.py check
+uv run manage.py makemigrations --check
+uv run manage.py test --noinput
+uv run manage.py test --noinput --shuffle
+uv run coverage run manage.py test
+uv run coverage report
+uv run pre-commit run --all-files
+```
+
+**Divergências da devolutiva:** as páginas 1 e 4 apontam falha com `--shuffle 14969662`, enquanto a página 6 registra execução bem-sucedida com a mesma seed. Não considerar esse requisito concluído antes de executar a suíte real. A cobertura de 100% registrada nas páginas 1, 4 e 6 não comprova cobertura do domínio; a observação da página 7 confirma ausência de testes e apps. A especificação pede cobertura acima de 95%, embora o limite eliminatório e a configuração mínima sejam 95%; adotar acima de 95% como meta de conclusão.
+
+## 11. Git, autoria e contribuição individual (§9)
+
+**Situação inicial:** Atendido: 5 | Parcial: 2 | Pendente: 4 | A verificar: 2 | Recomendação: 4.
+
+### Requisitos obrigatórios
+
+- [x] **[Atendido]** Utilizar Conventional Commits (8/8 commits no padrão na avaliação).
+- [ ] **[Parcial]** Garantir assinatura Verified em todos os novos commits de ambos os integrantes.
+- [ ] **[A verificar]** Verificar situação do commit histórico sem selo Verified e alinhar eventual correção com o professor, sem reescrever o histórico unilateralmente.
+- [x] **[Atendido]** Possuir commits de ambos os integrantes no ramo principal.
+- [x] **[Atendido]** Preservar autoria consistente: quem fez o trabalho assina o commit correspondente.
+- [ ] **[Pendente]** Garantir contribuição efetiva de Davi Leite Alencar Bezerra (`DaviAlencar2`) em código de domínio e testes.
+- [ ] **[Pendente]** Garantir contribuição efetiva de Arthur Felipe Araujo da Silva (`araujofs`) em código de domínio e testes.
+- [ ] **[Pendente]** Distribuir contribuições ao longo dos dias restantes, com histórico representativo do trabalho realizado.
+- [ ] **[Parcial]** Garantir participação de ambos em partes relevantes do sistema, sem limitar um integrante a configuração, documentação ou artefatos de IA.
+- [ ] **[Pendente]** Integrar ao `main` todo o trabalho válido que deve entrar na avaliação, incluindo o trabalho pendente do ramo `docs/especificacao` (PR #2), após revisão.
+- [ ] **[A verificar]** Confirmar que ambos conseguem explicar as contribuições próprias e do colega.
+
+### Diagnóstico da contribuição em 04/12 (devolutiva, p. 6–7)
+
+| Integrante | Commits | Dias ativos | Domínio + testes | Índice de participação | Commits assinados |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Davi | 1 (12%) | 1 (33%) | 0% | 15% | 0% |
+| Arthur | 7 (88%) | 2 (67%) | 0% | 51% | 100% |
+
+A devolutiva alerta que ambos só possuem alterações de configuração, documentação ou artefatos de IA. O índice considera commits, dias ativos e linhas alteradas em domínio e testes; a especificação também considera áreas trabalhadas, PRs e revisões. Não há percentual obrigatório de equilíbrio declarado. Não criar commits artificiais, atribuir trabalho de um ao outro ou usar contagem de linhas como objetivo isolado.
+
+### Recomendações da especificação (§9.5)
+
+- [x] **[Atendido]** Trabalhar com pull requests e revisão entre colegas (2 PRs, 1 com revisão de colega).
+- [x] **[Atendido]** Preservar histórico sem force-push no ramo principal, conforme devolutiva.
+- [ ] **[Recomendação]** Considerar proteção do ramo principal.
+- [ ] **[Recomendação]** Considerar exigência de commits assinados na proteção do ramo.
+- [ ] **[Recomendação]** Considerar ativação do vigilant mode em ambas as contas.
+- [ ] **[Recomendação]** Revisar mutuamente PRs futuros antes da integração.
+
+Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos. O requisito é o selo Verified no GitHub.
+
+## 12. Repositório e README (§10)
+
+**Situação inicial:** Atendido: 6 | Parcial: 1 | Pendente: 13 | A verificar: 1 | Condicional: 1.
+
+- [x] **[Atendido]** Repositório público no GitHub.
+- [x] **[Atendido]** Repositório no ar desde 16/11/2026.
+- [x] **[Atendido]** README com título DashCast.
+- [ ] **[Parcial]** Descrever claramente o propósito do sistema: chat e moderação de transmissões ao vivo.
+- [ ] **[Pendente]** Informar nome completo e usuário GitHub de Davi Leite Alencar Bezerra — `DaviAlencar2`.
+- [ ] **[Pendente]** Informar nome completo e usuário GitHub de Arthur Felipe Araujo da Silva — `araujofs`.
+- [ ] **[Pendente]** Documentar comando `docker compose up`.
+- [ ] **[Pendente]** Documentar portas de todas as partes do sistema.
+- [ ] **[Pendente]** Documentar comando de carga dos dados, se não for automática.
+- [x] **[Atendido]** Documentar como executar testes.
+- [x] **[Atendido]** Documentar como consultar cobertura.
+- [ ] **[Pendente]** Informar contas de teste de Espectador, Moderador e Streamer, com usuários e senhas fictícios.
+- [ ] **[Condicional]** Informar token de teste, caso exista API que o utilize.
+- [ ] **[Pendente]** Documentar recusas de US1, US2, US5 e US8 e indicar os arquivos/funções onde estão implementadas.
+- [x] **[Atendido]** Explicar como o pipeline valida mensagens de commit.
+- [ ] **[Pendente]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2).
+- [ ] **[Pendente]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
+- [ ] **[Pendente]** Incluir link da proposta aprovada.
+- [ ] **[Pendente]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; idealmente nenhuma ficará de fora.
+- [ ] **[Pendente]** Listar as cinco histórias escolhidas para demonstração.
+- [ ] **[A verificar]** Revisar todas as instruções a partir de um clone limpo.
+
+Observação adicional da devolutiva: substituir `Add your description here` no `pyproject.toml` por uma descrição real do DashCast.
+
+- [ ] **[Pendente]** Atualizar descrição padrão no `pyproject.toml`.
+
+## 13. Artefatos de inteligência artificial (§13)
+
+**Situação inicial:** Atendido: 4 | Pendente: 6 | A verificar: 1 | Condicional: 2 | Recomendação: 1.
+
+- [x] **[Atendido]** Versionar arquivo de instruções do assistente (`AGENTS.md`).
+- [x] **[Atendido]** Manter arquivos de IA fora do `.gitignore`.
+- [ ] **[Condicional]** Versionar demais configurações, agentes, skills, comandos, scripts e prompts próprios utilizados pelo grupo, quando existirem.
+- [ ] **[Pendente]** Criar diretório `docs/` e versionar planos e specs gerados por IA efetivamente utilizados antes da implementação.
+- [ ] **[Condicional]** Incluir em `docs/` quebras de tarefas e documentos de arquitetura gerados por IA, quando utilizados.
+- [x] **[Atendido]** Manter `PROMPTS.md` (3 entradas com linha de resultado na devolutiva).
+- [ ] **[Pendente]** Atualizar `PROMPTS.md` com os prompts relevantes que produzirem código, regras, modelos, testes ou configuração incorporados ao projeto.
+- [ ] **[Pendente]** Registrar data, integrante, assunto, prompt e resultado de cada entrada pertinente.
+- [ ] **[Pendente]** Indicar se o resultado foi aceito como veio, aceito com ajustes (descrevendo o ajuste) ou descartado.
+- [x] **[Atendido]** Não incluir credenciais nos arquivos de IA, conforme avaliação de 04/12.
+- [ ] **[A verificar]** Revalidar ausência de chaves de API, tokens e senhas reais nos artefatos de IA; usar valores de exemplo no `.env.example` quando necessário.
+- [ ] **[Pendente]** Garantir que cada integrante saiba explicar qualquer parte do código produzido com auxílio de IA.
+- [ ] **[Pendente]** Garantir que cada commit seja assinado por quem efetivamente responde por ele.
+
+Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-insecure` em `config/settings.py`. O relatório não a classifica como critério eliminatório. Como melhoria de configuração, recomenda-se externalizar o valor real e fornecer configuração local de exemplo que funcione no Compose.
+
+- [ ] **[Recomendação]** Avaliar e corrigir a configuração da `SECRET_KEY` sem introduzir dependência de configuração manual para o avaliador (recomendação).
+
+## 14. Apresentação (§11)
+
+**Situação inicial:** A verificar: 19 | Condicional: 1.
+
+**Data:** 09/12/2026, às 14h40. **Duração:** 20 minutos, incluindo perguntas. Slides são opcionais; sistema funcionando é obrigatório. A validação do Compose é feita à parte.
+
+### Preparação
+
+- [ ] **[A verificar]** Escolher cinco histórias representativas do funcionamento do sistema, não apenas telas de cadastro.
+- [ ] **[A verificar]** Registrar as cinco histórias no README.
+- [ ] **[A verificar]** Preparar os dados de demonstração e as contas dos três papéis.
+- [ ] **[A verificar]** Preparar-se para demonstrar uma sexta história, caso solicitada.
+- [ ] **[A verificar]** Preparar todos os quatro cenários de recusa da proposta, ainda que apenas um seja demonstrado obrigatoriamente.
+- [ ] **[A verificar]** Ensaiar apresentação dentro dos 20 minutos, com margem para perguntas.
+- [ ] **[A verificar]** Garantir que ambos os integrantes falem.
+
+### Ordem obrigatória da demonstração
+
+- [ ] **[A verificar]** 1. Mostrar cinco histórias funcionando de ponta a ponta.
+- [ ] **[A verificar]** 2. Mostrar uma recusa acontecendo ao vivo, incluindo a mensagem apresentada ao usuário.
+- [ ] **[A verificar]** 3. Mostrar as diferenças entre os papéis e o que cada um pode ou não ver.
+- [ ] **[A verificar]** 4. Executar a suíte de testes ao vivo e mostrar o relatório de cobertura.
+- [ ] **[A verificar]** 5. Mostrar o pipeline verde no GitHub.
+- [ ] **[A verificar]** 6. Mostrar o histórico de commits com os selos Verified.
+
+### Preparação individual para perguntas
+
+- [ ] **[A verificar]** Ambos conseguem explicar onde estão as regras de negócio e por que foram implementadas nesses locais.
+- [ ] **[A verificar]** Ambos conseguem explicar o fluxo de uma operação desde a interface até o banco.
+- [ ] **[Condicional]** Ambos conseguem explicar o comportamento das mesmas operações pela API, caso exista.
+- [ ] **[A verificar]** Ambos conseguem identificar qual teste falharia se uma regra fosse removida ou alterada.
+- [ ] **[A verificar]** Ambos conseguem explicar o código produzido pelo colega e identificar sua autoria.
+- [ ] **[A verificar]** Ambos conseguem explicar a esteira, a medição de cobertura e a validação de commits.
+- [ ] **[A verificar]** Ambos estão preparados para interrupções e perguntas durante qualquer etapa da demonstração.
+
+## 15. Verificação final da entrega
+
+**Situação inicial:** A verificar: 18.
+
+Executar esta seção após concluir as funcionalidades, e não usar os resultados do esqueleto inicial como evidência final.
+
+- [ ] **[A verificar]** Todas as dez histórias funcionam e correspondem à proposta aprovada.
+- [ ] **[A verificar]** As quatro histórias com recusa possuem regras e testes de sucesso e recusa.
+- [ ] **[A verificar]** As permissões dos três papéis funcionam e estão testadas.
+- [ ] **[A verificar]** Dependências travadas e migrations versionadas e atualizadas.
+- [ ] **[A verificar]** Testes unitários e de integração separados, sem skips, independentes do banco de desenvolvimento.
+- [ ] **[A verificar]** Suíte normal e suíte com `--shuffle` passando.
+- [ ] **[A verificar]** Cobertura acima de 95% com a configuração exigida.
+- [ ] **[A verificar]** Pre-commit passando em todos os arquivos.
+- [ ] **[A verificar]** Clone limpo sobe via `docker compose up`.
+- [ ] **[A verificar]** Dados iniciais carregam automaticamente ou pelo comando documentado.
+- [ ] **[A verificar]** README completo e atualizado.
+- [ ] **[A verificar]** Artefatos de IA, planos, specs e PROMPTS.md atualizados e versionados.
+- [ ] **[A verificar]** Histórico de contribuição real dos dois integrantes presente no `main`.
+- [ ] **[A verificar]** Commits assinados conferidos; eventual exceção histórica tratada com o professor.
+- [ ] **[A verificar]** Nenhum trabalho necessário permanece exclusivamente em ramo não integrado.
+- [ ] **[A verificar]** Pipeline verde no commit final do ramo principal.
+- [ ] **[A verificar]** Cinco histórias listadas e apresentação ensaiada por ambos.
+- [ ] **[A verificar]** Todos os quatro critérios eliminatórios da seção 1 atendidos.
+
+## Fontes e limites
+
+- `trabalho-final-especificacao.pdf`, Trabalho de Conclusão da Disciplina RAD, IFPB, 12 páginas, especialmente §§4–14.
+- `Devolutiva do trabalho final — DashCast.pdf`, avaliação de 04/12/2026, 7 páginas, especialmente p. 1 (pendências), p. 2–3 (histórias e recusas), p. 4–5 (esteira, testes, commits e README), p. 6–7 (contribuição, execução e observações).
+
+As histórias e recusas foram extraídas da devolutiva; o documento original da proposta do DashCast não foi usado como terceira fonte. Não foram adicionados requisitos como pagamento real de super chat, streaming de vídeo, WebSockets obrigatórios, deploy público ou arquitetura específica, pois não são estabelecidos pelos dois documentos consultados. Os subitens técnicos são decomposições para permitir acompanhamento, não novas exigências formais do professor. As marcações correspondem exclusivamente ao snapshot avaliado; as condições finais precisam ser verificadas novamente no repositório.
