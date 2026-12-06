@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar transmissão{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'transmissoes:canal' %}">← Voltar ao meu canal</a>
+<div class="page-heading"><div><span class="eyebrow">{{ canal.nome }} / NOVA SESSÃO</span><h1>Pronto para <span>começar?</span></h1><p class="muted">Configure sua próxima transmissão.</p></div></div>
+<section class="card config-card" aria-labelledby="transmissao-titulo"><div class="section-heading"><span class="step">01</span><div><h2 id="transmissao-titulo">Iniciar transmissão</h2><p class="muted">Defina os detalhes da sessão.</p></div></div><form method="post">{% csrf_token %}{% include 'includes/form.html' %}<div class="form-actions"><a class="button secondary" href="{% url 'transmissoes:canal' %}">Cancelar</a><button class="button primary" type="submit"><span aria-hidden="true">◉</span> Iniciar transmissão</button></div></form></section>
+{% endblock %}

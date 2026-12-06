@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<section class="home-hero" aria-labelledby="inicio-titulo">
+  <span class="eyebrow"><span class="signal" aria-hidden="true"></span> SEU ESPAÇO / NO SEU TEMPO</span>
+  <h1 id="inicio-titulo">Seu canal, quando você quiser.</h1>
+  {% if user.is_authenticated %}
+    <p>Bem-vindo, {{ user.nome_completo }}. Você pode continuar aqui sem criar um canal. Quando quiser iniciar suas transmissões, seu espaço está a um passo.</p>
+    <div class="home-actions"><a class="button primary" href="{% url 'transmissoes:criar_canal' %}">Criar canal <span aria-hidden="true">↗</span></a><a class="button secondary" href="{% url 'transmissoes:sobre' %}">Conhecer o DashCast</a></div>
+  {% else %}
+    <p>Um lugar para organizar seus encontros ao vivo. Crie sua conta e escolha quando dar o próximo passo.</p>
+    <div class="home-actions"><a class="button primary" href="{% url 'contas:cadastro' %}">Criar conta <span aria-hidden="true">↗</span></a><a class="button secondary" href="{% url 'contas:login' %}">Já tenho uma conta</a></div>
+  {% endif %}
+</section>
+<section class="home-grid" aria-label="Seu caminho no DashCast">
+  <article class="card home-feature"><span class="step" aria-hidden="true">01</span><h2>Comece com sua conta.</h2><p class="muted">Seu acesso ao DashCast. Criar um canal é uma escolha sua.</p></article>
+  <article class="card home-feature"><span class="step" aria-hidden="true">02</span><h2>Crie um espaço seu.</h2><p class="muted">Quando estiver pronto, dê um nome ao seu canal.</p></article>
+  <article class="card home-feature"><span class="step" aria-hidden="true">03</span><h2>Prepare o próximo ao vivo.</h2><p class="muted">Com seu canal criado, configure e organize suas sessões de transmissão.</p></article>
+</section>
+{% endblock %}
