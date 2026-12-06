@@ -85,3 +85,14 @@ Prompt:
 Resultado: aceito como veio — simplificados `docs/PADRAO-SDD.md` e
 `docs/SPEC-GERAL.md` para apresentar o conceito do sistema. Regras específicas,
 dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinentes.
+
+## 2026-12-06 — Arthur Araujo — revisão de prompts antes de commits e uso do checklist
+
+Prompt:
+> adicione também ao agents md a ideia de voce nao poder commitar caso haja algo pendente de revisao em prompts.md e alem disso, adicione uma restricao: nao adicione uma linha no checklist quando uma spec for criada referente a uma us
+
+Resultado: aceito como veio — atualizado `AGENTS.md` para impedir commits
+enquanto houver qualquer entrada pendente de revisão em `PROMPTS.md`, mesmo
+com autorização prévia para commitar, e para proibir acréscimos ao checklist
+apenas pela criação de uma spec de US. Removida a anotação de criação da spec
+da US10 do checklist, preservando os critérios existentes.
