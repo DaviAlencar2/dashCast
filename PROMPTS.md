@@ -86,6 +86,18 @@ Resultado: aceito como veio — simplificados `docs/PADRAO-SDD.md` e
 `docs/SPEC-GERAL.md` para apresentar o conceito do sistema. Regras específicas,
 dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinentes.
 
+## 2026-12-06 — Arthur Araujo — especificação da US10
+
+Prompt:
+> no mesmos moldes da us08 que especifiquei agora em specs, crie a us10 para dar seguimento ao desenvolvimento
+
+Resultado: aceito como veio — criada `docs/specs/us10/SPEC.md` no formato
+da US08, com encerramento da transmissão, autorização pelo dono do canal,
+bloqueio de novas mensagens e preservação do histórico. Referenciadas as
+decisões existentes de transmissão e autorização e a US08. Adicionada uma
+referência à spec no checklist, mantendo os critérios de implementação e
+testes pendentes.
+
 ## 2026-12-06 — Arthur Araujo — revisão de prompts antes de commits e uso do checklist
 
 Prompt:
@@ -96,3 +108,53 @@ enquanto houver qualquer entrada pendente de revisão em `PROMPTS.md`, mesmo
 com autorização prévia para commitar, e para proibir acréscimos ao checklist
 apenas pela criação de uma spec de US. Removida a anotação de criação da spec
 da US10 do checklist, preservando os critérios existentes.
+
+## 2026-12-06 — Arthur Araujo — plano de desenvolvimento da US08 e da US10
+
+Prompt (pedido e correção posterior, transcritos literalmente):
+> sendo assim, desenvolva um plano para o desenvolvimento de us08 e us10, considere que tambem deve desenvolver a parte de login, cadastro de usuario, mas nao desenvolva nada de mensagem por enquanto, foque apenas em transmissao, coloque o plano em plans e indique as us referentes
+>
+> Na verdade, o canal deve ser criado em etapa posterior mesmo
+
+Contexto: a correção substitui a escolha inicial de criar o canal junto com
+o cadastro. O plano considera criação do canal em etapa posterior.
+
+Resultado: aceito com ajustes — criado `docs/plans/us08-us10/PLANO.md` com
+etapas de cadastro, login, criação posterior do canal, início e encerramento
+de transmissões. Indicadas as relações com a US08 e a US10, a sequência TDD,
+as decisões técnicas propostas, as dúvidas de comportamento e as validações
+futuras. Mensagens e os critérios relacionados ao chat ficam adiados; nenhuma
+implementação foi criada e o checklist não foi alterado.
+
+## 2026-12-06 — Arthur Araujo — diretrizes de UI, organização dos apps e unidade do slow mode
+
+Prompt:
+> adicione ao plano o seguinte: seguir UI.md, usar uma pasta apps para juntar os apps menos o config, e adicione ao plano e transmissao.md a ideia de que a medida de tempo do slow é minutos
+
+Resultado: aceito com ajustes — atualizado `docs/plans/us08-us10/PLANO.md`
+para seguir `docs/specs/UI.md`, reunir os apps próprios em `apps/` e manter
+`config/` na raiz. Definidos minutos como unidade do tempo opcional do slow
+mode no plano e em `docs/specs/TRANSMISSAO.md`, incluindo a unidade na previsão
+dos formulários, persistência, exibição e testes. Na versão inicial, a unidade
+deixou de ser uma decisão pendente; limites e aceitação de minutos fracionários
+ficaram em aberto. Ajustes posteriores: tempo opcional inteiro em minutos, mínimo de 1 e
+sem máximo de negócio; encerramento repetido ou sem sessão ativa deve informar
+a situação e recusar a operação, preservando o primeiro registro. Essas regras
+foram incorporadas ao plano e às specs na entrada seguinte. O checklist não
+foi alterado.
+
+## 2026-12-06 — Arthur Araujo — regras do tempo de slow mode e do encerramento repetido
+
+Prompt (pedido e complemento, transcritos literalmente):
+> defina que o campo tempo do slow deve ser int, ou seja, nao aceitar tempos quebrados, e o encerramento repetido deve informar a situacao e apresentar recusa, preservando o primeiro registro, no prompts md gerado com esse prompt ja coloque aceito como veio e no anterior com ajustes
+>
+> alem disso, tambem defina que o min do tempo de slow é 1 e nao tem maximo
+
+Resultado: aceito como veio — atualizado o plano da US08 e da US10 e as specs
+de transmissão, US08 e US10. O tempo opcional de slow mode passa a aceitar
+somente minutos inteiros, com mínimo de 1 e sem limite máximo de negócio.
+Encerramento repetido ou sem transmissão ativa deve informar a situação e
+recusar a operação, preservando o primeiro registro e horário de encerramento.
+Resolvidas as pendências de comportamento registradas no plano e atualizado
+o resultado da entrada anterior para `aceito com ajustes`, com os ajustes
+descritos. O checklist não foi alterado.
