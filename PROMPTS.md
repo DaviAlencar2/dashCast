@@ -158,3 +158,44 @@ recusar a operação, preservando o primeiro registro e horário de encerramento
 Resolvidas as pendências de comportamento registradas no plano e atualizado
 o resultado da entrada anterior para `aceito com ajustes`, com os ajustes
 descritos. O checklist não foi alterado.
+
+## 2026-12-06 — Arthur Araujo — implementação do plano da US08 e da US10
+
+Prompt:
+> implemente o plano
+
+Contexto: `docs/plans/us08-us10/PLANO.md`, com os ajustes aprovados sobre UI,
+apps em `apps/`, canal criado após o cadastro, slow em minutos inteiros a
+partir de 1 e recusa de encerramento repetido preservando o primeiro registro.
+
+Resultado: aceito com ajustes — implementados cadastro, login e logout,
+criação posterior do canal, configuração, início e encerramento de
+transmissões, autorização pelo dono e telas conforme `UI.md`. Geradas as
+migrations dos apps `contas` e `transmissoes`, sem desenvolver mensagens.
+Seguido TDD: falhas iniciais por ausência das rotas e dos modelos, seguidas
+de 36 testes passando e cobertura de 98%. A suíte também passou com
+`--shuffle`, seed `1112361969`. Verificados os hooks também sobre
+os arquivos Python novos. README e critérios comprovados do checklist
+atualizados, mantendo chat e histórico de conversa pendentes. Revisão visual
+no navegador não realizada por indisponibilidade do acesso ao navegador.
+Como ajustes, a criação do canal passou a ser opcional, com homepage para
+usuários sem canal, e o rodapé passou a exibir copyright e link para a página
+Sobre. Ajustes incorporados na entrada seguinte.
+
+## 2026-12-06 — Arthur Araujo — canal opcional, homepage e página Sobre
+
+Prompt:
+> torne a criacao de canal opcional, crie uma homepage para redirecionar os usuarios que nao criarem canal, remova o texto atual do footer, adicione algo como copyright e redirecionamento para uma pagina about, e coloque o prompt anterior como aceito com ajustes
+
+Resultado: aceito como veio — criação de canal tornou-se opcional, com
+homepage após login para usuários sem canal e opção “Agora não” na criação.
+Mantido o painel para quem já possui canal. Criadas homepage pública e página
+Sobre, substituído o rodapé por copyright com ano atual e link para Sobre.
+Atualizados testes, README e a spec de transmissão; acrescentado ajuste datado
+ao plano, preservando o fluxo originalmente usado. A implementação anterior
+foi registrada como `aceito com ajustes`, com os ajustes descritos.
+Seguido TDD: testes falharam pelo redirecionamento obrigatório anterior e pela
+ausência da página Sobre antes da implementação. Ao final, 39 testes passaram,
+inclusive com `--shuffle` (seed `5926018361`), com cobertura de 98%. Hooks
+verificados também sobre os arquivos Python novos. Atualizados os números da
+validação no checklist, sem marcar novos critérios de implementação das USs.

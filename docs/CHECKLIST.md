@@ -25,7 +25,7 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [ ] **[Parcial]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 98% sobre o código atual, com 39 testes em 06/12/2026; revalidar ao acrescentar funcionalidades.
 - [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
 - [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
 
@@ -103,11 +103,11 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US8 — Iniciar transmissão (Streamer)
 
-- [ ] **[Pendente]** Permitir iniciar uma nova sessão de transmissão ao vivo com chat integrado.
+- [ ] **[Parcial]** Permitir iniciar uma nova sessão de transmissão ao vivo com chat integrado: ciclo de transmissão implementado; chat integrado pendente.
 - [ ] **[Pendente]** Disponibilizar a sala de bate-papo da sessão iniciada.
-- [ ] **[Pendente]** Recusar a abertura de outra sessão ao vivo se já houver uma ativa no mesmo canal.
-- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
-- [ ] **[Pendente]** Testar abertura válida e tentativa de abertura duplicada.
+- [x] **[Atendido]** Recusar a abertura de outra sessão ao vivo se já houver uma ativa no mesmo canal.
+- [x] **[Atendido]** Exibir mensagem de recusa compreensível ao usuário.
+- [x] **[Atendido]** Testar abertura válida e tentativa de abertura duplicada.
 
 ### US9 — Gerenciar moderadores (Streamer)
 
@@ -118,16 +118,16 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US10 — Encerrar transmissão (Streamer)
 
-- [ ] **[Pendente]** Permitir encerrar a sessão de transmissão ao vivo.
+- [x] **[Atendido]** Permitir encerrar a sessão de transmissão ao vivo.
 - [ ] **[Pendente]** Congelar o chat para novas mensagens após o encerramento.
 - [ ] **[Pendente]** Arquivar o histórico da conversa.
-- [ ] **[Pendente]** Testar encerramento, bloqueio de novas mensagens e preservação do histórico.
+- [ ] **[Parcial]** Testar encerramento, bloqueio de novas mensagens e preservação do histórico: encerramento e preservação da sessão cobertos; testes de mensagens pendentes.
 
 ## 4. Autenticação, autorização e integração funcional (§§4, 8 e 11)
 
 **Situação inicial:** Pendente: 7.
 
-- [ ] **[Pendente]** Disponibilizar autenticação para os papéis previstos na proposta.
+- [ ] **[Parcial]** Disponibilizar autenticação para os papéis previstos na proposta: cadastro e login implementados; operações de espectador e moderador pendentes.
 - [ ] **[Pendente]** Diferenciar o que Espectador, Moderador e Streamer podem visualizar e executar.
 - [ ] **[Pendente]** Aplicar as permissões no back-end, não apenas ocultar elementos na interface.
 - [ ] **[Pendente]** Respeitar o escopo do canal nas operações que dependem dele, como concessão de moderação e timeout.
@@ -255,14 +255,14 @@ show_missing = true
 ### Estrutura e execução
 
 - [x] **[Atendido]** Utilizar runner padrão do Django, sem pytest ou outro executor.
-- [ ] **[Pendente]** Implementar testes unitários reais, isolados de URLs e views.
-- [ ] **[Pendente]** Implementar testes de integração reais, exercitando requisição, URL, view, model, banco e resposta, conforme aplicável.
-- [ ] **[Pendente]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
-- [ ] **[Pendente]** Garantir que nenhum teste dependa do banco de desenvolvimento.
-- [ ] **[Pendente]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [ ] **[Pendente]** Garantir que a suíte execute efetivamente testes e passe por completo.
-- [ ] **[A verificar]** Garantir que a suíte passe com `--shuffle`.
-- [ ] **[Parcial]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5.
+- [x] **[Atendido]** Implementar testes unitários reais, isolados de URLs e views.
+- [x] **[Atendido]** Implementar testes de integração reais, exercitando requisição, URL, view, model, banco e resposta, conforme aplicável.
+- [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
+- [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
+- [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 39 testes da etapa atual.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 39 testes passaram com a seed `5926018361` em 06/12/2026.
+- [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 98%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
 
@@ -276,8 +276,8 @@ A especificação exige pelo menos três histórias com recusa. A devolutiva ide
 - [ ] **[Pendente]** US5: testar timeout permitido contra espectador.
 - [ ] **[Pendente]** US5: testar recusa de timeout contra streamer.
 - [ ] **[Pendente]** US5: testar recusa de timeout contra outro moderador.
-- [ ] **[Pendente]** US8: testar abertura permitida de transmissão.
-- [ ] **[Pendente]** US8: testar recusa quando já existir sessão ao vivo no canal.
+- [x] **[Atendido]** US8: testar abertura permitida de transmissão.
+- [x] **[Atendido]** US8: testar recusa quando já existir sessão ao vivo no canal.
 - [ ] **[Condicional]** Testar as regras pelas duas portas (interface web e API), se houver API.
 
 ### Autorização
@@ -347,7 +347,7 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [x] **[Atendido]** Repositório público no GitHub.
 - [x] **[Atendido]** Repositório no ar desde 16/11/2026.
 - [x] **[Atendido]** README com título DashCast.
-- [ ] **[Parcial]** Descrever claramente o propósito do sistema: chat e moderação de transmissões ao vivo.
+- [x] **[Atendido]** Descrever claramente o propósito do sistema: chat e moderação de transmissões ao vivo.
 - [ ] **[Pendente]** Informar nome completo e usuário GitHub de Davi Leite Alencar Bezerra — `DaviAlencar2`.
 - [ ] **[Pendente]** Informar nome completo e usuário GitHub de Arthur Felipe Araujo da Silva — `araujofs`.
 - [ ] **[Pendente]** Documentar comando `docker compose up`.
@@ -360,9 +360,9 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [ ] **[Pendente]** Documentar recusas de US1, US2, US5 e US8 e indicar os arquivos/funções onde estão implementadas.
 - [x] **[Atendido]** Explicar como o pipeline valida mensagens de commit.
 - [ ] **[Pendente]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2).
-- [ ] **[Pendente]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
+- [x] **[Atendido]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
 - [ ] **[Pendente]** Incluir link da proposta aprovada.
-- [ ] **[Pendente]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; idealmente nenhuma ficará de fora.
+- [ ] **[Parcial]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; README descreve o recorte da US08 e da US10 e as funcionalidades ainda pendentes.
 - [ ] **[Pendente]** Listar as cinco histórias escolhidas para demonstração.
 - [ ] **[A verificar]** Revisar todas as instruções a partir de um clone limpo.
 

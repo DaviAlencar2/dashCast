@@ -1,7 +1,10 @@
 # DashCast
 
-Projeto em fase inicial, desenvolvido com Python e Django. O ambiente e as
-dependências são gerenciados com [uv](https://docs.astral.sh/uv/).
+O DashCast organiza canais e sessões de transmissão, com foco em chat e
+moderação. Esta etapa entrega cadastro, login, criação do canal e o ciclo de
+iniciar e encerrar transmissões. Chat e mensagens serão desenvolvidos depois.
+O projeto usa Python e Django, com ambiente e dependências gerenciados por
+[uv](https://docs.astral.sh/uv/).
 
 ## Preparação do ambiente
 
@@ -20,6 +23,67 @@ Para preparar o banco de dados local e iniciar o servidor de desenvolvimento:
 uv run manage.py migrate
 uv run manage.py runserver
 ```
+
+Acesse <http://127.0.0.1:8000/>. O SQLite é criado localmente e não deve ser
+versionado. As migrations incluem o usuário próprio do projeto; aplique-as em
+um banco novo. Caso sua cópia já tenha migrations de autenticação aplicadas ao
+usuário padrão do Django, avalie a migração dos dados antes de alterar esse
+banco; não o apague automaticamente.
+
+## Fluxo disponível — US08 e US10
+
+1. Crie a conta com nome completo, nome de usuário e senha em `/contas/cadastro/`.
+2. Entre em `/contas/login/`. Sem canal, você segue para a homepage em `/`;
+   quem já possui canal segue para o próprio painel.
+3. Criar canal é opcional. Quando quiser transmitir, use **Criar canal** na
+   homepage ou na navegação, em `/canal/criar/`. **Agora não** retorna ao início.
+4. Em `/canal/`, escolha **Iniciar transmissão**, preencha nome, modo e tipo e
+   confirme. O tempo de slow mode é opcional, em minutos inteiros a partir de 1.
+5. Use **Encerrar transmissão** para finalizar a sessão. Uma nova transmissão
+   cria outra sessão, mantendo o registro da anterior.
+
+Só o dono pode iniciar ou encerrar as transmissões do canal. O banco protege a
+regra de uma sessão ativa por canal, e tentativas duplicadas apresentam recusa.
+Encerrar novamente informa a situação e recusa a operação, preservando o
+primeiro horário. O logout é feito pelo botão **Sair**, via POST.
+
+A homepage e a página `/sobre/` são públicas. O rodapé compartilhado exibe
+copyright com o ano atual e o link **Sobre o DashCast**.
+
+O tempo do slow não possui teto de negócio; a persistência usa inteiro de
+64 bits, com o limite técnico correspondente. Frações não são arredondadas ou
+truncadas: são recusadas. Modo slow e tipo apenas para assinantes são somente
+configurações nesta fase. Não há envio de mensagens, chat, assinaturas,
+moderação, pagamentos ou vídeo; os critérios dessas partes das US08 e US10
+continuam pendentes. A lista de sessões encerradas não é um histórico de chat.
+
+Os apps próprios ficam em `apps/contas/` e `apps/transmissoes/`; `config/`
+permanece na raiz. Templates compartilhados ficam em `templates/` e o tema
+escuro definido em [UI.md](docs/specs/UI.md) fica em `static/css/app.css`.
+O [plano](docs/plans/us08-us10/PLANO.md) registra o recorte desta entrega.
+
+## Testes desta etapa
+
+Os testes usam o runner do Django e banco de teste independente do banco local:
+
+```bash
+uv run manage.py test --noinput
+uv run manage.py test --noinput --shuffle
+uv run manage.py test apps.contas.tests
+uv run manage.py test apps.transmissoes.tests.test_unitarios
+uv run manage.py test apps.transmissoes.tests.test_integracao
+uv run coverage run manage.py test
+uv run coverage report
+```
+
+A validação de 06/12/2026 executou 39 testes, com cobertura total de 98%.
+Os testes verificam cadastro, autenticação, propriedade do canal, dados
+inválidos, recusa de duplicidade, proteção CSRF, encerramento repetido e
+preservação das sessões, criação opcional de canal, homepage e página Sobre.
+A unicidade é testada no banco e a disputa entre
+inícios é reproduzida de forma controlada; não foi realizado teste de carga
+com múltiplos processos. A revisão visual no navegador ficou pendente porque
+o acesso ao navegador da sessão estava indisponível.
 
 ## Visão geral da esteira
 

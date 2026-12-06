@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Sobre o DashCast{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'transmissoes:inicio' %}">← Voltar ao início</a>
+<section class="home-hero about-hero" aria-labelledby="sobre-titulo"><span class="eyebrow">SOBRE O DASHCAST</span><h1 id="sobre-titulo">Um espaço para os seus encontros ao vivo.</h1><p>O DashCast é um projeto voltado à organização de canais e à interação de comunidades em torno de transmissões ao vivo.</p></section>
+<section class="card about-content"><h2>Sobre o DashCast</h2><p>A proposta é aproximar streamers e seu público, com espaços de conversa e apoio à moderação. O projeto é desenvolvido na disciplina de Rapid Application Development (RAD) do IFPB.</p><h2>No seu ritmo</h2><p>Você escolhe quando criar seu canal. Com ele, pode configurar, iniciar e encerrar suas sessões, mantendo o registro dos encontros anteriores.</p><a class="button secondary" href="{% url 'transmissoes:inicio' %}">Voltar ao DashCast <span aria-hidden="true">→</span></a></section>
+{% endblock %}
