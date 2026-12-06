@@ -85,10 +85,15 @@ class FluxoTransmissaoTests(TestCase):
 
     def test_canal_nome_obrigatorio_e_sem_segundo_canal(self):
         url = reverse("transmissoes:criar_canal")
-        self.assertRedirects(self.client.get(url), reverse("transmissoes:canal"))
-        self.assertRedirects(
-            self.client.post(url, {"nome": "Outro"}), reverse("transmissoes:canal")
-        )
+        resposta = self.client.get(url, follow=True)
+        self.assertRedirects(resposta, reverse("transmissoes:canal"))
+        self.assertContains(resposta, "Você já possui um canal.")
+        resposta = self.client.post(url, {"nome": "Outro"}, follow=True)
+        self.assertRedirects(resposta, reverse("transmissoes:canal"))
+        self.assertContains(resposta, "Você já possui um canal.")
+        self.canal.refresh_from_db()
+        self.assertEqual(self.canal.nome, "Canal do dono")
+        self.assertEqual(Canal.objects.filter(dono=self.dono).count(), 1)
         self.client.force_login(self.outro)
         resposta = self.client.post(url, {"nome": ""})
         self.assertEqual(resposta.status_code, 200)
@@ -162,10 +167,40 @@ class FluxoTransmissaoTests(TestCase):
 
     def test_duplicidade_mostra_recusa_sem_alterar_primeira_live(self):
         self.iniciar()
-        resposta = self.iniciar(nome="Duplicada")
+        resposta = self.client.post(
+            self.url_inicio(),
+            {"nome": "Duplicada", "modo": "normal", "tipo": "normal"},
+            follow=True,
+        )
+        self.assertRedirects(resposta, reverse("transmissoes:canal"))
         self.assertContains(resposta, "já possui uma transmissão ativa")
+        self.assertTemplateNotUsed(resposta, "transmissoes/transmissao_form.html")
         self.assertEqual(Transmissao.objects.count(), 1)
         self.assertEqual(Transmissao.objects.get().nome, "Live de hoje")
+
+    def test_rota_de_criacao_nao_exibe_formulario_com_live_ativa(self):
+        self.iniciar()
+        resposta = self.client.get(self.url_inicio(), follow=True)
+        self.assertRedirects(resposta, reverse("transmissoes:canal"))
+        self.assertContains(resposta, "já possui uma transmissão ativa")
+        self.assertTemplateNotUsed(resposta, "transmissoes/transmissao_form.html")
+        self.assertEqual(Transmissao.objects.count(), 1)
+
+    def test_post_invalido_tambem_e_bloqueado_com_live_ativa(self):
+        self.iniciar()
+        resposta = self.client.post(self.url_inicio(), {}, follow=True)
+        self.assertRedirects(resposta, reverse("transmissoes:canal"))
+        self.assertContains(resposta, "já possui uma transmissão ativa")
+        self.assertTemplateNotUsed(resposta, "transmissoes/transmissao_form.html")
+        self.assertEqual(Transmissao.objects.count(), 1)
+
+    def test_live_de_outro_canal_nao_bloqueia_formulario(self):
+        self.iniciar()
+        outro_canal = Canal.objects.create(nome="Outro canal", dono=self.outro)
+        self.client.force_login(self.outro)
+        resposta = self.client.get(self.url_inicio(outro_canal))
+        self.assertEqual(resposta.status_code, 200)
+        self.assertTemplateUsed(resposta, "transmissoes/transmissao_form.html")
 
     def test_outro_usuario_nao_pode_iniciar_ou_encerrar(self):
         self.iniciar()

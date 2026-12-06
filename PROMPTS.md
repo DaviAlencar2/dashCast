@@ -199,3 +199,33 @@ ausência da página Sobre antes da implementação. Ao final, 39 testes passara
 inclusive com `--shuffle` (seed `5926018361`), com cobertura de 98%. Hooks
 verificados também sobre os arquivos Python novos. Atualizados os números da
 validação no checklist, sem marcar novos critérios de implementação das USs.
+
+## 2026-12-06 — Arthur Araujo — bloqueio da rota de nova transmissão com sessão ativa
+
+Prompt:
+> impeca que o usuario consiga acessar a rota de criar nova transmissao caso ja haja uma ativa
+
+Resultado: aceito como veio — adicionada verificação de transmissão ativa
+na rota de início, após a autorização e antes de montar ou validar o formulário.
+GET e POST redirecionam ao painel com aviso quando há sessão ativa no canal.
+Mantidas as proteções da operação e do banco contra duplicidade. Atualizados
+testes de integração, critério da US08 e README. Confirmadas as falhas dos
+testes pelo comportamento anterior antes da implementação.
+Validação: 42 testes passaram, incluindo execução com `--shuffle` (seed
+`724751978`), cobertura de 98% e todos os hooks aprovados. Atualizados os
+resultados da validação e o critério existente de recusa por duplicidade no
+checklist, sem acrescentar itens pela alteração da spec.
+
+## 2026-12-06 — Arthur Araujo — aviso ao tentar criar um segundo canal
+
+Prompt:
+> adicione uma mensagem tambem a tentativa de criar um canal caso o usuario ja tenha um, nao apenas redirecionamento
+
+Resultado: aceito como veio — adicionado o aviso “Você já possui um canal.”
+antes do redirecionamento ao painel na rota de criação de canal, tanto em GET
+quanto em POST. Ampliado o teste existente para verificar o aviso e a
+preservação do canal. Confirmada a falha do teste pela ausência da mensagem
+antes da implementação. Atualizados README e spec de transmissão.
+Validação: teste específico passou, 42 testes passaram na esteira, cobertura
+total de 98% e todos os hooks aprovados. Checklist revisado, sem novos
+critérios atendidos além dos já registrados.

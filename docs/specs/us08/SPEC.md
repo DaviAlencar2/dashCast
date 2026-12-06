@@ -20,7 +20,7 @@ Em seguida deve preencher as informações referentes a transmissão, encontrada
 
 ## Critérios de aceitação
 
-1. Apenas uma transmissão ativa por vez. Deve mostrar ao usuário que já possui uma transmissão ativa, caso haja.
+1. Apenas uma transmissão ativa por vez. Caso o canal já possua uma ativa, a rota de iniciar transmissão deve redirecionar ao painel do canal com um aviso, sem exibir o formulário nem criar outra sessão, tanto no acesso direto quanto na tentativa de envio.
 2. Transmissão deve começar no modo selecionado pelo usuário (slow ou normal).
 3. Caso seja selecionado modo slow deve ser solicitado o tempo de maneira opcional.
 4. Quando preenchido, o tempo do slow deve seguir as regras de [TRANSMISSAO.md](../TRANSMISSAO.md). Valores inválidos devem ser recusados, informando o erro e sem iniciar a transmissão.

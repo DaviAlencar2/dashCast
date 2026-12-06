@@ -44,11 +44,15 @@ banco; não o apague automaticamente.
 
 Só o dono pode iniciar ou encerrar as transmissões do canal. O banco protege a
 regra de uma sessão ativa por canal, e tentativas duplicadas apresentam recusa.
+Com uma sessão ativa, acessar a rota de nova transmissão redireciona ao painel
+do canal com um aviso, sem exibir o formulário, inclusive em tentativas via POST.
 Encerrar novamente informa a situação e recusa a operação, preservando o
 primeiro horário. O logout é feito pelo botão **Sair**, via POST.
 
 A homepage e a página `/sobre/` são públicas. O rodapé compartilhado exibe
 copyright com o ano atual e o link **Sobre o DashCast**.
+Tentar criar outro canal redireciona ao painel com o aviso “Você já possui um
+canal.”, preservando o canal existente.
 
 O tempo do slow não possui teto de negócio; a persistência usa inteiro de
 64 bits, com o limite técnico correspondente. Frações não são arredondadas ou
@@ -76,7 +80,7 @@ uv run coverage run manage.py test
 uv run coverage report
 ```
 
-A validação de 06/12/2026 executou 39 testes, com cobertura total de 98%.
+A validação de 06/12/2026 executou 42 testes, com cobertura total de 98%.
 Os testes verificam cadastro, autenticação, propriedade do canal, dados
 inválidos, recusa de duplicidade, proteção CSRF, encerramento repetido e
 preservação das sessões, criação opcional de canal, homepage e página Sobre.

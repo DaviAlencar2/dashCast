@@ -32,6 +32,7 @@ def sobre(request):
 @login_required
 def novo_canal(request):
     if Canal.objects.filter(dono=request.user).exists():
+        messages.warning(request, "Você já possui um canal.")
         return redirect("transmissoes:canal")
     form = CanalForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
@@ -68,6 +69,9 @@ def meu_canal(request):
 def iniciar(request, canal_id):
     canal = get_object_or_404(Canal, pk=canal_id)
     verificar_dono(request.user, canal)
+    if canal.transmissoes.filter(encerrada_em__isnull=True).exists():
+        messages.warning(request, "Seu canal já possui uma transmissão ativa.")
+        return redirect("transmissoes:canal")
     form = TransmissaoForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         try:

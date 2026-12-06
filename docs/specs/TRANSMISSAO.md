@@ -21,6 +21,9 @@
 A criação do canal é opcional e ocorre após o cadastro. Usuários sem canal
 seguem para a página inicial após o login e podem escolher criar o canal
 quando quiserem iniciar suas próprias transmissões.
+Se o usuário já possuir um canal, acessar a rota de criação por GET ou POST
+deve redirecionar ao painel com um aviso de que ele já possui um canal, sem
+criar outro ou alterar o existente.
 
 ### Transmissão
 
