@@ -44,6 +44,13 @@ sistema de perguntas do agente, com as três opções, detalhamento dos ajustes
 e atualização do resultado após a resposta. Previsto o uso do chat apenas se
 a ferramenta estiver indisponível ou não for permitida no modo atual.
 
+## 2026-12-03 — DaviAlencar2 — conversão da especificação para Markdown
+
+Prompt:
+> **transforme o pdf de especificacao em, um md**
+
+Resultado: aceito como veio.
+
 ## 2026-12-04 — Arthur Araujo — ajuda para preencher o padrão ZeeSpec
 
 Prompt (duas mensagens relevantes, transcritas integralmente):
@@ -85,6 +92,22 @@ Prompt:
 Resultado: aceito como veio — simplificados `docs/PADRAO-SDD.md` e
 `docs/SPEC-GERAL.md` para apresentar o conceito do sistema. Regras específicas,
 dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinentes.
+
+## 2026-12-05 — DaviAlencar2 — histórias de usuário e divisão proposta
+
+Prompt:
+> quero um novo documento com todas as us, ja exitse um deocumento com us mas ele nao tem todas as us te mfalhas nele analise tudo e crie um documento com todas as us e uma propotsa de diovisao e faça o commit e push
+
+Resultado: aceito com ajustes — reunidas as dez histórias em `docs/historias-de-usuario.md`.
+A divisão inicial foi refeita conforme a sugestão do Arthur, na entrada seguinte.
+
+## 2026-12-05 — DaviAlencar2 — divisão de histórias conforme sugestão do Arthur
+
+Prompt:
+> pode refazer a divisao levando em conta o que arthur sugeriu
+
+Resultado: aceito como veio — adotada a divisão sugerida pelo Arthur, com Davi responsável
+pelas US1, US2, US3, US4 e US7 e Arthur pelas US5, US6, US8, US9 e US10.
 
 ## 2026-12-06 — Arthur Araujo — especificação da US10
 
@@ -229,3 +252,11 @@ antes da implementação. Atualizados README e spec de transmissão.
 Validação: teste específico passou, 42 testes passaram na esteira, cobertura
 total de 98% e todos os hooks aprovados. Checklist revisado, sem novos
 critérios atendidos além dos já registrados.
+
+## 2026-12-05 — DaviAlencar2 — ordem e dependências das histórias
+
+Prompt:
+> reveja a divisao de us, idealmente para nao ter choque de implemenatcao, e colcoar na ordem que deve ser implementado, ex: minha us1 depende da us8 dele, etx
+
+Resultado: aceito como veio — registrada a ordem de implementação, as dependências entre
+as histórias e a responsabilidade pelos modelos e contratos compartilhados.
