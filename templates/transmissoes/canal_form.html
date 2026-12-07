@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Criar canal{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="intro"><span class="eyebrow">SEU ESPAÇO / NO SEU TEMPO</span><h1>Dê um nome<br><span>ao seu canal.</span></h1><p>Crie seu canal quando quiser começar a transmitir. Você também pode deixar para depois.</p></section>
+  <section class="card auth-card" aria-labelledby="canal-titulo"><span class="eyebrow muted">UM NOVO COMEÇO</span><h2 id="canal-titulo">Criar canal</h2><p class="muted">Escolha como seu espaço será chamado.</p><form method="post">{% csrf_token %}{% include 'includes/form.html' %}<button class="button primary full" type="submit">Criar meu canal <span aria-hidden="true">→</span></button></form><p class="form-footer"><a href="{% url 'transmissoes:inicio' %}">Agora não</a></p></section>
+</div>
+{% endblock %}

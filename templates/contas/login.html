@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Entrar{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="intro">
+    <span class="eyebrow"><span class="signal" aria-hidden="true"></span> BOM TER VOCÊ POR AQUI</span>
+    <h1>Seu próximo<br><span>ao vivo começa aqui.</span></h1>
+    <p>Entre no seu espaço e prepare a próxima transmissão.</p>
+    <div class="intro-note"><span aria-hidden="true">◎</span><div><strong>Seu canal, no seu ritmo.</strong><p>Organize suas sessões em um só lugar.</p></div></div>
+  </section>
+  <section class="card auth-card" aria-labelledby="login-titulo">
+    <span class="eyebrow muted">BEM-VINDO DE VOLTA</span>
+    <h2 id="login-titulo">Entrar no DashCast</h2>
+    <p class="muted">Acesse sua conta para continuar.</p>
+    <form method="post">{% csrf_token %}{% include 'includes/form.html' %}<input type="hidden" name="next" value="{{ next }}"><button class="button primary full" type="submit">Entrar <span aria-hidden="true">→</span></button></form>
+    <p class="form-footer">Ainda não tem conta? <a href="{% url 'contas:cadastro' %}">Criar conta</a></p>
+  </section>
+</div>
+{% endblock %}
