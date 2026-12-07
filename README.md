@@ -1,8 +1,8 @@
 # DashCast
 
 O DashCast organiza canais e sessões de transmissão, com foco em chat e
-moderação. Esta etapa entrega cadastro, login, criação do canal e o ciclo de
-iniciar e encerrar transmissões. Chat e mensagens serão desenvolvidos depois.
+moderação. O sistema oferece cadastro, login, criação de canal, ciclo de
+transmissões e chat com envio restrito a assinantes quando configurado.
 O projeto usa Python e Django, com ambiente e dependências gerenciados por
 [uv](https://docs.astral.sh/uv/).
 
@@ -30,7 +30,7 @@ um banco novo. Caso sua cópia já tenha migrations de autenticação aplicadas 
 usuário padrão do Django, avalie a migração dos dados antes de alterar esse
 banco; não o apague automaticamente.
 
-## Fluxo disponível — US08 e US10
+## Cadastro, canal e transmissão — US08 e US10
 
 1. Crie a conta com nome completo, nome de usuário e senha em `/contas/cadastro/`.
 2. Entre em `/contas/login/`. Sem canal, você segue para a homepage em `/`;
@@ -56,13 +56,30 @@ canal.”, preservando o canal existente.
 
 O tempo do slow não possui teto de negócio; a persistência usa inteiro de
 64 bits, com o limite técnico correspondente. Frações não são arredondadas ou
-truncadas: são recusadas. Modo slow e tipo apenas para assinantes são somente
-configurações nesta fase. Não há envio de mensagens, chat, assinaturas,
-moderação, pagamentos ou vídeo; os critérios dessas partes das US08 e US10
-continuam pendentes. A lista de sessões encerradas não é um histórico de chat.
+truncadas: são recusadas. As recusas de envio por intervalo de slow mode e
+timeout dependem da US06 e da US05.
 
-Os apps próprios ficam em `apps/contas/` e `apps/transmissoes/`; `config/`
-permanece na raiz. Templates compartilhados ficam em `templates/` e o tema
+## Chat — US01 e US02
+
+1. Entre em outra conta e use **Ao vivo** na navegação para abrir uma transmissão.
+   O dono também pode usar **Abrir chat** no painel do canal.
+2. Envie uma mensagem e abra a mesma transmissão com outra conta. O feed busca
+   mensagens novas a cada dois segundos.
+3. Se a sessão for de assinantes, crie uma **Assinatura** no admin do Django para
+   o usuário e o canal, no estado **Ativa**. Para acessar o admin pela primeira
+   vez, crie uma conta com `uv run manage.py createsuperuser`. A assinatura é
+   administrada no projeto nesta etapa. Assinaturas de outros canais, canceladas
+   ou aguardando pagamento não autorizam o envio.
+4. Após encerrar, o dono pode abrir **Ver conversa** em **Transmissões
+   anteriores**. Quem já estiver na sala passa a ter acesso somente de leitura.
+
+O chat pertence à transmissão. Uma nova transmissão começa com uma conversa
+separada. As regras do envio estão em `apps/chat/services.py`. O SQLite usa
+transações `IMMEDIATE` para serializar o envio e o encerramento, de modo que
+a verificação de sessão ativa e a gravação ocorram juntas.
+
+Os apps próprios ficam em `apps/contas/`, `apps/transmissoes/` e `apps/chat/`;
+`config/` permanece na raiz. Templates compartilhados ficam em `templates/` e o tema
 escuro definido em [UI.md](docs/specs/UI.md) fica em `static/css/app.css`.
 O [plano](docs/plans/us08-us10/PLANO.md) registra o recorte desta entrega.
 
@@ -74,20 +91,18 @@ Os testes usam o runner do Django e banco de teste independente do banco local:
 uv run manage.py test --noinput
 uv run manage.py test --noinput --shuffle
 uv run manage.py test apps.contas.tests
+uv run manage.py test apps.chat.tests
 uv run manage.py test apps.transmissoes.tests.test_unitarios
 uv run manage.py test apps.transmissoes.tests.test_integracao
 uv run coverage run manage.py test
 uv run coverage report
 ```
 
-A validação de 06/12/2026 executou 42 testes, com cobertura total de 98%.
-Os testes verificam cadastro, autenticação, propriedade do canal, dados
-inválidos, recusa de duplicidade, proteção CSRF, encerramento repetido e
-preservação das sessões, criação opcional de canal, homepage e página Sobre.
-A unicidade é testada no banco e a disputa entre
-inícios é reproduzida de forma controlada; não foi realizado teste de carga
-com múltiplos processos. A revisão visual no navegador ficou pendente porque
-o acesso ao navegador da sessão estava indisponível.
+A validação de 06/12/2026 executou 52 testes, com cobertura total de 98%.
+Além dos fluxos de conta e transmissão, a suíte verifica envio, feed
+compartilhado, autenticação, CSRF, acesso de assinantes e leitura da conversa
+após o encerramento. Em Chromium, também foram verificados o feed entre duas
+sessões, o encerramento com a sala aberta e o envio restrito.
 
 ## Visão geral da esteira
 

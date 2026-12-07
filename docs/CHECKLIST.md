@@ -25,7 +25,7 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 98% sobre o código atual, com 42 testes em 06/12/2026; revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 98% sobre o código atual, com 52 testes em 06/12/2026; revalidar ao acrescentar funcionalidades.
 - [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
 - [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
 
@@ -53,20 +53,20 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US1 — Enviar mensagem no chat (Espectador)
 
-- [ ] **[Pendente]** Permitir enviar mensagens no chat de uma transmissão ao vivo.
-- [ ] **[Pendente]** Exibir as mensagens aos participantes, viabilizando interação em tempo real.
+- [x] **[Atendido]** Permitir enviar mensagens no chat de uma transmissão ao vivo.
+- [x] **[Atendido]** Exibir as mensagens aos participantes com atualização do feed a cada dois segundos.
 - [ ] **[Pendente]** Implementar a regra de recusa por intervalo de slow mode ainda não cumprido.
 - [ ] **[Pendente]** Implementar a regra de recusa por timeout ativo.
-- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
-- [ ] **[Pendente]** Testar envio permitido, recusa por slow mode e recusa por timeout.
+- [ ] **[Parcial]** Exibir mensagens de recusa. As recusas por intervalo de slow mode e timeout permanecem pendentes.
+- [ ] **[Parcial]** Testar envio permitido, recusa por slow mode e recusa por timeout. Envio coberto. As duas recusas dependem da US5 e da US6.
 
 ### US2 — Participar de chat restrito (Espectador)
 
-- [ ] **[Pendente]** Permitir participação em chat configurado para apenas assinantes.
-- [ ] **[Pendente]** Representar e verificar assinatura ativa do espectador no canal.
-- [ ] **[Pendente]** Recusar envio no modo apenas assinantes sem assinatura ativa.
-- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
-- [ ] **[Pendente]** Testar envio por assinante autorizado e recusa de espectador sem assinatura ativa.
+- [x] **[Atendido]** Permitir participação em chat configurado para apenas assinantes.
+- [x] **[Atendido]** Representar e verificar assinatura ativa do espectador no canal.
+- [x] **[Atendido]** Recusar envio no modo apenas assinantes sem assinatura ativa.
+- [x] **[Atendido]** Exibir mensagem de recusa compreensível ao usuário.
+- [x] **[Atendido]** Testar envio por assinante autorizado e recusa de espectador sem assinatura ativa.
 
 ### US3 — Enviar super chat (Espectador)
 
@@ -103,8 +103,8 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US8 — Iniciar transmissão (Streamer)
 
-- [ ] **[Parcial]** Permitir iniciar uma nova sessão de transmissão ao vivo com chat integrado: ciclo de transmissão implementado; chat integrado pendente.
-- [ ] **[Pendente]** Disponibilizar a sala de bate-papo da sessão iniciada.
+- [x] **[Atendido]** Permitir iniciar nova sessão de transmissão ao vivo com chat integrado.
+- [x] **[Atendido]** Disponibilizar a sala de bate-papo da sessão iniciada.
 - [x] **[Atendido]** Recusar a abertura de outra sessão ao vivo se já houver uma ativa no mesmo canal: GET e POST da rota de criação redirecionam ao painel com aviso, sem exibir o formulário.
 - [x] **[Atendido]** Exibir mensagem de recusa compreensível ao usuário.
 - [x] **[Atendido]** Testar abertura válida e tentativa de abertura duplicada.
@@ -119,15 +119,15 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 ### US10 — Encerrar transmissão (Streamer)
 
 - [x] **[Atendido]** Permitir encerrar a sessão de transmissão ao vivo.
-- [ ] **[Pendente]** Congelar o chat para novas mensagens após o encerramento.
-- [ ] **[Pendente]** Arquivar o histórico da conversa.
-- [ ] **[Parcial]** Testar encerramento, bloqueio de novas mensagens e preservação do histórico: encerramento e preservação da sessão cobertos; testes de mensagens pendentes.
+- [x] **[Atendido]** Congelar o chat para novas mensagens após o encerramento.
+- [x] **[Atendido]** Arquivar o histórico da conversa por transmissão.
+- [x] **[Atendido]** Testar encerramento, bloqueio de novas mensagens e preservação do histórico.
 
 ## 4. Autenticação, autorização e integração funcional (§§4, 8 e 11)
 
 **Situação inicial:** Pendente: 7.
 
-- [ ] **[Parcial]** Disponibilizar autenticação para os papéis previstos na proposta: cadastro e login implementados; operações de espectador e moderador pendentes.
+- [ ] **[Parcial]** Disponibilizar autenticação para os papéis previstos na proposta: cadastro, login e operações iniciais de espectador implementados. Operações de moderador pendentes.
 - [ ] **[Pendente]** Diferenciar o que Espectador, Moderador e Streamer podem visualizar e executar.
 - [ ] **[Pendente]** Aplicar as permissões no back-end, não apenas ocultar elementos na interface.
 - [ ] **[Pendente]** Respeitar o escopo do canal nas operações que dependem dele, como concessão de moderação e timeout.
@@ -260,8 +260,8 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 42 testes da etapa atual.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 42 testes passaram com a seed `724751978` em 06/12/2026.
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 52 testes da etapa atual.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 52 testes passaram em 06/12/2026.
 - [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 98%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
@@ -271,8 +271,8 @@ A especificação exige pelo menos três histórias com recusa. A devolutiva ide
 - [ ] **[Pendente]** US1: testar envio permitido após o intervalo e sem timeout.
 - [ ] **[Pendente]** US1: testar recusa por slow mode.
 - [ ] **[Pendente]** US1: testar recusa por timeout ativo.
-- [ ] **[Pendente]** US2: testar envio permitido por assinante ativo.
-- [ ] **[Pendente]** US2: testar recusa por ausência de assinatura ativa no modo restrito.
+- [x] **[Atendido]** US2: testar envio permitido por assinante ativo.
+- [x] **[Atendido]** US2: testar recusa por ausência de assinatura ativa no modo restrito.
 - [ ] **[Pendente]** US5: testar timeout permitido contra espectador.
 - [ ] **[Pendente]** US5: testar recusa de timeout contra streamer.
 - [ ] **[Pendente]** US5: testar recusa de timeout contra outro moderador.
@@ -362,7 +362,7 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [ ] **[Pendente]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2).
 - [x] **[Atendido]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
 - [ ] **[Pendente]** Incluir link da proposta aprovada.
-- [ ] **[Parcial]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; README descreve o recorte da US08 e da US10 e as funcionalidades ainda pendentes.
+- [ ] **[Parcial]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; README descreve os fluxos da US01, US02, US08 e US10 e as recusas de envio ainda pendentes.
 - [ ] **[Pendente]** Listar as cinco histórias escolhidas para demonstração.
 - [ ] **[A verificar]** Revisar todas as instruções a partir de um clone limpo.
 
