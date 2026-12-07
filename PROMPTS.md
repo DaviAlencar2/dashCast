@@ -98,14 +98,17 @@ dados, permissões, fluxos e decisões técnicas ficam nas USs e specs pertinent
 Prompt:
 > quero um novo documento com todas as us, ja exitse um deocumento com us mas ele nao tem todas as us te mfalhas nele analise tudo e crie um documento com todas as us e uma propotsa de diovisao e faça o commit e push
 
-Resultado: pendente de revisão.
+Resultado: aceito com ajustes — reunidas as dez histórias em `docs/historias-de-usuario.md`.
+A divisão inicial foi refeita conforme a sugestão do Arthur, na entrada seguinte.
 
 ## 2026-12-05 — DaviAlencar2 — divisão de histórias conforme sugestão do Arthur
 
 Prompt:
 > pode refazer a divisao levando em conta o que arthur sugeriu
 
-Resultado: pendente de revisão.
+Resultado: aceito como veio — adotada a divisão sugerida pelo Arthur, com Davi responsável
+pelas US1, US2, US3, US4 e US7 e Arthur pelas US5, US6, US8, US9 e US10.
+
 ## 2026-12-06 — Arthur Araujo — especificação da US10
 
 Prompt:
@@ -255,4 +258,5 @@ critérios atendidos além dos já registrados.
 Prompt:
 > reveja a divisao de us, idealmente para nao ter choque de implemenatcao, e colcoar na ordem que deve ser implementado, ex: minha us1 depende da us8 dele, etx
 
-Resultado: pendente de revisão.
+Resultado: aceito como veio — registrada a ordem de implementação, as dependências entre
+as histórias e a responsabilidade pelos modelos e contratos compartilhados.
