@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Operação recusada{% endblock %}
+{% block content %}<section class="card status-card"><span class="eyebrow">TRANSMISSÃO / AVISO</span><h1>Operação recusada<span>.</span></h1><p role="alert">{{ motivo }}</p><a class="button primary" href="{% url 'transmissoes:canal' %}">Voltar ao meu canal →</a></section>{% endblock %}

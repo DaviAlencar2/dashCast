@@ -106,3 +106,146 @@ Prompt:
 > pode refazer a divisao levando em conta o que arthur sugeriu
 
 Resultado: pendente de revisão.
+## 2026-12-06 — Arthur Araujo — especificação da US10
+
+Prompt:
+> no mesmos moldes da us08 que especifiquei agora em specs, crie a us10 para dar seguimento ao desenvolvimento
+
+Resultado: aceito como veio — criada `docs/specs/us10/SPEC.md` no formato
+da US08, com encerramento da transmissão, autorização pelo dono do canal,
+bloqueio de novas mensagens e preservação do histórico. Referenciadas as
+decisões existentes de transmissão e autorização e a US08. Adicionada uma
+referência à spec no checklist, mantendo os critérios de implementação e
+testes pendentes.
+
+## 2026-12-06 — Arthur Araujo — revisão de prompts antes de commits e uso do checklist
+
+Prompt:
+> adicione também ao agents md a ideia de voce nao poder commitar caso haja algo pendente de revisao em prompts.md e alem disso, adicione uma restricao: nao adicione uma linha no checklist quando uma spec for criada referente a uma us
+
+Resultado: aceito como veio — atualizado `AGENTS.md` para impedir commits
+enquanto houver qualquer entrada pendente de revisão em `PROMPTS.md`, mesmo
+com autorização prévia para commitar, e para proibir acréscimos ao checklist
+apenas pela criação de uma spec de US. Removida a anotação de criação da spec
+da US10 do checklist, preservando os critérios existentes.
+
+## 2026-12-06 — Arthur Araujo — plano de desenvolvimento da US08 e da US10
+
+Prompt (pedido e correção posterior, transcritos literalmente):
+> sendo assim, desenvolva um plano para o desenvolvimento de us08 e us10, considere que tambem deve desenvolver a parte de login, cadastro de usuario, mas nao desenvolva nada de mensagem por enquanto, foque apenas em transmissao, coloque o plano em plans e indique as us referentes
+>
+> Na verdade, o canal deve ser criado em etapa posterior mesmo
+
+Contexto: a correção substitui a escolha inicial de criar o canal junto com
+o cadastro. O plano considera criação do canal em etapa posterior.
+
+Resultado: aceito com ajustes — criado `docs/plans/us08-us10/PLANO.md` com
+etapas de cadastro, login, criação posterior do canal, início e encerramento
+de transmissões. Indicadas as relações com a US08 e a US10, a sequência TDD,
+as decisões técnicas propostas, as dúvidas de comportamento e as validações
+futuras. Mensagens e os critérios relacionados ao chat ficam adiados; nenhuma
+implementação foi criada e o checklist não foi alterado.
+
+## 2026-12-06 — Arthur Araujo — diretrizes de UI, organização dos apps e unidade do slow mode
+
+Prompt:
+> adicione ao plano o seguinte: seguir UI.md, usar uma pasta apps para juntar os apps menos o config, e adicione ao plano e transmissao.md a ideia de que a medida de tempo do slow é minutos
+
+Resultado: aceito com ajustes — atualizado `docs/plans/us08-us10/PLANO.md`
+para seguir `docs/specs/UI.md`, reunir os apps próprios em `apps/` e manter
+`config/` na raiz. Definidos minutos como unidade do tempo opcional do slow
+mode no plano e em `docs/specs/TRANSMISSAO.md`, incluindo a unidade na previsão
+dos formulários, persistência, exibição e testes. Na versão inicial, a unidade
+deixou de ser uma decisão pendente; limites e aceitação de minutos fracionários
+ficaram em aberto. Ajustes posteriores: tempo opcional inteiro em minutos, mínimo de 1 e
+sem máximo de negócio; encerramento repetido ou sem sessão ativa deve informar
+a situação e recusar a operação, preservando o primeiro registro. Essas regras
+foram incorporadas ao plano e às specs na entrada seguinte. O checklist não
+foi alterado.
+
+## 2026-12-06 — Arthur Araujo — regras do tempo de slow mode e do encerramento repetido
+
+Prompt (pedido e complemento, transcritos literalmente):
+> defina que o campo tempo do slow deve ser int, ou seja, nao aceitar tempos quebrados, e o encerramento repetido deve informar a situacao e apresentar recusa, preservando o primeiro registro, no prompts md gerado com esse prompt ja coloque aceito como veio e no anterior com ajustes
+>
+> alem disso, tambem defina que o min do tempo de slow é 1 e nao tem maximo
+
+Resultado: aceito como veio — atualizado o plano da US08 e da US10 e as specs
+de transmissão, US08 e US10. O tempo opcional de slow mode passa a aceitar
+somente minutos inteiros, com mínimo de 1 e sem limite máximo de negócio.
+Encerramento repetido ou sem transmissão ativa deve informar a situação e
+recusar a operação, preservando o primeiro registro e horário de encerramento.
+Resolvidas as pendências de comportamento registradas no plano e atualizado
+o resultado da entrada anterior para `aceito com ajustes`, com os ajustes
+descritos. O checklist não foi alterado.
+
+## 2026-12-06 — Arthur Araujo — implementação do plano da US08 e da US10
+
+Prompt:
+> implemente o plano
+
+Contexto: `docs/plans/us08-us10/PLANO.md`, com os ajustes aprovados sobre UI,
+apps em `apps/`, canal criado após o cadastro, slow em minutos inteiros a
+partir de 1 e recusa de encerramento repetido preservando o primeiro registro.
+
+Resultado: aceito com ajustes — implementados cadastro, login e logout,
+criação posterior do canal, configuração, início e encerramento de
+transmissões, autorização pelo dono e telas conforme `UI.md`. Geradas as
+migrations dos apps `contas` e `transmissoes`, sem desenvolver mensagens.
+Seguido TDD: falhas iniciais por ausência das rotas e dos modelos, seguidas
+de 36 testes passando e cobertura de 98%. A suíte também passou com
+`--shuffle`, seed `1112361969`. Verificados os hooks também sobre
+os arquivos Python novos. README e critérios comprovados do checklist
+atualizados, mantendo chat e histórico de conversa pendentes. Revisão visual
+no navegador não realizada por indisponibilidade do acesso ao navegador.
+Como ajustes, a criação do canal passou a ser opcional, com homepage para
+usuários sem canal, e o rodapé passou a exibir copyright e link para a página
+Sobre. Ajustes incorporados na entrada seguinte.
+
+## 2026-12-06 — Arthur Araujo — canal opcional, homepage e página Sobre
+
+Prompt:
+> torne a criacao de canal opcional, crie uma homepage para redirecionar os usuarios que nao criarem canal, remova o texto atual do footer, adicione algo como copyright e redirecionamento para uma pagina about, e coloque o prompt anterior como aceito com ajustes
+
+Resultado: aceito como veio — criação de canal tornou-se opcional, com
+homepage após login para usuários sem canal e opção “Agora não” na criação.
+Mantido o painel para quem já possui canal. Criadas homepage pública e página
+Sobre, substituído o rodapé por copyright com ano atual e link para Sobre.
+Atualizados testes, README e a spec de transmissão; acrescentado ajuste datado
+ao plano, preservando o fluxo originalmente usado. A implementação anterior
+foi registrada como `aceito com ajustes`, com os ajustes descritos.
+Seguido TDD: testes falharam pelo redirecionamento obrigatório anterior e pela
+ausência da página Sobre antes da implementação. Ao final, 39 testes passaram,
+inclusive com `--shuffle` (seed `5926018361`), com cobertura de 98%. Hooks
+verificados também sobre os arquivos Python novos. Atualizados os números da
+validação no checklist, sem marcar novos critérios de implementação das USs.
+
+## 2026-12-06 — Arthur Araujo — bloqueio da rota de nova transmissão com sessão ativa
+
+Prompt:
+> impeca que o usuario consiga acessar a rota de criar nova transmissao caso ja haja uma ativa
+
+Resultado: aceito como veio — adicionada verificação de transmissão ativa
+na rota de início, após a autorização e antes de montar ou validar o formulário.
+GET e POST redirecionam ao painel com aviso quando há sessão ativa no canal.
+Mantidas as proteções da operação e do banco contra duplicidade. Atualizados
+testes de integração, critério da US08 e README. Confirmadas as falhas dos
+testes pelo comportamento anterior antes da implementação.
+Validação: 42 testes passaram, incluindo execução com `--shuffle` (seed
+`724751978`), cobertura de 98% e todos os hooks aprovados. Atualizados os
+resultados da validação e o critério existente de recusa por duplicidade no
+checklist, sem acrescentar itens pela alteração da spec.
+
+## 2026-12-06 — Arthur Araujo — aviso ao tentar criar um segundo canal
+
+Prompt:
+> adicione uma mensagem tambem a tentativa de criar um canal caso o usuario ja tenha um, nao apenas redirecionamento
+
+Resultado: aceito como veio — adicionado o aviso “Você já possui um canal.”
+antes do redirecionamento ao painel na rota de criação de canal, tanto em GET
+quanto em POST. Ampliado o teste existente para verificar o aviso e a
+preservação do canal. Confirmada a falha do teste pela ausência da mensagem
+antes da implementação. Atualizados README e spec de transmissão.
+Validação: teste específico passou, 42 testes passaram na esteira, cobertura
+total de 98% e todos os hooks aprovados. Checklist revisado, sem novos
+critérios atendidos além dos já registrados.

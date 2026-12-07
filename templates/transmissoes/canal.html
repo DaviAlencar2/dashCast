@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ canal.nome }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">SEU PAINEL / VISÃO GERAL</span><h1>{{ canal.nome }}<span>.</span></h1><p class="muted">Seu espaço. Suas transmissões.</p></div><span class="badge{% if ativa %} live{% endif %}">{% if ativa %}<span class="signal" aria-hidden="true"></span> AO VIVO{% else %}FORA DO AR{% endif %}</span></div>
+<div class="dashboard">
+  <section class="card session-card" aria-labelledby="sessao-titulo">
+    {% if ativa %}
+      <div class="session-visual is-live"><span class="broadcast" aria-hidden="true">◉</span><span class="eyebrow">TRANSMISSÃO EM ANDAMENTO</span></div>
+      <div class="session-content"><span class="eyebrow muted">AGORA NO SEU CANAL</span><h2 id="sessao-titulo">{{ ativa.nome }}</h2><p class="muted">Iniciada em {{ ativa.iniciada_em|date:"d/m/Y H:i" }}</p><dl class="details"><div><dt>Modo</dt><dd>{{ ativa.get_modo_display }}</dd></div><div><dt>Acesso</dt><dd>{{ ativa.get_tipo_display }}</dd></div>{% if ativa.modo == 'slow' %}<div><dt>Tempo do slow</dt><dd>{% if ativa.tempo_slow_minutos %}{{ ativa.tempo_slow_minutos }} minutos{% else %}Sem tempo definido{% endif %}</dd></div>{% endif %}</dl><form method="post" action="{% url 'transmissoes:encerrar' canal.pk ativa.pk %}">{% csrf_token %}<button class="button danger" type="submit"><span aria-hidden="true">■</span> Encerrar transmissão</button></form></div>
+    {% else %}
+      <div class="session-visual"><span class="broadcast" aria-hidden="true">◎</span><span class="eyebrow">SEU PRÓXIMO MOMENTO</span></div><div class="session-content"><span class="eyebrow muted">TUDO PRONTO POR AQUI</span><h2 id="sessao-titulo">Vamos ao vivo?</h2><p class="muted">Comece uma nova sessão no seu canal.</p><a class="button primary" href="{% url 'transmissoes:iniciar' canal.pk %}"><span aria-hidden="true">+</span> Iniciar transmissão</a></div>
+    {% endif %}
+  </section>
+  <aside class="card channel-info"><span class="eyebrow muted">SEU CANAL</span><div class="avatar" aria-hidden="true">{{ canal.nome|first|upper }}</div><h2>{{ canal.nome }}</h2><p class="muted">@{{ user.username }}</p><div class="divider"></div><span class="eyebrow muted">PRÓXIMO PASSO</span><p>{% if ativa %}Sua sessão está em andamento. Você pode encerrá-la quando quiser.{% else %}Escolha um nome e configure os detalhes para iniciar uma transmissão.{% endif %}</p></aside>
+</div>
+<section class="history" aria-labelledby="historico-titulo"><div class="section-bar"><h2 id="historico-titulo">Transmissões anteriores</h2><span class="muted">{{ encerradas|length }} sessões encerradas</span></div>{% for live in encerradas %}<article class="history-row"><span class="history-icon" aria-hidden="true">↗</span><div><h3>{{ live.nome }}</h3><p class="muted">{{ live.iniciada_em|date:"d/m/Y H:i" }} → {{ live.encerrada_em|date:"d/m/Y H:i" }}</p></div><span class="badge">Encerrada</span></article>{% empty %}<div class="empty-state"><span aria-hidden="true">◷</span><p>Um novo começo espera por você.</p><p class="muted">Suas sessões encerradas aparecerão aqui.</p></div>{% endfor %}</section>
+{% endblock %}

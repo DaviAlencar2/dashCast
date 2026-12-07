@@ -101,6 +101,10 @@ Para funcionalidades e correções de comportamento, siga o ciclo:
 - Só crie commits ou envie alterações ao remoto quando houver autorização do
   integrante na conversa. Preserve a identidade Git configurada e eventuais
   configurações de assinatura existentes.
+- Antes de criar qualquer commit, consulte `PROMPTS.md`. Se houver alguma
+  entrada com resultado `pendente de revisão`, não faça o commit, mesmo que
+  sua criação já tenha sido autorizada. Aguarde a avaliação do integrante e
+  atualize o registro com a resposta real antes de prosseguir.
 
 ## Artefatos de IA são código
 
@@ -118,6 +122,9 @@ Para funcionalidades e correções de comportamento, siga o ciclo:
   arquivo real de segredos fora do Git e documente apenas valores fictícios
   em `.env.example`.
 - Sempre que terminar de entregar uma feature, algum pedido ou artefato, verifique o `docs/CHECKLIST.md` em busca de algum critério que possa ser atualizado.
+- Ao criar uma spec referente a uma US, não acrescente linhas, notas ou itens
+  ao `docs/CHECKLIST.md` apenas para registrar a criação da spec. A criação do
+  documento não comprova a implementação nem os testes da US.
 
 ## Planos e especificações
 

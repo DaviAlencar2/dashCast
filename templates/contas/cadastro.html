@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Criar conta{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="intro">
+    <span class="eyebrow"><span class="signal" aria-hidden="true"></span> SEU ESPAÇO COMEÇA AQUI</span>
+    <h1>Grandes momentos.<br><span>Seu canal.</span></h1>
+    <p>Crie sua conta e dê o primeiro passo para o seu próximo ao vivo.</p>
+    <div class="intro-note"><span aria-hidden="true">↗</span><div><strong>Um lugar para a sua comunidade.</strong><p>Você cria o canal quando estiver pronto.</p></div></div>
+  </section>
+  <section class="card auth-card" aria-labelledby="cadastro-titulo">
+    <span class="eyebrow muted">01 / SUA CONTA</span>
+    <h2 id="cadastro-titulo">Criar conta</h2>
+    <p class="muted">Vamos começar pelo básico.</p>
+    <form method="post">{% csrf_token %}{% include 'includes/form.html' %}<button class="button primary full" type="submit">Criar minha conta <span aria-hidden="true">→</span></button></form>
+    <p class="form-footer">Já tem uma conta? <a href="{% url 'contas:login' %}">Entrar</a></p>
+  </section>
+</div>
+{% endblock %}
