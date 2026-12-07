@@ -249,3 +249,10 @@ antes da implementação. Atualizados README e spec de transmissão.
 Validação: teste específico passou, 42 testes passaram na esteira, cobertura
 total de 98% e todos os hooks aprovados. Checklist revisado, sem novos
 critérios atendidos além dos já registrados.
+
+## 2026-12-05 — DaviAlencar2 — ordem e dependências das histórias
+
+Prompt:
+> reveja a divisao de us, idealmente para nao ter choque de implemenatcao, e colcoar na ordem que deve ser implementado, ex: minha us1 depende da us8 dele, etx
+
+Resultado: pendente de revisão.

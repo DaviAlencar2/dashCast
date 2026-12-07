@@ -85,11 +85,28 @@ A divisão segue a sugestão do Arthur. Davi assume o fluxo das mensagens no cha
 | US7 · Excluir mensagem inadequada | 2 | US10 · Encerrar transmissão | 4 |
 | **Total** | **20** | **Total** | **20** |
 
-### Pontos de integração
+### Ordem de implementação
 
-- **Envio e ciclo da live (US1, US8 e US10).** Combinar como o chat identifica a transmissão e consulta seu estado. Integrar a abertura da sala, o envio de mensagens durante a live e o bloqueio de novos envios após o encerramento, com preservação do histórico.
-- **Envio e restrições (US1, US5 e US6).** Combinar como o chat consulta o timeout ativo e o intervalo do modo lento. Validar juntos o envio permitido e as duas recusas, com uma mensagem compreensível ao espectador.
-- **Mensagens e permissões (US4, US7 e US9).** Combinar como o chat identifica os moderadores do canal. Validar a entrega do reporte à moderação e verificar que, após a revogação da permissão, o usuário perde a capacidade de excluir mensagens naquele canal.
+A primeira entrega integrada é a **US8 do Arthur + o envio básico da US1 do Davi**. A US1 começa assim que houver uma transmissão aberta para associar à mensagem. O aceite completo da US1 vem depois de ligar o envio ao timeout da US5 e ao modo lento da US6.
+
+| Etapa | Arthur | Davi | Dependência ou teste em conjunto |
+| --- | --- | --- | --- |
+| 1 · Abrir a live | Implementar **US8** com a base de canal e transmissão. Com o canal disponível, implementar **US9** para conceder, consultar e revogar moderação. | Preparar os testes de envio usando o contrato da transmissão. | A US8 entrega o ID da live e a consulta do seu estado. A US9 entrega a consulta de permissão por usuário e canal. |
+| 2 · Enviar e configurar | Com **US8 e US9**, implementar **US5** (timeout) e **US6** (modo lento). A **US10** pode começar assim que a US8 entrar. | Com **US8**, implementar o envio e o feed da **US1**. Com **US5 e US6**, completar as validações do envio. | Abrir uma live, enviar de um navegador e ver a mensagem em outro. Depois verificar as duas recusas de envio e, com a US10, o bloqueio após o encerramento e a preservação do histórico. |
+| 3 · Completar o chat | Revisar com Davi os pontos em que o chat consome as permissões e o estado da transmissão. | Implementar **US2** sobre o envio da US1. Em seguida, ligar a **US3** ao mesmo fluxo de envio. Com mensagens da **US1** e permissões da **US9**, implementar **US4** (reportar) e **US7** (excluir). | Conferir assinatura no canal e destaque no feed. Conferir que o reporte chega à moderação, que a exclusão some também em outro navegador e que a permissão revogada impede ação no canal. |
+
+US4 e US7 podem avançar assim que as duas bases estiverem disponíveis, na ordem que for mais conveniente para Davi. A US10 pode ter suas regras testadas junto à US8. O aceite de congelamento do chat e arquivamento usa mensagens reais da US1.
+
+### Contratos e arquivos compartilhados
+
+| Responsável | Implementa e mantém | Interface que o outro usa |
+| --- | --- | --- |
+| Arthur | `Canal`, `Transmissao`, permissões por canal e timeout. Também mantém os campos de estado da live e de configuração do chat no modelo de transmissão. | ID, canal e estado da transmissão, modo apenas assinantes, intervalo do modo lento, timeout ativo e permissão de moderador naquele canal. |
+| Davi | `Mensagem`, `Reporte`, vínculo de assinatura para a US2, envio, consulta do feed e interface do chat. | Fluxo de envio e consulta das mensagens que Arthur precisa exercitar para validar restrições e encerramento. |
+
+- Na US8, Arthur publica a base de canal e transmissão com suas migrations antes de Davi ligar `Mensagem` à live. Na US2, Davi acrescenta o vínculo de assinatura depois da migration de `Canal` e combina com Arthur o campo de modo restrito na transmissão.
+- Arthur altera a política e o estado de moderação. Davi concentra a leitura desses dados e as recusas no fluxo de envio. O teste integrado da US1 combina as duas partes com registros reais.
+- Quando duas histórias precisarem alterar o mesmo arquivo ou criar migrations no mesmo app, integrem primeiro a alteração da história da qual a outra depende. Atualizem a segunda branch a partir dessa base antes de gerar sua migration.
 
 ## Documentos consultados
 
