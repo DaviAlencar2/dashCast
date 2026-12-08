@@ -260,3 +260,47 @@ Prompt:
 
 Resultado: aceito como veio — registrada a ordem de implementação, as dependências entre
 as histórias e a responsabilidade pelos modelos e contratos compartilhados.
+
+## 2026-12-06 — DaviAlencar2 — US01 e US02 a partir da base de transmissões
+
+Prompt:
+
+> Use como base a implementação de contas, canais e transmissões do PR #4.
+> Abra uma branch de feature com nome descritivo e implemente o envio e o feed
+> compartilhado da US01, além da restrição de envio para assinantes da US02.
+>
+> **US01 — Enviar mensagens no chat**
+>
+> - Permita que participantes autenticados enviem mensagens de texto durante
+>   uma transmissão ativa. Vincule cada mensagem à transmissão e ao autor
+>   autenticado. Recuse mensagens vazias e envios anônimos.
+> - Atualize o feed para quem está na mesma sala sem recarregar a página.
+>   Ao encerrar a transmissão, bloqueie novos envios e mantenha a conversa
+>   disponível para leitura. Cada nova sessão deve ter seu próprio feed.
+>
+> **US02 — Participar do chat restrito**
+>
+> - Use a configuração de transmissão para apenas assinantes já existente.
+>   Autorize o envio somente se o usuário tiver assinatura ativa no canal da
+>   sessão. Recuse com mensagem clara quando a assinatura estiver ausente,
+>   cancelada, aguardando pagamento ou ativa apenas em outro canal.
+> - Permita a leitura do feed por participantes autenticados. Em transmissões
+>   de tipo normal, permita o envio sem assinatura, respeitando as regras da
+>   US01. Use a administração do Django para configurar assinaturas de teste.
+>
+> **Dependências e validação**
+>
+> - Adie a integração com o timeout da US05 e com o intervalo de slow mode
+>   da US06. Registre a US01 como parcial até ligar essas recusas ao envio.
+> - Cubra os casos de sucesso e recusa com testes Django. Valide no navegador
+>   a atualização do feed entre duas contas, a leitura após o encerramento
+>   e a diferença de acesso entre assinante e não assinante.
+
+Resultado: aceito como veio — implementados envio e feed da US01 e restrição
+por assinatura ativa do canal da US02 na branch `feat/chat-e-assinaturas`, criada
+a partir do PR #4. O chat consome a abertura e o encerramento da transmissão
+da base do Arthur. As recusas por intervalo de slow mode e timeout permanecem
+pendentes dos contratos da US06 e da US05.
+Validação: 52 testes passaram em ordem normal e com `--shuffle`, com 98% de
+cobertura. Em Chromium, foram conferidos o feed entre contas, a leitura após
+o encerramento e o envio restrito a assinantes.

@@ -1,0 +1,37 @@
+from typing import ClassVar
+
+from django.conf import settings
+from django.db import models
+from django.utils import timezone
+
+from apps.transmissoes.models import Canal, Transmissao
+
+
+class Assinatura(models.Model):
+    class Status(models.TextChoices):
+        ATIVA = "ativa", "Ativa"
+        CANCELADA = "cancelada", "Cancelada"
+        AGUARDANDO = "aguardando", "Aguardando pagamento"
+
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    canal = models.ForeignKey(Canal, on_delete=models.CASCADE)
+    status = models.CharField(max_length=10, choices=Status.choices)
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(
+                fields=["usuario", "canal"], name="uma_assinatura_por_usuario_e_canal"
+            ),
+        )
+
+
+class Mensagem(models.Model):
+    transmissao = models.ForeignKey(
+        Transmissao, on_delete=models.CASCADE, related_name="mensagens"
+    )
+    autor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    texto = models.TextField()
+    enviada_em = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        ordering: ClassVar[list[str]] = ["pk"]

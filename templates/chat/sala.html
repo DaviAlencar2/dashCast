@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ transmissao.nome }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'chat:ao_vivo' %}">← Transmissões ao vivo</a>
+<h1>{{ transmissao.nome }}</h1>
+<p class="muted">{{ transmissao.canal.nome }} · {{ transmissao.get_tipo_display }}</p>
+
+<section class="card chat-sala"
+         aria-labelledby="chat-titulo"
+         {% if not transmissao.encerrada_em %}data-feed="{% url 'chat:feed' transmissao.pk %}"{% endif %}>
+  <h2 id="chat-titulo">Chat</h2>
+  <ol class="chat-mensagens" role="log" aria-labelledby="chat-titulo">
+    {% for mensagem in mensagens %}
+      <li data-mensagem="{{ mensagem.pk }}">
+        <strong>{{ mensagem.autor.username }}</strong>
+        <span class="muted chat-hora">{{ mensagem.enviada_em|time:'H:i' }}</span>
+        <p>{{ mensagem.texto }}</p>
+      </li>
+    {% empty %}
+      <li class="muted" data-chat-vazio>Nenhuma mensagem ainda.</li>
+    {% endfor %}
+  </ol>
+  <p role="status" class="chat-status" data-chat-status>{{ motivo|default_if_none:"" }}</p>
+  {% if form.non_field_errors %}
+    <div class="error-summary" role="alert">{{ form.non_field_errors }}</div>
+  {% endif %}
+  {% if not motivo %}
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.errors %}<div role="alert">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="button primary" type="submit">Enviar</button>
+    </form>
+  {% endif %}
+</section>
+{% if not transmissao.encerrada_em %}<script src="{% static 'js/chat.js' %}" defer></script>{% endif %}
+{% endblock %}

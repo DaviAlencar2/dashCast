@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Transmissões ao vivo{% endblock %}
+{% block content %}
+<h1>Transmissões ao vivo</h1>
+<ul class="chat-sessoes">
+  {% for transmissao in transmissoes %}
+    <li class="card">
+      <a href="{% url 'chat:sala' transmissao.pk %}">{{ transmissao.nome }}</a>
+      <p class="muted">{{ transmissao.canal.nome }} · {{ transmissao.get_tipo_display }}</p>
+    </li>
+  {% empty %}
+    <li>Nenhuma transmissão ao vivo no momento.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
