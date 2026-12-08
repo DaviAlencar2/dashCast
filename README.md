@@ -2,7 +2,8 @@
 
 O DashCast organiza canais e sessões de transmissão, com foco em chat e
 moderação. O sistema oferece cadastro, login, criação de canal, ciclo de
-transmissões e chat com envio restrito a assinantes quando configurado.
+transmissões, seguimento de canais, moderadores, timeout e modo lento.
+O chat também permite restringir o envio a assinantes ativos.
 O projeto usa Python e Django, com ambiente e dependências gerenciados por
 [uv](https://docs.astral.sh/uv/).
 
@@ -17,7 +18,7 @@ docker compose up --build
 
 Acesse <http://localhost:8000/>. O Compose inicia o PostgreSQL 18, aguarda a
 verificação de saúde do banco, aplica as migrations e inicia o Gunicorn com
-dois workers e quatro threads por worker. O servidor usa Python 3.14 e
+dois workers e 16 threads por worker. O servidor usa Python 3.14 e
 instala as dependências do `uv.lock`. O WhiteNoise serve CSS, JavaScript e
 arquivos do admin coletados na construção da imagem. O debug fica desativado.
 
@@ -39,12 +40,34 @@ docker compose exec -e COVERAGE_FILE=/tmp/dashcast.coverage web python -m covera
 docker compose exec -e COVERAGE_FILE=/tmp/dashcast.coverage web python -m coverage report
 ```
 
-A criação de contas e canais segue os fluxos abaixo. Não há carga automática
-de contas de demonstração nesta etapa. O banco SQLite local não é importado
-automaticamente para o PostgreSQL. As decisões de execução estão em
+A criação de contas e canais segue os fluxos abaixo. A carga de demonstração
+é opcional e usa o comando da próxima seção. O banco SQLite local não é
+importado automaticamente para o PostgreSQL. As decisões de execução estão em
 [INFRAESTRUTURA.md](docs/specs/INFRAESTRUTURA.md).
 
-## Preparação do ambiente sem Docker
+## Contas de demonstração
+
+Com os serviços iniciados, prepare os dados em uma linha:
+
+```bash
+docker compose exec web python manage.py preparar_demo
+```
+
+| Usuário | Cenário inicial |
+| --- | --- |
+| `demo_streamer` | Dono do canal e da live de demonstração. |
+| `demo_moderador` | Seguidor com permissão de moderação nesse canal. |
+| `demo_espectador` | Seguidor sem assinatura. |
+| `demo_assinante` | Seguidor com assinatura ativa. |
+
+A senha inicial de todas essas contas fictícias é `Dashcast123!`. O comando
+pode ser repetido: preserva senhas existentes, não duplica vínculos e não
+encerra uma live já aberta. Não altera a configuração de uma live existente.
+Para testar presença e timeout, mantenha a sala aberta em outra sessão.
+Para comparar o chat restrito, encerre a live normal e inicie outra do tipo
+**Apenas para assinantes** com a conta do streamer.
+
+## Desenvolvimento com uv e PostgreSQL
 
 Pré-requisitos: Git, Python 3.14 e uv instalado. Execute os comandos abaixo na
 raiz do repositório.
@@ -55,17 +78,29 @@ Instale as dependências nas versões registradas em `uv.lock`:
 uv sync --locked
 ```
 
-Para preparar o banco de dados local e iniciar o servidor de desenvolvimento:
+O envio e a moderação exigem PostgreSQL por usarem advisory locks. Para manter
+apenas o banco em Docker e executar o Django localmente:
 
 ```bash
-uv run manage.py migrate
-uv run manage.py runserver
+sh scripts/com_postgres.sh uv run manage.py migrate
+sh scripts/com_postgres.sh uv run manage.py preparar_demo
+sh scripts/com_postgres.sh uv run manage.py runserver
 ```
 
-Acesse <http://127.0.0.1:8000/>. O SQLite é criado localmente e não deve ser
-versionado. Sem `POSTGRES_HOST`, o uso local continua com SQLite e debug
-ativado. Para usar um PostgreSQL existente, informe `POSTGRES_HOST`,
-`POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` no ambiente.
+Acesse <http://127.0.0.1:8000/>. O script inicia somente o banco do projeto
+isolado `dashcast-testes`, publica a porta 5434 apenas em loopback e aguarda
+sua saúde antes de executar o comando. `TEST_POSTGRES_PORT` altera essa porta.
+O volume desse projeto é separado do ambiente completo do Compose.
+Para encerrá-lo preservando os dados, use
+`docker compose -p dashcast-testes -f docker-compose.yml -f docker-compose.test.yml down`.
+
+Para desenvolver sem Docker, forneça um PostgreSQL existente com
+`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER` e
+`POSTGRES_PASSWORD` no ambiente e execute os comandos via uv. O script também
+reutiliza essa conexão quando `POSTGRES_HOST` está definido. Os testes exigem
+um usuário PostgreSQL autorizado a criar o banco de teste.
+Sem `POSTGRES_HOST`, os settings ainda permitem SQLite para comandos antigos,
+mas envio e moderação recusam essa configuração; a suíte completa usa PostgreSQL.
 `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` (`true` ou `false`) e
 `DJANGO_ALLOWED_HOSTS` também podem ser configurados pelo ambiente.
 As migrations incluem o usuário próprio do projeto; aplique-as em
@@ -99,8 +134,8 @@ canal.”, preservando o canal existente.
 
 O tempo do slow não possui teto de negócio; a persistência usa inteiro de
 64 bits, com o limite técnico correspondente. Frações não são arredondadas ou
-truncadas: são recusadas. As recusas de envio por intervalo de slow mode e
-timeout dependem da US06 e da US05.
+truncadas: são recusadas. Esse tempo é a duração até desligar o modo lento.
+O intervalo entre mensagens é fixo de 10 segundos.
 
 ## Chat — US01 e US02
 
@@ -110,21 +145,55 @@ timeout dependem da US06 e da US05.
    mensagens novas a cada dois segundos.
 3. Se a sessão for de assinantes, crie uma **Assinatura** no admin do Django para
    o usuário e o canal, no estado **Ativa**. Para acessar o admin pela primeira
-   vez, crie uma conta com `uv run manage.py createsuperuser`. A assinatura é
+   vez, crie uma conta com `sh scripts/com_postgres.sh uv run manage.py createsuperuser`. A assinatura é
    administrada no projeto nesta etapa. Assinaturas de outros canais, canceladas
    ou aguardando pagamento não autorizam o envio.
 4. Após encerrar, o dono pode abrir **Ver conversa** em **Transmissões
    anteriores**. Quem já estiver na sala passa a ter acesso somente de leitura.
 
 O chat pertence à transmissão. Uma nova transmissão começa com uma conversa
-separada. As regras do envio estão em `apps/chat/services.py`. No SQLite,
-transações `IMMEDIATE` serializam o envio e o encerramento. No PostgreSQL,
-o envio bloqueia a linha da transmissão com `select_for_update()`, e o
-encerramento disputa esse registro, mantendo a verificação e a gravação juntas.
+separada. As regras do envio estão em `apps/chat/services.py`. O envio adquire
+o advisory lock da transmissão e do par usuário/canal, além de bloquear a linha
+da transmissão. O encerramento disputa essa linha. As condições são verificadas
+na mesma transação que grava a mensagem.
 
-A [US05](docs/specs/us05/SPEC.md) documenta timeout, presença no feed, aviso
-por SSE com HTMX e advisory locks por usuário e canal. Essas funcionalidades
-ainda não foram implementadas; esta etapa acrescenta a infraestrutura Docker.
+## Moderação — US05, US06 e US09
+
+1. Em **Canais**, siga um canal. Seguir é diferente de assinar: não dá acesso
+   ao envio restrito nem exige pagamento.
+2. O dono abre **Gerenciar canal**, no próprio painel ou em **Canais**. Pode
+   buscar seguidores por nome e conceder moderação, ou revogar vínculos existentes,
+   inclusive sem live. O dono já tem os poderes de moderação.
+3. O moderador encontra **Gerenciar canal** em **Canais** ou entra no chat e
+   abre **Gerenciar live e participantes**. A lista mostra quem confirmou
+   presença nos últimos 5 segundos. Abrir a sala e consultar o feed renovam
+   a presença, mesmo sem enviar mensagens.
+4. Aplique timeout pela lista ou clicando no autor de uma mensagem. Informe
+   minutos inteiros ou deixe vazio para permanente, sem valor padrão.
+   A aplicação exige live ativa e presença atual, recusa dono/moderadores e
+   não permite reaplicar uma punição ativa. O timeout vale para todo o canal,
+   inclusive em outra live. Um alvo com timeout ativo não pode receber moderação.
+5. Em **Timeouts ativos**, o dono ou qualquer moderador pode remover a punição,
+   mesmo sem live. O registro continua no banco com a duração ajustada para
+   terminar naquele instante. A expiração também libera o envio no instante
+   exato do fim, sem tarefa agendada.
+6. Em **Configurar modo lento**, escolha modo normal ou slow e, opcionalmente,
+   minutos até desligar. Sem duração, permanece ativo. Cada usuário, inclusive
+   dono e moderadores, espera 10 segundos entre mensagens; recusas não reiniciam
+   o prazo. Alterar ou reativar exige que todos aguardem 10 segundos desde a
+   alteração e reinicia a duração do modo.
+
+Timeout e concessão/revogação de moderação geram avisos privados persistidos
+na mesma transação. A conexão SSE autenticada consulta apenas dados confirmados;
+HTMX apresenta os toasts. Recibos e deduplicação tratam reconexão e transações
+de canais diferentes confirmadas fora da ordem dos IDs. O feed de mensagens
+continua com polling a cada dois segundos e atualiza a disponibilidade do envio.
+As permissões e recusas são verificadas novamente no servidor.
+
+Os contratos e a ordem dos locks estão no
+[plano das US05, US06 e US09](docs/plans/us05-us06-us09/PLANO.md).
+As bibliotecas de navegador são servidas localmente, com versões, origens e
+licenças em [static/vendor](static/vendor/README.md).
 
 Os apps próprios ficam em `apps/contas/`, `apps/transmissoes/` e `apps/chat/`;
 `config/` permanece na raiz. Templates compartilhados ficam em `templates/` e o tema
@@ -136,13 +205,13 @@ O [plano](docs/plans/us08-us10/PLANO.md) registra o recorte desta entrega.
 Os testes usam o runner do Django e banco de teste independente do banco local:
 
 ```bash
-uv run manage.py test --noinput
-uv run manage.py test --noinput --shuffle
-uv run manage.py test apps.contas.tests
-uv run manage.py test apps.chat.tests
-uv run manage.py test apps.transmissoes.tests.test_unitarios
-uv run manage.py test apps.transmissoes.tests.test_integracao
-uv run coverage run manage.py test
+sh scripts/com_postgres.sh uv run manage.py test --noinput
+sh scripts/com_postgres.sh uv run manage.py test --noinput --shuffle
+sh scripts/com_postgres.sh uv run manage.py test apps.chat.tests
+sh scripts/com_postgres.sh uv run manage.py test apps.transmissoes.tests.test_moderacao
+sh scripts/com_postgres.sh uv run manage.py test apps.transmissoes.tests.test_slow
+sh scripts/com_postgres.sh uv run manage.py test apps.transmissoes.tests.test_concorrencia
+sh scripts/com_postgres.sh uv run coverage run manage.py test
 uv run coverage report
 ```
 
@@ -158,6 +227,14 @@ Os quatro testes adicionais verificam configuração por ambiente e entrega de
 arquivos estáticos sem debug. Também foram conferidos por HTTP a homepage,
 a página Sobre, login, admin, CSS e JavaScript no Gunicorn.
 A persistência foi conferida recriando os containers com o mesmo volume.
+
+A implementação das US05, US06 e US09 ampliou a suíte para 96 testes em
+PostgreSQL, com cobertura de 99% e execução embaralhada com seed `1405557606`.
+As disputas usam conexões reais, sem simular os advisory locks. Os fluxos HTTP
+e SSE passaram contra o Gunicorn com sessões separadas; a ferramenta de
+navegador estava indisponível para conferir a apresentação visual dos toasts.
+As evidências, os ciclos TDD e os comandos de reprodução estão em
+[VALIDACAO.md](docs/plans/us05-us06-us09/VALIDACAO.md).
 
 ## Visão geral da esteira
 
@@ -201,15 +278,17 @@ do uv disponível no `PATH`.
 | `ruff-check` | Ruff `v0.17.5`, com `--fix` | Analisa o código Python e aplica as correções automáticas disponíveis. |
 | `ruff-format` | Ruff `v0.17.5` | Formata o código Python. |
 | `pip-audit` | `v2.10.1`, com argumento `.` | Audita as dependências do projeto em busca de vulnerabilidades conhecidas. |
-| `django-check` | `uv run manage.py check` | Executa as verificações de configuração do Django. |
-| `django-migrations` | `uv run manage.py makemigrations --check` | Detecta alterações nos modelos que exigem novas migrations. |
-| `coverage` | `uv run coverage run manage.py test` seguido de `uv run coverage report` | Executa os testes Django e exige cobertura mínima de 95%. |
+| `django-check` | `sh scripts/com_postgres.sh uv run manage.py check` | Executa as verificações de configuração do Django. |
+| `django-migrations` | `sh scripts/com_postgres.sh uv run manage.py makemigrations --check` | Detecta alterações nos modelos que exigem novas migrations. |
+| `coverage` | Testes e relatório via `scripts/com_postgres.sh` | Executa os testes Django e exige cobertura mínima de 95%. |
 | `conventional-pre-commit` | `v4.5.0`, estágio `commit-msg` | Valida a mensagem conforme Conventional Commits. |
 
 As verificações Django e de cobertura usam `language: system` e
 `pass_filenames: false`: executam os comandos do projeto via uv sem receber uma
 lista de arquivos. Como não há `always_run: true`, hooks podem ser ignorados
 quando não houver arquivos aplicáveis.
+Localmente precisam do Docker para o banco de apoio ou de uma conexão
+PostgreSQL já configurada. No CI, usam o serviço PostgreSQL 18 do job.
 
 A configuração de cobertura fica em [pyproject.toml](pyproject.toml), com
 `source = ["."]`, `fail_under = 95` e `show_missing = true`. A medição exclui os
@@ -258,7 +337,11 @@ pre-commit run --hook-stage commit-msg --commit-msg-filename "$message_file"
 ## CI no GitHub Actions
 
 O workflow [ci.yml](.github/workflows/ci.yml), chamado `CI`, é disparado por
-`push` e `pull_request`. O job `checks` executa em `ubuntu-latest`, nesta ordem:
+`push` e `pull_request`. O job `checks` executa em `ubuntu-latest`.
+
+O job prepara um serviço PostgreSQL 18 com healthcheck antes dos testes;
+as credenciais fictícias e a porta são fornecidas por variáveis de ambiente.
+As etapas da aplicação seguem esta ordem:
 
 1. **Checkout:** usa `actions/checkout@v6` com `fetch-depth: 0`, obtendo o
    histórico completo necessário para selecionar os commits a validar.

@@ -143,3 +143,24 @@ sala cria ou atualiza o registro e as consultas periódicas do feed renovam a
 confirmação, mesmo sem envio de mensagens.
 A presença vale por 5 segundos após a última confirmação.
 O registro existente, mas vencido, não comprova participação atual na live.
+
+## Persistência técnica da implementação
+
+- `Transmissao.slow_reiniciado_em` registra alteração/reativação do modo.
+  Sem reinício, a duração considera `iniciada_em` e a primeira mensagem é
+  liberada; após reinício, todos aguardam os 10 segundos definidos na US06.
+- `ChaveConcorrencia` associa um recurso lógico único a uma chave inteira
+  de 64 bits, usada no advisory lock transacional. Preserva todos os bits dos
+  IDs de usuário/canal sem hashes. Os registros não devem ser apagados ou
+  reutilizados enquanto seus recursos existirem.
+- `Aviso` relaciona destinatário, texto, criação e recebimento opcional.
+  É gravado na mesma transação que a ação. SSE lê somente registros confirmados
+  e sem recibo; o navegador confirma o recebimento por POST autenticado com
+  CSRF. Isso permite entrega entre workers e reconexão mesmo quando os commits
+  não seguem a ordem dos IDs. Não é histórico do vínculo de moderação.
+
+A duração persistida de timeout é um `DurationField`, com precisão subminuto
+para remoção; a duração do slow usa o inteiro de 64 bits já existente.
+Os limites técnicos dos tipos são validados sem acrescentar tetos de negócio.
+O protocolo de locks e os consumidores estão no
+[plano de implementação](../plans/us05-us06-us09/PLANO.md).

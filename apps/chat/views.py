@@ -2,11 +2,13 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import formats
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
 from apps.transmissoes.models import Transmissao
+from apps.transmissoes.moderacao import confirmar_presenca, pode_moderar
 
 from .forms import MensagemForm
 from .services import enviar_mensagem, motivo_recusa
@@ -29,6 +31,7 @@ def sala(request, transmissao_id):
     transmissao = get_object_or_404(
         Transmissao.objects.select_related("canal"), pk=transmissao_id
     )
+    confirmar_presenca(request.user, transmissao)
     form = MensagemForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         try:
@@ -49,6 +52,8 @@ def sala(request, transmissao_id):
             "mensagens": transmissao.mensagens.select_related("autor"),
             "form": form,
             "motivo": motivo_recusa(request.user, transmissao),
+            "pode_moderar": pode_moderar(request.user, transmissao.canal),
+            "slow": transmissao.slow_ativo(),
         },
         status=400 if request.method == "POST" else 200,
     )
@@ -63,14 +68,25 @@ def feed(request, transmissao_id):
     if len(apos) > 19 or not apos.isascii() or not apos.isdecimal():
         return JsonResponse({"erro": "Cursor inválido."}, status=400)
 
+    confirmar_presenca(request.user, transmissao)
+    moderador = pode_moderar(request.user, transmissao.canal)
+    motivo = motivo_recusa(request.user, transmissao)
     mensagens = transmissao.mensagens.filter(pk__gt=int(apos)).select_related("autor")
     return JsonResponse(
         {
             "ativa": transmissao.encerrada_em is None,
+            "motivo": motivo,
+            "pode_enviar": motivo is None,
+            "slow": transmissao.slow_ativo(),
             "mensagens": [
                 {
                     "id": str(mensagem.pk),
                     "autor": mensagem.autor.username,
+                    "timeout_url": reverse(
+                        "transmissoes:timeout", args=[transmissao.pk, mensagem.autor_id]
+                    )
+                    if moderador
+                    else None,
                     "texto": mensagem.texto,
                     "hora": formats.date_format(mensagem.enviada_em, "H:i"),
                 }

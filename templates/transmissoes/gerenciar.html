@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Gerenciar {{ canal.nome }}{% endblock %}
+{% block content %}
+<h1>Gerenciar {{ canal.nome }}</h1>
+{% if ativa %}
+  <p><a class="button secondary" href="{% url 'chat:sala' ativa.pk %}">Abrir chat</a>
+  <a class="button secondary" href="{% url 'transmissoes:slow' ativa.pk %}">Configurar modo lento</a></p>
+  <p class="badge">{% if slow %}Modo lento: 10 segundos entre mensagens{% else %}Modo normal{% endif %}</p>
+{% else %}<p class="muted">Nenhuma transmissão ativa. Você pode gerenciar moderadores e remover timeouts.</p>{% endif %}
+<form method="get" class="busca-usuarios">
+  <label for="busca">Buscar usuário</label><input id="busca" name="q" value="{{ busca }}" placeholder="Nome ou nome de usuário">
+  <button class="button secondary">Buscar</button>
+</form>
+{% if dono %}
+<section class="card moderation-card"><h2>Seguidores</h2><ul class="chat-sessoes">
+  {% for seguidor in seguidores %}<li class="moderation-row"><span>@{{ seguidor.usuario.username }}</span>
+    <form method="post" action="{% url 'transmissoes:conceder' canal.pk seguidor.usuario_id %}">{% csrf_token %}<button class="button secondary">Conceder moderação</button></form>
+  </li>{% empty %}<li>Nenhum seguidor encontrado.</li>{% endfor %}
+</ul></section>
+<section class="card moderation-card"><h2>Moderadores</h2><ul class="chat-sessoes">
+  {% for moderador in moderadores %}<li class="moderation-row"><span>@{{ moderador.usuario.username }} · {{ moderador.concedida_em|date:'d/m/Y H:i' }}</span>
+    <form method="post" action="{% url 'transmissoes:revogar' canal.pk moderador.usuario_id %}">{% csrf_token %}<button class="button danger">Revogar</button></form>
+  </li>{% empty %}<li>Nenhum moderador.</li>{% endfor %}
+</ul></section>
+{% endif %}
+{% if ativa %}
+<section class="card moderation-card"><h2>Participantes da live</h2><p class="muted">Presença confirmada nos últimos 5 segundos.</p><ul class="chat-sessoes">
+  {% for participante in participantes %}<li class="moderation-row"><span>@{{ participante.usuario.username }}</span>
+    <a class="button secondary" href="{% url 'transmissoes:timeout' ativa.pk participante.usuario_id %}">Aplicar timeout</a>
+  </li>{% empty %}<li>Nenhum participante encontrado. A presença é renovada enquanto a sala está aberta.</li>{% endfor %}
+</ul></section>
+{% endif %}
+<section class="card moderation-card"><h2>Timeouts ativos</h2><ul class="chat-sessoes">
+  {% for puni in timeouts %}<li class="moderation-row"><span>@{{ puni.usuario.username }} · {% if puni.duracao == None %}Permanente{% else %}Temporário{% endif %}</span>
+    <form method="post" action="{% url 'transmissoes:remover_timeout' puni.pk %}">{% csrf_token %}<button class="button secondary">Remover timeout</button></form>
+  </li>{% empty %}<li>Nenhum timeout ativo.</li>{% endfor %}
+</ul></section>
+{% endblock %}

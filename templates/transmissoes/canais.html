@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Canais{% endblock %}
+{% block content %}
+<h1>Canais</h1>
+<p class="muted">Siga seus canais. Seguir e assinar são vínculos diferentes.</p>
+<ul class="chat-sessoes">
+  {% for canal in canais %}
+    <li class="card"><h2>{{ canal.nome }}</h2><p>@{{ canal.dono.username }}</p>
+      {% if canal.pk in seguidos %}<span class="badge">Seguindo</span>
+      {% else %}<form method="post" action="{% url 'transmissoes:seguir' canal.pk %}">{% csrf_token %}<button class="button secondary">Seguir</button></form>{% endif %}
+      {% if canal.pk in gerenciaveis %}<p><a class="button secondary" href="{% url 'transmissoes:gerenciar' canal.pk %}">Gerenciar canal</a></p>{% endif %}
+    </li>
+  {% empty %}<li>Nenhum canal disponível.</li>{% endfor %}
+</ul>
+{% endblock %}

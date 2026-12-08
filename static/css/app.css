@@ -181,3 +181,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--purple); }
 .chat-mensagens p { margin-block: .25rem 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .chat-hora { margin-inline-start: .5rem; font-size: .85rem; }
 .chat-status:empty { margin: 0; }
+.chat-sala fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.chat-sala fieldset:disabled { opacity: .65; }
+.moderation-card { padding: 1.5rem; margin-block: 1rem; }
+.moderation-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.busca-usuarios { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-block: 1.5rem; }
+.busca-usuarios input { flex: 1; min-width: 10rem; }
+.toast-container { position: fixed; right: 1rem; bottom: 1rem; width: min(28rem, calc(100vw - 2rem)); z-index: 20; }
+.toast { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; margin-top: .75rem; border: 1px solid var(--purple); border-radius: .75rem; background: var(--surface); box-shadow: 0 8px 30px #0008; }

@@ -9,7 +9,14 @@ function exibirMensagem(mensagem) {
   const hora = document.createElement("span");
   const texto = document.createElement("p");
 
-  autor.textContent = mensagem.autor;
+  if (mensagem.timeout_url) {
+    const link = document.createElement("a");
+    link.href = mensagem.timeout_url;
+    link.textContent = mensagem.autor;
+    autor.append(link);
+  } else {
+    autor.textContent = mensagem.autor;
+  }
   hora.className = "muted chat-hora";
   hora.textContent = mensagem.hora;
   texto.textContent = mensagem.texto;
@@ -32,6 +39,11 @@ async function atualizarChat() {
     }
 
     const feed = await resposta.json();
+    aviso.textContent = feed.motivo ?? "";
+    const controles = sala.querySelector("[data-chat-controles]");
+    if (controles) controles.disabled = !feed.pode_enviar;
+    document.querySelector("[data-chat-modo]").textContent = feed.slow
+      ? "Modo lento: 10 segundos entre mensagens" : "Modo normal";
     for (const mensagem of feed.mensagens) {
       historico.querySelector("[data-chat-vazio]")?.remove();
       exibirMensagem(mensagem);

@@ -235,3 +235,50 @@ docker compose exec -e COVERAGE_FILE=/tmp/dashcast.coverage web python -m covera
 Revisar migrações e alterações automáticas dos hooks, confirmar execução real
 dos testes e conferir os fluxos com dois navegadores/sessões. A revisão e os
 commits seguem as regras de `AGENTS.md` e os resultados reais de `PROMPTS.md`.
+
+## Decisões da implementação — 08/12/2026
+
+- Uma tabela técnica de chaves únicas associa cada recurso lógico ao seu ID
+  de 64 bits. Esse ID é usado em `pg_advisory_xact_lock`, evitando truncar ou
+  calcular hashes dos IDs de usuário e canal. Os recursos de transmissão e
+  de usuário/canal possuem nomes distintos. A ordem é transmissão primeiro,
+  depois os pares de usuários ordenados, incluindo o operador quando sua
+  permissão pode mudar.
+- Avisos destinados ao usuário são persistidos na mesma transação da ação.
+  O endpoint SSE lê apenas avisos confirmados no PostgreSQL, permitindo que
+  workers distintos entreguem o evento. A entrega usa recibos por aviso e
+  deduplicação no navegador, em vez de descartar IDs menores que o último
+  recebido: duas transações podem confirmar em ordem diferente da reserva
+  de seus IDs. O cursor SSE é validado, mas não filtra os avisos pendentes.
+  Esses avisos não são histórico do vínculo de moderação, que é excluído ao revogar.
+- A duração de timeout usa um intervalo com precisão subminuto; o formulário
+  continua aceitando apenas minutos inteiros. Remover ajusta o intervalo
+  para `instante de remoção - instante de criação`.
+- Os testes de comportamento e concorrência usam PostgreSQL. Um script local
+  prepara um banco isolado para os hooks quando não houver conexão fornecida;
+  o CI fornece seu próprio serviço PostgreSQL.
+
+### Contratos entregues para integração
+
+| Local | Contrato |
+| --- | --- |
+| `apps.transmissoes.moderacao.pode_moderar(usuario, canal)` | Consulta dono ou vínculo atual. Não mantém cache de permissão. |
+| `apps.transmissoes.moderacao.timeout_ativo(usuario, canal, agora=None)` | Consulta punição ativa, com igualdade do fim já expirada. |
+| `apps.transmissoes.moderacao.confirmar_presenca(usuario, transmissao, agora=None)` | Cria/renova presença sem regredir o horário; ignora live encerrada. |
+| `Transmissao.slow_ativo(agora=None)` | Calcula vigência usando início/reinício e duração opcional. |
+| `apps.transmissoes.slow.configurar_slow(...)` | Valida permissão, live ativa e dados; reinicia os prazos. |
+| `apps.transmissoes.locks.bloquear_transmissao(id)` e `bloquear_usuarios(canal_id, usuarios)` | Exigem `transaction.atomic()` e PostgreSQL. Adquirir transmissão antes dos pares, que são ordenados pelo helper. |
+| `apps.chat.services.enviar_mensagem(...)` | Integra timeout, slow e assinatura sob os mesmos locks; recusa sem gravar. |
+
+O envio, a configuração de slow e a aplicação de timeout também bloqueiam
+somente a linha da transmissão com `SELECT FOR UPDATE`. Em consultas com
+`select_related`, usar `of=("self",)` evita bloquear o canal relacionado e
+criar uma disputa desnecessária com as foreign keys de moderação.
+Concessão/revogação e remoção usam os pares do operador e alvo. Toda operação
+de moderação reavalia a autorização após obter esses locks.
+
+O transporte SSE mantém cada conexão por cerca de 20 segundos, com consultas
+de um segundo e reconexão do EventSource/HTMX. Cada conexão ocupa uma thread
+do Gunicorn; a configuração de dois workers com 16 threads atende à demonstração,
+mas não representa uma validação de capacidade para muitos espectadores.
+Os resultados e limites de validação estão em [VALIDACAO.md](VALIDACAO.md).

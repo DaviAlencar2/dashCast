@@ -385,3 +385,19 @@ estão transcritas literalmente.
 | Reinício significa exigir nova espera de 10 segundos para todos desde a alteração, em vez de liberar uma primeira mensagem imediatamente; a duração até desligar também recomeça. | `segunda opcao, sim` |
 
 Resultado: aceito como veio.
+
+## 2026-12-08 — Arthur Araujo — implementação das US05, US06 e US09
+
+Prompt:
+> implemente o plano
+
+Contexto: plano em `docs/plans/us05-us06-us09/PLANO.md` e specs consolidadas
+das US05, US06 e US09, com os esclarecimentos registrados na entrada anterior.
+
+Entrega: modelos e migrations, serviços transacionais com advisory locks,
+interfaces de seguimento/moderação/timeout/slow, integração ao envio e feed,
+avisos SSE com HTMX e recibos, comando de demonstração, PostgreSQL nos hooks
+e no CI, documentação e testes. Evidências e limites em
+`docs/plans/us05-us06-us09/VALIDACAO.md`.
+
+Resultado: aceito como veio.
