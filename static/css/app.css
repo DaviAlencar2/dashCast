@@ -189,6 +189,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--purple); }
 .timeout-action { display: inline-flex; flex: 0 0 auto; width: 36px; height: 36px; align-items: center; justify-content: center; margin-inline-start: .5rem; vertical-align: middle; background: #29212e; border: 1px solid #594052; border-radius: 8px; }
 .timeout-action:hover { background: #402a3d; border-color: var(--pink); }
 .timeout-action img { display: block; }
+.chat-excluir { display: none; }
+.com-moderacao .chat-excluir { display: inline-block; margin-inline-start: .5rem; }
+.chat-excluir button { color: var(--pink); background: #29212e; border: 1px solid #594052; border-radius: 8px; padding: .4rem .6rem; cursor: pointer; }
+.chat-excluir button:hover { background: #402a3d; border-color: var(--pink); }
 .chat-status:empty { margin: 0; }
 .chat-acoes { display: flex; flex-wrap: wrap; gap: .6rem; }
 .chat-mensagens .chat-mensagem-super, .chat-destaque {

@@ -16,6 +16,7 @@
     {% include 'chat/mensagens.html' %}
   </ol>
   <p class="muted chat-vazio">Nenhuma mensagem ainda.</p>
+  <input type="hidden" id="chat-excluidas" value="">
   {% include 'chat/status.html' %}
   {% if form.non_field_errors %}
     <div class="error-summary" role="alert">{{ form.non_field_errors }}</div>
