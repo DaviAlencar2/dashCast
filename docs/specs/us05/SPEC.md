@@ -29,8 +29,9 @@ chat enquanto as mensagens são exibidas.
 Ao abrir a interface de timeout, deve ser apresentado um pequeno formulário
 apenas com o tempo da punição. A duração é opcional, em minutos inteiros, sem
 valor padrão e sem limites de negócio. Não informar duração significa aplicar
-uma punição permanente. Os limites técnicos de representação e a precisão
-necessária para a remoção permanecem em aberto.
+uma punição permanente. A representação persistida deve permitir ajustar a
+duração para o instante exato de uma remoção, preservando a entrada do
+formulário em minutos inteiros.
 
 Para aplicar timeout, o canal deve possuir uma transmissão ativa e o
 espectador deve estar participando dela. Não deve ser possível selecionar
@@ -41,9 +42,8 @@ transmissão e última confirmação, com um único registro por par usuário e
 transmissão. Ao entrar na transmissão, o registro deve ser criado ou atualizado.
 As consultas periódicas do feed feitas pelo navegador devem renovar a última
 confirmação, inclusive para quem apenas acompanha as mensagens.
-A presença é válida dentro de uma janela após essa confirmação. A referência
-informada é de 5 segundos; o valor foi apresentado como exemplo e permanece
-pendente de confirmação definitiva. Uma presença vencida deixa de satisfazer
+A presença é válida por 5 segundos após essa confirmação.
+Uma presença vencida deixa de satisfazer
 a condição de participação para aplicar timeout.
 
 O sistema deve verificar a permissão no canal e recusar os alvos protegidos.
@@ -79,9 +79,8 @@ moderador naquele canal. É necessário aguardar a expiração ou remover a
 punição antes da concessão, conforme a [US09](../us09/SPEC.md).
 
 Conforme a [divisão de responsabilidades](../../historias-de-usuario.md),
-Arthur mantém a entidade de timeout e sua consulta no app de transmissões;
-Davi integra essa consulta ao fluxo de envio. O formato desse contrato
-permanece em aberto.
+Arthur mantém a entidade de timeout e a consulta de punição ativa por usuário,
+canal e instante de referência; Davi integra essa consulta ao fluxo de envio.
 
 A proteção de concorrência deve usar advisory locks transacionais do
 PostgreSQL para o par usuário e canal. Antes de verificar as condições e
@@ -121,16 +120,3 @@ por um moderador do canal ou pelo streamer.
 13. A entrada e as consultas do feed mantêm um único registro de presença por usuário e transmissão, atualizando a última confirmação. Usuários com presença vencida não são elegíveis para aplicação de timeout.
 14. Duas aplicações simultâneas para o mesmo usuário e canal são coordenadas por advisory lock transacional, inclusive na primeira criação. Se a primeira punição ainda estiver ativa, a segunda aplicação é recusada.
 15. A aplicação em um canal não adquire o mesmo advisory lock de aplicações em outro canal. A coordenação com remoção, concessão de moderação e envio preserva as regras de timeout do par usuário e canal.
-
-## Pontos em aberto
-
-As perguntas abaixo aguardam definição do Arthur; não estabelecem regras.
-
-1. **Precisão e persistência da duração:** como conciliar a entrada em minutos inteiros com a alteração da duração para uma remoção que pode ocorrer após poucos segundos? Qual será a representação técnica, sem criar limites de negócio, e o histórico precisa preservar também a duração originalmente aplicada?
-2. **Presença:** a janela definitiva será de 5 segundos? No instante exato do limite ela ainda será válida? Em qual app ficará a entidade, como tratar múltiplas abas e qual será o destino dos registros antigos? A busca será por nome completo ou nome de usuário?
-3. **Remoção:** é necessário que o espectador esteja presente para remover a punição, mesmo sem exigir live ativa? Como a interface localizará punições ativas fora de uma transmissão?
-4. **Avisos e interface:** o que o toast mostrará além da informação de punição? Onde ficará a listagem de espectadores? Como SSE tratará reconexões, avisos perdidos e repetição do mesmo aviso? Como o evento será compartilhado entre os workers do servidor?
-5. **Contrato:** qual será o formato da consulta de timeout ativo usada pelo envio e como a entidade disponibilizará esse estado?
-6. **Chave do advisory lock:** qual será o mapeamento estável do par usuário e canal, considerando os IDs de 64 bits do projeto, para evitar conflitos entre pares diferentes? Como será organizada a aquisição dos demais locks necessários às permissões e ao estado da live?
-
-Os critérios que dependem dessas respostas deverão ser detalhados após a definição.

@@ -361,3 +361,27 @@ Prompt:
 > no caso a parte do docker ja pode fazer, a parte da us por enquanto é documentaco ainda
 
 Resultado: aceito como veio.
+
+## 2026-12-08 — Arthur Araujo — consolidação das specs e plano das US05, US06 e US09
+
+Prompt:
+> trace um plano para implementar USs 5, 6 e 9 com o que está definido agora
+>
+> alem disso remova das specs as coisas em aberto e ajuste elas para que absorvam as respostas dadas
+
+Contexto utilizado: respostas do integrante anotadas nas specs da US06 e da
+US09. Foram incorporadas ao texto normativo e aos critérios de aceitação,
+incluindo a elegibilidade por seguimento, vínculo de moderação com data da
+concessão e sem histórico, poderes do dono e dos moderadores, interface,
+notificações e regras de reinício do modo lento.
+
+Esclarecimentos adicionais: as perguntas abaixo estão resumidas; as respostas
+estão transcritas literalmente.
+
+| Pergunta resumida | Resposta literal |
+| --- | --- |
+| Significado de `tempo_slow_minutos`. | `tmepo ate o modo desligar` |
+| Intervalo entre mensagens durante o modo lento. | `10 segundos` |
+| Reinício significa exigir nova espera de 10 segundos para todos desde a alteração, em vez de liberar uma primeira mensagem imediatamente; a duração até desligar também recomeça. | `segunda opcao, sim` |
+
+Resultado: aceito como veio.

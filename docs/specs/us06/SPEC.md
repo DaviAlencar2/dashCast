@@ -2,13 +2,15 @@
 
 ## O QUE
 
-Deve ser possível configurar o tempo do modo lento do chat, limitando a
-frequência de envio de mensagens pelos espectadores na transmissão.
+Deve ser possível ativar e desativar o modo lento de uma transmissão e
+configurar quanto tempo ele permanecerá ativo. Enquanto estiver ativo,
+cada usuário deve aguardar 10 segundos entre mensagens.
 
 ## QUEM
 
-O moderador do canal pode configurar o tempo do modo lento. A autorização
-deve seguir os relacionamentos definidos em
+O streamer e os moderadores do canal podem configurar o modo lento.
+Streamer e moderadores também estão sujeitos ao intervalo entre mensagens.
+A autorização deve seguir os relacionamentos definidos em
 [AUTORIZACAO.md](../AUTORIZACAO.md), com a permissão de moderação da
 [US09](../us09/SPEC.md).
 
@@ -18,50 +20,57 @@ Para reduzir a velocidade das mensagens em momentos de pico da transmissão.
 
 ## COMO
 
-O moderador deve conseguir configurar o intervalo do modo lento do chat.
-A localização da ação e os detalhes da interface permanecem em aberto.
+O painel de gerenciamento da live deve oferecer um botão para configurar o
+modo lento e um status visual simples indicando o modo vigente. Essa
+configuração somente pode ser alterada enquanto a transmissão estiver ativa.
 
 A transmissão já possui os modos normal e slow e um campo de tempo, conforme
-[TRANSMISSAO.md](../TRANSMISSAO.md) e a [US08](../us08/SPEC.md). As definições
-existentes desse campo são: minutos inteiros, preenchimento opcional, mínimo
-de 1 quando preenchido e ausência de limite máximo de negócio. Frações são
-recusadas, conforme a implementação existente da transmissão.
+[TRANSMISSAO.md](../TRANSMISSAO.md) e a [US08](../us08/SPEC.md). A configuração
+do moderador ou streamer deve atualizar esse mesmo campo: ele representa a
+duração até o modo lento desligar, em minutos inteiros, com preenchimento
+opcional, mínimo de 1 quando preenchido e sem máximo de negócio. Frações
+devem ser recusadas. Sem duração, o modo lento permanece ativo sem fim programado.
 
-O documento de transmissão descreve o tempo vazio como slow
-"infinitamente". O significado desse estado para o envio de mensagens e sua
-relação com a configuração feita pelo moderador permanecem em aberto, como
-já registrado na [US01](../us01/SPEC.md).
+O intervalo entre mensagens é fixo de 10 segundos e não é o campo de duração
+do modo lento. A contagem é por usuário e transmissão. A primeira mensagem
+permitida inicia a contagem do usuário; tentativas recusadas não a reiniciam.
 
-Com o modo lento em vigor, uma nova mensagem do espectador deve ser recusada
-antes de decorrido o intervalo definido. Após o intervalo, o modo lento deve
-deixar de impedir o envio, observadas as demais regras do chat.
+Antes de completar 10 segundos, uma nova mensagem deve ser recusada sem
+gravação. No instante exato de completar o intervalo, o envio já é permitido,
+observadas as demais regras do chat. A mensagem de recusa não precisa exibir
+o tempo restante.
+
+Alterar ou reativar o modo lento afeta os participantes que já estavam
+aguardando: todos devem esperar 10 segundos a partir da alteração, inclusive
+quem ainda não enviou mensagens. A duração até o modo desligar também
+recomeça nessa alteração. Depois dessa espera, cada envio permitido inicia
+a próxima contagem individual. Desativar o modo lento retira essa restrição;
+reativá-lo inicia uma nova contagem.
+
+A concorrência entre configuração e envio deve ser coordenada por advisory
+locks do PostgreSQL, de modo que a configuração e a contagem consideradas
+na validação correspondam ao estado aplicado pela operação.
 
 Conforme a [divisão de responsabilidades](../../historias-de-usuario.md),
-Arthur mantém a configuração na transmissão; Davi integra sua leitura e a
-recusa ao fluxo de envio. O contrato do cálculo do intervalo permanece em aberto.
+Arthur mantém a configuração e seus marcos temporais na transmissão; Davi
+integra sua leitura e a recusa ao fluxo de envio da [US01](../us01/SPEC.md).
+
+## QUANDO
+
+O modo lento fica vigente após sua ativação, até ser desativado ou até
+decorrer a duração configurada. Sem duração, continua vigente até a
+desativação ou o encerramento da transmissão. Uma alteração ou reativação
+reinicia o prazo de vigência e a espera de 10 segundos dos participantes.
 
 ## Critérios de aceitação
 
-1. Um moderador consegue configurar o intervalo do modo lento da transmissão, com permissão verificada no canal correspondente.
+1. O streamer ou um moderador consegue alternar os modos normal e slow e configurar a duração do modo lento pelo painel de gerenciamento de uma transmissão ativa.
 2. Uma permissão de moderação de outro canal não autoriza a configuração.
-3. O intervalo configurado passa a ser considerado pelo envio de mensagens da US01; o momento em que uma alteração começa a valer permanece em aberto.
-4. Uma nova mensagem enviada pelo espectador antes de decorrido o intervalo é recusada com mensagem compreensível, sem gravação.
-5. Depois de decorrido o intervalo, o modo lento deixa de impedir o próximo envio, observadas as demais regras do chat.
-6. As regras já definidas para o campo de tempo da transmissão são preservadas; a relação desse campo com a configuração do moderador depende das respostas abaixo.
-
-## Pontos em aberto
-
-As perguntas abaixo aguardam definição do Arthur; não estabelecem regras.
-
-1. **Campo e unidade:** a configuração do moderador usará diretamente o campo existente em minutos ou haverá outra definição? Como ela se relacionará com a configuração inicial da US08? `Mesmo campo. Vai atualizar esas configuração inicial.`
-2. **Tempo vazio:** o que significa slow "infinitamente" para o envio? Como esse estado será configurado e apresentado? `Slow mode sem fim programado. Slow ativado sem tempo.`
-3. **Ativação e desativação:** o moderador poderá alternar entre os modos normal e slow ou apenas alterar o tempo? Como será feita essa operação? `Poderá alternar entre os modos, streamer também. Haverá uma opção no gerenciamento da live para mudar o modo.`
-4. **Permissões adicionais:** o streamer também poderá alterar essa configuração? Streamer e moderadores estarão sujeitos ao intervalo no envio? `Sim e sim.`
-5. **Contagem:** qual mensagem inicia a contagem do intervalo? Tentativas recusadas alteram essa contagem? Como funciona a primeira mensagem do espectador? `A contagem deve ser por espectador. Tentativas recusadas não devem reiniciar contagem. A primeira inicia a contagem dele.`
-6. **Limite temporal:** qual será a regra no instante exato em que o intervalo se completar? `Poderá ser enviada a mensagem.`
-7. **Alteração durante a live:** a mudança afeta os espectadores que já estão aguardando? A contagem será preservada, reiniciada ou tratada de outra forma? `Afeta. Reinicia.`
-8. **Estado da transmissão:** em quais estados da live a configuração poderá ser alterada? O que acontece com a contagem ao desativar e reativar o modo lento?
-9. **Interface e avisos:** onde ficará a configuração, como o modo vigente será mostrado e o aviso de recusa informará o tempo restante?
-10. **Integração e simultaneidade:** como será feita a consulta da configuração e da mensagem usada na contagem? Como tratar envios simultâneos e alterações simultâneas do intervalo?
-
-Os critérios que dependem dessas respostas deverão ser detalhados após a definição.
+3. A configuração atualiza o mesmo campo de duração usado na US08: aceita minutos inteiros a partir de 1, sem máximo de negócio, ou campo vazio para manter o modo sem fim programado. Frações são recusadas sem alterar a configuração.
+4. Com o modo lento vigente, cada usuário, inclusive streamer e moderadores, deve respeitar 10 segundos entre mensagens. Uma tentativa antecipada é recusada sem gravação e sem reiniciar a contagem.
+5. Ao completar exatamente os 10 segundos, o próximo envio pode ocorrer, observadas as demais regras do chat. Usuários diferentes mantêm contagens individuais.
+6. Alterar ou reativar o modo lento reinicia sua duração e obriga todos os participantes a esperar 10 segundos a partir dessa alteração, substituindo a contagem anterior.
+7. Ao decorrer a duração configurada ou ao desativar o modo lento, ele deixa de restringir o envio. Sem duração, não há desligamento programado.
+8. A interface mostra o modo vigente por um status visual. As recusas são compreensíveis e não precisam informar o tempo restante.
+9. Tentativas de alterar a configuração de uma transmissão encerrada são recusadas sem modificar seus dados.
+10. Envios e alterações simultâneas são coordenados por advisory locks e não permitem ignorar o intervalo nem aplicar uma configuração desatualizada.

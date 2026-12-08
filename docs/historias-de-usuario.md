@@ -44,7 +44,7 @@ Como moderador, quero silenciar temporariamente (timeout) um espectador no chat,
 
 Como moderador, quero configurar o tempo do modo lento (slow mode) do chat, para reduzir a velocidade das mensagens em momentos de pico da transmissão.
 
-**Aceitação.** O intervalo configurado pelo moderador passa a valer para o envio de mensagens na transmissão. Depois de decorrido o intervalo, o modo lento libera o próximo envio.
+**Aceitação.** O streamer ou moderador configura a duração do modo lento na transmissão. Enquanto vigente, o intervalo entre mensagens é fixo de 10 segundos por usuário. Ao completar esse intervalo, o próximo envio é permitido. Alterar ou reativar o modo reinicia sua duração e exige nova espera de 10 segundos para todos, conforme a [spec da US06](specs/us06/SPEC.md).
 
 ## US7 — Excluir mensagem inadequada
 
