@@ -39,6 +39,9 @@ banco; não o apague automaticamente.
    homepage ou na navegação, em `/canal/criar/`. **Agora não** retorna ao início.
 4. Em `/canal/`, escolha **Iniciar transmissão**, preencha nome, modo e tipo e
    confirme. O tempo de slow mode é opcional, em minutos inteiros a partir de 1.
+   A live também aceita limites de Super Chat por pessoa. Por padrão, uma
+   pessoa sem assinatura pode mandar um, e uma com assinatura ativa do canal
+   pode mandar dois. Use zero para desativar o Super Chat para aquele grupo.
 5. Use **Encerrar transmissão** para finalizar a sessão. Uma nova transmissão
    cria outra sessão, mantendo o registro da anterior.
 
@@ -59,7 +62,7 @@ O tempo do slow não possui teto de negócio; a persistência usa inteiro de
 truncadas: são recusadas. As recusas de envio por intervalo de slow mode e
 timeout dependem da US06 e da US05.
 
-## Chat — US01 e US02
+## Chat — US01, US02 e US03
 
 1. Entre em outra conta e use **Ao vivo** na navegação para abrir uma transmissão.
    O dono também pode usar **Abrir chat** no painel do canal.
@@ -70,13 +73,20 @@ timeout dependem da US06 e da US05.
    vez, crie uma conta com `uv run manage.py createsuperuser`. A assinatura é
    administrada no projeto nesta etapa. Assinaturas de outros canais, canceladas
    ou aguardando pagamento não autorizam o envio.
-4. Após encerrar, o dono pode abrir **Ver conversa** em **Transmissões
+4. Use **Enviar Super Chat** para publicar uma mensagem com fundo diferenciado.
+   O carrossel admite até três Super Chats por vez. Quando ele está cheio, a
+   mensagem já fica no feed e aguarda uma vaga por ordem de envio. Cada
+   destaque fica no topo por 30 segundos a partir da entrada no carrossel.
+5. Após encerrar, o dono pode abrir **Ver conversa** em **Transmissões
    anteriores**. Quem já estiver na sala passa a ter acesso somente de leitura.
 
 O chat pertence à transmissão. Uma nova transmissão começa com uma conversa
 separada. As regras do envio estão em `apps/chat/services.py`. O SQLite usa
 transações `IMMEDIATE` para serializar o envio e o encerramento, de modo que
 a verificação de sessão ativa e a gravação ocorram juntas.
+O HTMX 2.0.11, servido como arquivo estático local, atualiza o feed e o
+carrossel na mesma consulta. O relógio do servidor define a troca dos
+destaques. Consulte a [spec da US03](docs/specs/us03/SPEC.md).
 
 Os apps próprios ficam em `apps/contas/`, `apps/transmissoes/` e `apps/chat/`;
 `config/` permanece na raiz. Templates compartilhados ficam em `templates/` e o tema
@@ -98,11 +108,12 @@ uv run coverage run manage.py test
 uv run coverage report
 ```
 
-A validação de 06/12/2026 executou 52 testes, com cobertura total de 98%.
+A validação de 08/12/2026 executou 61 testes, com cobertura total de 98%.
 Além dos fluxos de conta e transmissão, a suíte verifica envio, feed
-compartilhado, autenticação, CSRF, acesso de assinantes e leitura da conversa
-após o encerramento. Em Chromium, também foram verificados o feed entre duas
-sessões, o encerramento com a sala aberta e o envio restrito.
+compartilhado, autenticação, CSRF, acesso de assinantes, limites por transmissão,
+fila de Super Chats e leitura após o encerramento. Em duas sessões do Chromium foram
+conferidas as trocas do carrossel, a preservação da ordem do feed, o envio
+restrito e o encerramento com a sala aberta.
 
 ## Visão geral da esteira
 

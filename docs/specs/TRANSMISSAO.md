@@ -40,6 +40,8 @@ criar outro ou alterar o existente.
 - Tipo
   - Normal
   - Apenas para assinantes
+- Limites de Super Chat por pessoa, para assinantes ativos e não assinantes,
+  definidos ao iniciar a live conforme a [US03](us03/SPEC.md).
 - Canal (apenas um por transmissão)
 - Iniciada em
 - Encerrada em

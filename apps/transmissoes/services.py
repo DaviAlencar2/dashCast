@@ -24,7 +24,17 @@ def criar_canal(usuario, *, nome):
     return canal
 
 
-def iniciar_transmissao(usuario, canal, *, nome, modo, tipo, tempo_slow_minutos=None):
+def iniciar_transmissao(
+    usuario,
+    canal,
+    *,
+    nome,
+    modo,
+    tipo,
+    tempo_slow_minutos=None,
+    limite_super_chats_nao_assinante=None,
+    limite_super_chats_assinante=None,
+):
     verificar_dono(usuario, canal)
     validar_tempo_slow(tempo_slow_minutos)
     if Transmissao.objects.filter(canal=canal, encerrada_em__isnull=True).exists():
@@ -36,6 +46,10 @@ def iniciar_transmissao(usuario, canal, *, nome, modo, tipo, tempo_slow_minutos=
         tipo=tipo,
         tempo_slow_minutos=tempo_slow_minutos,
     )
+    if limite_super_chats_nao_assinante is not None:
+        live.limite_super_chats_nao_assinante = limite_super_chats_nao_assinante
+    if limite_super_chats_assinante is not None:
+        live.limite_super_chats_assinante = limite_super_chats_assinante
     # A constraint do banco é a garantia final quando dois inícios disputam o canal.
     live.full_clean(validate_constraints=False)
     try:

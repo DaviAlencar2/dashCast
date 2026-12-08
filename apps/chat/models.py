@@ -32,6 +32,12 @@ class Mensagem(models.Model):
     autor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     texto = models.TextField()
     enviada_em = models.DateTimeField(default=timezone.now, editable=False)
+    destaque_inicio = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["pk"]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("transmissao", "destaque_inicio"), name="chat_destaque_por_live"
+            )
+        ]

@@ -1,0 +1,15 @@
+{% if mensagens %}
+  <ol hx-swap-oob="beforeend:#chat-mensagens">
+    {% include 'chat/mensagens.html' %}
+  </ol>
+  {% with ultima=mensagens|last %}
+    <input type="hidden" name="apos" id="chat-cursor" value="{{ ultima.pk }}" hx-swap-oob="true">
+  {% endwith %}
+{% endif %}
+{% include 'chat/carrossel.html' with atualizar=True %}
+{% if bloqueio %}
+  <div id="chat-controles" hx-swap-oob="innerHTML">
+    <p role="status" class="chat-status">{{ bloqueio }}</p>
+  </div>
+  <div id="chat-atualizacao" hx-swap-oob="delete"></div>
+{% endif %}

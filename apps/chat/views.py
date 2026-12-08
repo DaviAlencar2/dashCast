@@ -1,15 +1,17 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import ValidationError
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import formats
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.vary import vary_on_headers
 
 from apps.transmissoes.models import Transmissao
 
 from .forms import MensagemForm
-from .services import enviar_mensagem, motivo_recusa
+from .services import destaques_ativos, enviar_mensagem, motivo_recusa
 
 
 @login_required
@@ -32,7 +34,12 @@ def sala(request, transmissao_id):
     form = MensagemForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         try:
-            enviar_mensagem(request.user, transmissao_id, form.cleaned_data["texto"])
+            enviar_mensagem(
+                request.user,
+                transmissao_id,
+                form.cleaned_data["texto"],
+                super_chat=request.POST.get("tipo") == "super_chat",
+            )
         except Transmissao.DoesNotExist as erro:
             raise Http404 from erro
         except ValidationError as erro:
@@ -46,7 +53,8 @@ def sala(request, transmissao_id):
         "chat/sala.html",
         {
             "transmissao": transmissao,
-            "mensagens": transmissao.mensagens.select_related("autor"),
+            "mensagens": list(transmissao.mensagens.select_related("autor")),
+            "destaques": destaques_ativos(transmissao),
             "form": form,
             "motivo": motivo_recusa(request.user, transmissao),
         },
@@ -54,19 +62,41 @@ def sala(request, transmissao_id):
     )
 
 
-@login_required
 @require_safe
 @never_cache
+@vary_on_headers("HX-Request")
 def feed(request, transmissao_id):
+    htmx = request.headers.get("HX-Request") == "true"
+    if not request.user.is_authenticated:
+        if htmx:
+            return render(
+                request,
+                "chat/atualizacao.html",
+                {"bloqueio": "Sua sessão expirou. Recarregue a página para entrar."},
+            )
+        return redirect_to_login(request.get_full_path())
+
     transmissao = get_object_or_404(Transmissao, pk=transmissao_id)
     apos = request.GET.get("apos", "0")
     if len(apos) > 19 or not apos.isascii() or not apos.isdecimal():
         return JsonResponse({"erro": "Cursor inválido."}, status=400)
 
     mensagens = transmissao.mensagens.filter(pk__gt=int(apos)).select_related("autor")
+    ativa = transmissao.encerrada_em is None
+    if htmx:
+        return render(
+            request,
+            "chat/atualizacao.html",
+            {
+                "mensagens": list(mensagens),
+                "destaques": destaques_ativos(transmissao),
+                "bloqueio": None if ativa else motivo_recusa(request.user, transmissao),
+            },
+        )
+
     return JsonResponse(
         {
-            "ativa": transmissao.encerrada_em is None,
+            "ativa": ativa,
             "mensagens": [
                 {
                     "id": str(mensagem.pk),
