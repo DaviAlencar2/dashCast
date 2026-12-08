@@ -21,10 +21,11 @@ mensagens no chat enquanto a punição estiver ativa.
 
 ## COMO
 
-Deve haver uma listagem dos espectadores participantes da live, com busca pelo
+Na própria sala do chat deve haver uma listagem dos espectadores participantes da live, com busca pelo
 nome do usuário, a partir da qual o streamer ou moderador possa aplicar timeout.
-A ação também deve estar disponível ao clicar em um usuário diretamente no
-chat enquanto as mensagens são exibidas.
+A ação também deve estar disponível em um botão com ícone de timeout,
+separado do nome do usuário, no chat enquanto as mensagens são exibidas.
+O nome do usuário permanece como texto; não deve abrir o formulário de timeout.
 
 Ao abrir a interface de timeout, deve ser apresentado um pequeno formulário
 apenas com o tempo da punição. A duração é opcional, em minutos inteiros, sem
@@ -73,6 +74,10 @@ modo que `criação + duração` corresponda ao momento da remoção. Uma puniç
 já expirada ou removida não pode ser removida novamente.
 Após a remoção ou o término da punição, ela deixa de impedir o envio,
 permanecendo aplicáveis as demais regras do chat.
+Os timeouts ativos ficam no painel do chat, inclusive na conversa de uma
+sessão encerrada para permitir remoção sem live ativa. Aplicar ou remover
+timeout retorna à sala; seguidores e vínculos de moderação são gerenciados
+separadamente no painel do canal.
 
 Um espectador com timeout ativo no canal não pode receber permissão de
 moderador naquele canal. É necessário aguardar a expiração ou remover a
@@ -105,7 +110,7 @@ por um moderador do canal ou pelo streamer.
 
 ## Critérios de aceitação
 
-1. O streamer ou um moderador do canal consegue localizar um participante da live pela listagem com busca por nome e abrir a ação de timeout. A mesma ação pode ser aberta ao clicar no usuário no chat.
+1. O streamer ou um moderador do canal consegue localizar um participante presente pela busca por nome ou usuário, inclusive número e prefixo `@`, e abrir a ação de timeout por um botão com ícone separado do nome. A mesma ação aparece nas mensagens do chat sem transformar o nome em botão.
 2. O formulário permite informar minutos inteiros, sem limites de negócio nem valor padrão; deixar a duração vazia representa punição permanente.
 3. A aplicação exige transmissão ativa no canal e participação do espectador nessa transmissão. A tentativa sem essas condições é recusada, sem aplicar a punição.
 4. A autorização para aplicar ou remover timeout é verificada no canal da operação. Uma permissão de moderação de outro canal não autoriza a ação.

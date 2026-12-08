@@ -1,0 +1,4 @@
+{% load static %}
+<a class="timeout-action" data-acao-moderacao="timeout:{{ usuario.pk }}" href="{% url 'transmissoes:timeout' transmissao.pk usuario.pk %}" aria-label="Aplicar timeout em @{{ usuario.username }}" title="Aplicar timeout em @{{ usuario.username }}">
+  <img src="{% static 'icons/timeout.svg' %}" width="18" height="18" alt="" aria-hidden="true">
+</a>

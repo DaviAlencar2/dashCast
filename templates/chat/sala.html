@@ -6,17 +6,20 @@
 <h1>{{ transmissao.nome }}</h1>
 <p class="muted">{{ transmissao.canal.nome }} · {{ transmissao.get_tipo_display }}</p>
 <p class="badge" data-chat-modo>{% if slow %}Modo lento: 10 segundos entre mensagens{% else %}Modo normal{% endif %}</p>
-{% if pode_moderar %}<p><a class="button secondary" href="{% url 'transmissoes:gerenciar' transmissao.canal_id %}">Gerenciar live e participantes</a></p>{% endif %}
+{% if pode_moderar %}<p><a href="{% url 'transmissoes:gerenciar' transmissao.canal_id %}">Gerenciar canal e moderadores</a></p>{% endif %}
 
+<div class="chat-layout{% if pode_moderar %} com-moderacao{% endif %}" data-chat-layout>
 <section class="card chat-sala"
          aria-labelledby="chat-titulo"
+         data-timeout-icon="{% static 'icons/timeout.svg' %}"
          {% if not transmissao.encerrada_em %}data-feed="{% url 'chat:feed' transmissao.pk %}"{% endif %}>
   <h2 id="chat-titulo">Chat</h2>
   <ol class="chat-mensagens" role="log" aria-labelledby="chat-titulo">
     {% for mensagem in mensagens %}
       <li data-mensagem="{{ mensagem.pk }}">
-        <strong>{% if pode_moderar and not transmissao.encerrada_em %}<a href="{% url 'transmissoes:timeout' transmissao.pk mensagem.autor_id %}">{{ mensagem.autor.username }}</a>{% else %}{{ mensagem.autor.username }}{% endif %}</strong>
+        <strong>{{ mensagem.autor.username }}</strong>
         <span class="muted chat-hora">{{ mensagem.enviada_em|time:'H:i' }}</span>
+        {% if pode_moderar and not transmissao.encerrada_em %}{% include 'chat/timeout_button.html' with usuario=mensagem.autor %}{% endif %}
         <p>{{ mensagem.texto }}</p>
       </li>
     {% empty %}
@@ -43,5 +46,15 @@
     </form>
   {% endif %}
 </section>
+<aside class="card live-tools" data-moderacao-live {% if not pode_moderar %}hidden{% endif %} aria-labelledby="moderacao-titulo">
+  <h2 id="moderacao-titulo">Gerenciar live</h2>
+  <form method="get" class="busca-usuarios">
+    <label for="busca-espectador">Buscar espectador</label>
+    <input id="busca-espectador" type="search" name="q" value="{{ busca }}" placeholder="Nome ou @usuário" data-busca-espectador>
+    <button class="button secondary">Buscar</button>
+  </form>
+  <div data-moderacao-conteudo>{% if pode_moderar %}{% include 'chat/moderacao.html' %}{% endif %}</div>
+</aside>
+</div>
 {% if not transmissao.encerrada_em %}<script src="{% static 'js/chat.js' %}" defer></script>{% endif %}
 {% endblock %}

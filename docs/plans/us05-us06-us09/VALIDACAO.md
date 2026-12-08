@@ -92,3 +92,65 @@ nenhum commit ou push faz parte deste pedido.
 
 Os demais itens de integração das dez histórias permanecem no checklist.
 Esta entrega não implementa super chat, reporte ou exclusão de mensagens.
+
+## Separação dos painéis e ampliação da demonstração — 08/12/2026
+
+- O painel do canal concentra seguidores e moderadores. O dono e quem já
+  possui moderação não entram no conjunto de candidatos à concessão.
+  Seguidores já moderadores continuam identificados na listagem geral.
+- O chat contém o painel da live, com busca de espectadores, configuração
+  do slow e timeouts ativos do canal. O feed renova o fragmento de moderação
+  respeitando a permissão atual, sem apagar o texto da busca ou a rolagem.
+  A conversa encerrada mantém a remoção de timeout disponível.
+- Aplicação/remoção de timeout e configuração do slow retornam ao chat.
+  Os botões de abrir chat e encerrar a transmissão usam um grupo flexível
+  com espaçamento de 12 pixels no painel principal do canal.
+- A carga inicial passou a fornecer 74 contas, seis canais com lives,
+  seguidores, assinaturas e mensagens. Duas lives são restritas a assinantes.
+  A repetição da carga preserva senhas, vínculos e live existente, sem duplicação.
+- `simular_espectadores` renova em lote somente as presenças das contas
+  fictícias nas lives de demonstração ativas. O lote não regride uma confirmação
+  mais recente. O comando aceita ciclos limitados e Ctrl+C; ao parar, a regra
+  normal de expiração de 5 segundos permanece válida.
+- O ciclo vermelho confirmou ausência da lista no chat, botão indevido para
+  moderador, redirecionamentos ao painel antigo, falta dos espectadores
+  adicionais e ausência do simulador. Os testes passaram após as alterações.
+- A suíte completa passou com 101 testes e cobertura de 99%, com `--shuffle`
+  e seed `5190498446`. A refatoração do simulador para lote também passou nos
+  três testes de demonstração, incluindo proteção de confirmações mais recentes.
+- O roteiro HTTP/SSE foi adaptado e passou no projeto isolado `dashcast-paineis`,
+  na porta 8001. Ele verificou os painéis, exclusão de moderadores dos candidatos,
+  envio, timeout, remoção, slow e revogação. O roteiro aceita
+  `DASHCAST_HTTP_URL` para escolher um ambiente separado.
+- O Docker local foi reconstruído e a carga foi aplicada. Na primeira tentativa
+  HTTP local, `demo_espectador` já possuía moderação e recebeu a recusa correta
+  de timeout. Sua permissão foi preservada; a validação completa usou o banco isolado.
+- O navegador da ferramenta estava indisponível para a conferência visual;
+  foram verificados o HTML servido, HTTP/SSE, a sintaxe JavaScript e os testes Django.
+- Os hooks finais passaram: Ruff, pip-audit, checks Django, migrations e
+  os 101 testes em ordem normal com cobertura mínima preservada.
+
+## Header, busca e botão de timeout — 08/12/2026
+
+- Os links do header receberam aparência de botão e identificação da página
+  atual; conta e saída ficam agrupadas com quebra de linha em telas menores.
+- O nome do autor passou a ser texto. A ação de timeout usa botão separado
+  com ampulheta, rótulo acessível e tooltip, tanto no histórico renderizado
+  quanto nas mensagens adicionadas pelo JavaScript e na lista de espectadores.
+- O integrante confirmou que a lista vazia ocorreu com apenas cadastros e
+  mensagens de teste, sem sala aberta em outra conta ou simulador ativo.
+  A consulta por `demo` e números já encontrava espectadores com presença
+  válida. Essa regra foi preservada e o estado vazio passou a explicá-la.
+- Um teste do próprio streamer confirmou busca por prefixo, número e nome.
+  O caso com `@` falhou inicialmente e foi corrigido normalizando esse prefixo.
+  Outro teste falhou com o nome dentro de um link e passou com o botão separado.
+- A suíte passou com 103 testes, cobertura de 99% e seed `9384351247`.
+  A entrega do SVG sem debug é verificada pelo teste de arquivos estáticos.
+- O README ganhou roteiro de apresentação com a carga e o comando de simulação
+  em outro terminal. O texto explica o que deve continuar rodando e como
+  demonstrar busca, timeout, modo lento e diferentes papéis.
+- A conferência visual continuou indisponível por falha do host do navegador.
+  A sintaxe JavaScript e o HTML renderizado foram verificados.
+- O roteiro HTTP/SSE passou na porta 8001, incluindo busca do streamer por
+  `demo`, número e `@usuário`, nome como texto e ação de timeout com ícone.
+  Os hooks finais passaram com os 103 testes em ordem normal e cobertura de 99%.

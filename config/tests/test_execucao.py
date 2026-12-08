@@ -84,6 +84,7 @@ class ArquivosEstaticosTests(SimpleTestCase):
             for caminho, trecho in [
                 ("css/app.css", b".chat-mensagens"),
                 ("js/chat.js", b"atualizarChat"),
+                ("icons/timeout.svg", b"<svg"),
                 ("admin/css/base.css", b"body"),
             ]:
                 with self.subTest(caminho=caminho):

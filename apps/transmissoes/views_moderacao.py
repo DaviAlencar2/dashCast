@@ -1,5 +1,3 @@
-from datetime import timedelta
-
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
@@ -13,7 +11,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from .avisos import cursor_valido, eventos
 from .forms import SlowForm, TimeoutForm
-from .models import Aviso, Canal, Presenca, Seguimento, Timeout, Transmissao
+from .models import Aviso, Canal, Moderacao, Seguimento, Timeout, Transmissao
 from .moderacao import (
     aplicar_timeout,
     conceder_moderacao,
@@ -61,8 +59,10 @@ def seguir(request, canal_id):
 def gerenciar(request, canal_id):
     canal = get_object_or_404(Canal, pk=canal_id)
     exigir_moderacao(request.user, canal)
-    agora = timezone.now()
-    ativa = canal.transmissoes.filter(encerrada_em__isnull=True).first()
+    moderadores = Moderacao.objects.filter(canal=canal)
+    seguidores = canal.seguimentos.select_related("usuario").order_by(
+        "usuario__username"
+    )
     busca = request.GET.get("q", "").strip()
     filtro = Q(usuario__username__icontains=busca) | Q(
         usuario__nome_completo__icontains=busca
@@ -72,28 +72,18 @@ def gerenciar(request, canal_id):
         "transmissoes/gerenciar.html",
         {
             "canal": canal,
-            "ativa": ativa,
+            "chat": canal.transmissoes.order_by("-iniciada_em", "-pk").first(),
             "busca": busca,
             "dono": request.user.pk == canal.dono_id,
-            "slow": ativa.slow_ativo(agora) if ativa else False,
-            "seguidores": canal.seguimentos.filter(filtro)
-            .select_related("usuario")
-            .order_by("usuario__username"),
-            "moderadores": canal.moderadores.select_related("usuario").order_by(
+            "seguidores": seguidores.filter(filtro),
+            "candidatos": set(
+                seguidores.exclude(usuario_id__in=moderadores.values("usuario_id"))
+                .exclude(usuario_id=canal.dono_id)
+                .values_list("usuario_id", flat=True)
+            ),
+            "moderadores": moderadores.select_related("usuario").order_by(
                 "usuario__username"
             ),
-            "participantes": Presenca.objects.filter(
-                transmissao=ativa,
-                ultima_confirmacao__gt=agora - timedelta(seconds=5),
-            )
-            .filter(filtro)
-            .select_related("usuario")
-            .order_by("usuario__username")
-            if ativa
-            else [],
-            "timeouts": Timeout.objects.filter(canal=canal)
-            .ativos(agora)
-            .select_related("usuario"),
         },
     )
 
@@ -134,7 +124,7 @@ def timeout(request, transmissao_id, usuario_id):
             form.add_error(None, erro)
         else:
             messages.success(request, "Timeout aplicado.")
-            return redirect("transmissoes:gerenciar", canal_id=live.canal_id)
+            return redirect("chat:sala", transmissao_id=live.pk)
     return render(
         request,
         "transmissoes/moderacao_form.html",
@@ -142,6 +132,7 @@ def timeout(request, transmissao_id, usuario_id):
             "form": form,
             "titulo": f"Timeout de @{usuario.username}",
             "canal": live.canal,
+            "transmissao": live,
         },
         status=400 if request.method == "POST" else 200,
     )
@@ -163,6 +154,13 @@ def retirar_timeout(request, timeout_id):
     messages.success(
         request, "Timeout removido. O registro foi preservado no histórico."
     )
+    live = (
+        Transmissao.objects.filter(canal_id=puni.canal_id)
+        .order_by("-iniciada_em", "-pk")
+        .first()
+    )
+    if live is not None:
+        return redirect("chat:sala", transmissao_id=live.pk)
     return redirect("transmissoes:gerenciar", canal_id=puni.canal_id)
 
 
@@ -189,7 +187,7 @@ def slow(request, transmissao_id):
             form.add_error(None, erro)
         else:
             messages.success(request, "Modo do chat atualizado.")
-            return redirect("transmissoes:gerenciar", canal_id=live.canal_id)
+            return redirect("chat:sala", transmissao_id=live.pk)
     return render(
         request,
         "transmissoes/moderacao_form.html",
@@ -197,6 +195,7 @@ def slow(request, transmissao_id):
             "form": form,
             "titulo": "Configurar modo lento",
             "canal": live.canal,
+            "transmissao": live,
         },
         status=400 if request.method == "POST" else 200,
     )

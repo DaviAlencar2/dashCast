@@ -26,6 +26,10 @@ canal, com busca para selecionar quem receberá permissão de moderação.
 Seguir e assinar são vínculos distintos: possuir assinatura não é o critério
 de elegibilidade para receber moderação. A listagem de moderadores deve
 mostrar as ações disponíveis sobre cada vínculo.
+Seguidores que já são moderadores continuam identificados na listagem de
+seguidores, mas não aparecem como candidatos nem recebem botão de concessão.
+O painel do canal concentra seguidores e moderadores; espectadores, timeout
+e configuração de slow mode ficam na sala do chat.
 
 O gerenciamento não exige transmissão ativa. Somente o dono do canal pode
 conceder ou revogar moderação. A tentativa de conceder ao próprio dono é

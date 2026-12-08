@@ -59,13 +59,69 @@ docker compose exec web python manage.py preparar_demo
 | `demo_moderador` | Seguidor com permissão de moderação nesse canal. |
 | `demo_espectador` | Seguidor sem assinatura. |
 | `demo_assinante` | Seguidor com assinatura ativa. |
+| `demo_espectador_01` a `demo_espectador_60` | Mais 60 espectadores, seguidores dos seis canais; parte deles possui assinatura ativa. |
+| `demo_streamer_02` a `demo_streamer_06` | Donos de mais cinco canais com lives. |
+| `demo_moderador_02` a `demo_moderador_06` | Moderadores desses canais. |
 
 A senha inicial de todas essas contas fictícias é `Dashcast123!`. O comando
 pode ser repetido: preserva senhas existentes, não duplica vínculos e não
 encerra uma live já aberta. Não altera a configuração de uma live existente.
-Para testar presença e timeout, mantenha a sala aberta em outra sessão.
-Para comparar o chat restrito, encerre a live normal e inicie outra do tipo
-**Apenas para assinantes** com a conta do streamer.
+Em um banco novo são 74 contas, seis canais com lives, seguidores,
+assinaturas e mensagens de exemplo. Além do canal original, há Arena de jogos,
+Código ao vivo, Palco musical, Ciência em conversa e Cozinha da comunidade.
+As duas últimas lives começam restritas a assinantes; as demais são normais.
+`demo_assinante` tem assinatura ativa nos seis canais, e `demo_espectador` não.
+
+Para preencher a lista de espectadores durante testes manuais, execute em
+outro terminal:
+
+```bash
+docker compose exec web python manage.py simular_espectadores
+```
+
+O simulador renova a presença das 62 contas fictícias de espectadores a cada
+dois segundos nas lives de demonstração ativas. Não altera a presença de
+outras contas. Use Ctrl+C para parar; as presenças expiram em 5 segundos.
+Para uma execução limitada, acrescente `--ciclos 3`. A carga inicial não cria
+presença permanente. Também é possível entrar em outra sessão de navegador
+para testar a presença real pelo feed. Esses comandos são para demonstração local.
+
+## Roteiro rápido para a apresentação
+
+1. Suba o app e prepare as contas, canais e mensagens:
+
+   ```bash
+   docker compose up --build -d
+   docker compose exec web python manage.py preparar_demo
+   ```
+
+2. Em outro terminal, inicie os espectadores fictícios e **deixe o comando rodando**:
+
+   ```bash
+   docker compose exec web python manage.py simular_espectadores
+   ```
+
+3. Entre como `demo_streamer` (senha inicial `Dashcast123!`), abra **Meu canal →
+   Abrir chat** e use **Gerenciar live**. Busque `demo`, um número como `42`
+   ou o nome do espectador. O botão com ícone de ampulheta, separado do nome,
+   abre o formulário de timeout. Para demonstrar outro papel, use
+   `demo_moderador` ou `demo_espectador_42` em uma janela privada.
+
+4. Demonstre o timeout e sua remoção; depois ative o modo lento e confira a
+   espera de 10 segundos para enviar. Seguidores e permissões de moderação
+   são demonstrados em **Gerenciar canal**.
+
+Os espectadores só aparecem na busca enquanto estiverem presentes na live.
+**Cadastro e mensagens antigas não confirmam presença.** O simulador mantém
+as contas fictícias nas seis lives de demonstração; para outros canais,
+abra a sala com outra conta. Ao finalizar, use Ctrl+C no terminal do simulador:
+as presenças expiram em 5 segundos e saem na próxima atualização da lista.
+
+Se estiver executando o Django com uv e o banco de apoio, use no segundo terminal:
+
+```bash
+sh scripts/com_postgres.sh uv run manage.py simular_espectadores
+```
 
 ## Desenvolvimento com uv e PostgreSQL
 
@@ -163,20 +219,24 @@ na mesma transação que grava a mensagem.
    ao envio restrito nem exige pagamento.
 2. O dono abre **Gerenciar canal**, no próprio painel ou em **Canais**. Pode
    buscar seguidores por nome e conceder moderação, ou revogar vínculos existentes,
-   inclusive sem live. O dono já tem os poderes de moderação.
-3. O moderador encontra **Gerenciar canal** em **Canais** ou entra no chat e
-   abre **Gerenciar live e participantes**. A lista mostra quem confirmou
-   presença nos últimos 5 segundos. Abrir a sala e consultar o feed renovam
-   a presença, mesmo sem enviar mensagens.
+   inclusive sem live. Seguidores já moderadores aparecem identificados e
+   não são candidatos a uma nova concessão. O dono já tem os poderes de moderação.
+3. Na própria sala do **chat**, o dono e os moderadores encontram o painel
+   **Gerenciar live**, com busca de espectadores, timeouts ativos e configuração
+   do modo lento. A listagem é atualizada pelo feed e mostra espectadores com
+   presença confirmada nos últimos 5 segundos. A busca e a rolagem da lista
+   são preservadas. Abrir a sala e consultar o feed renovam a presença, mesmo
+   sem enviar mensagens. Seguidores e moderadores ficam no gerenciamento do canal.
 4. Aplique timeout pela lista ou clicando no autor de uma mensagem. Informe
    minutos inteiros ou deixe vazio para permanente, sem valor padrão.
    A aplicação exige live ativa e presença atual, recusa dono/moderadores e
    não permite reaplicar uma punição ativa. O timeout vale para todo o canal,
    inclusive em outra live. Um alvo com timeout ativo não pode receber moderação.
-5. Em **Timeouts ativos**, o dono ou qualquer moderador pode remover a punição,
+5. Em **Timeouts ativos**, no chat, o dono ou qualquer moderador pode remover a punição,
    mesmo sem live. O registro continua no banco com a duração ajustada para
    terminar naquele instante. A expiração também libera o envio no instante
-   exato do fim, sem tarefa agendada.
+   exato do fim, sem tarefa agendada. O chat de uma sessão encerrada mantém
+   a remoção disponível e pode ser acessado pelo painel do canal.
 6. Em **Configurar modo lento**, escolha modo normal ou slow e, opcionalmente,
    minutos até desligar. Sem duração, permanece ativo. Cada usuário, inclusive
    dono e moderadores, espera 10 segundos entre mensagens; recusas não reiniciam
@@ -235,6 +295,13 @@ e SSE passaram contra o Gunicorn com sessões separadas; a ferramenta de
 navegador estava indisponível para conferir a apresentação visual dos toasts.
 As evidências, os ciclos TDD e os comandos de reprodução estão em
 [VALIDACAO.md](docs/plans/us05-us06-us09/VALIDACAO.md).
+
+A separação dos painéis e a ampliação dos dados de demonstração passaram em
+101 testes, com cobertura de 99% e seed de embaralhamento `5190498446`.
+O simulador de presença é testado com ciclos limitados, sem manter processos
+abertos durante a suíte.
+Os ajustes do header, da busca do streamer e do botão de timeout separado
+passaram em 103 testes, com cobertura de 99% e seed `9384351247`.
 
 ## Visão geral da esteira
 

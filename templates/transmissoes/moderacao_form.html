@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}{{ titulo }}{% endblock %}
 {% block content %}
-<a class="back" href="{% url 'transmissoes:gerenciar' canal.pk %}">← Gerenciar {{ canal.nome }}</a>
+<a class="back" href="{% url 'chat:sala' transmissao.pk %}">← Voltar ao chat de {{ transmissao.nome }}</a>
 <section class="card auth-card">
   <h1>{{ titulo }}</h1>
   <form method="post">
