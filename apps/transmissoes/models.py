@@ -35,6 +35,12 @@ class Transmissao(models.Model):
         validators=[validar_tempo_slow],
     )
     tipo = models.CharField("tipo", max_length=20, choices=Tipo.choices)
+    limite_super_chats_nao_assinante = models.PositiveIntegerField(
+        "Limite de Super Chats por não assinante", default=1
+    )
+    limite_super_chats_assinante = models.PositiveIntegerField(
+        "Limite de Super Chats por assinante ativo", default=2
+    )
     iniciada_em = models.DateTimeField(default=timezone.now, editable=False)
     encerrada_em = models.DateTimeField(null=True, blank=True, editable=False)
     slow_reiniciado_em = models.DateTimeField(null=True, blank=True, editable=False)

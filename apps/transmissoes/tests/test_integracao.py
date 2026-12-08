@@ -106,6 +106,30 @@ class FluxoTransmissaoTests(TestCase):
         self.assertContains(resposta, "minutos")
         self.assertFalse(Transmissao.objects.exists())
 
+    def test_inicio_configura_limites_de_super_chat_por_grupo(self):
+        form = self.client.get(self.url_inicio()).context["form"]
+        self.assertEqual(form["limite_super_chats_nao_assinante"].value(), 1)
+        self.assertEqual(form["limite_super_chats_assinante"].value(), 2)
+
+        resposta = self.iniciar(
+            limite_super_chats_nao_assinante="0", limite_super_chats_assinante="4"
+        )
+        self.assertRedirects(resposta, reverse("transmissoes:canal"))
+        live = Transmissao.objects.get()
+        self.assertEqual(live.limite_super_chats_nao_assinante, 0)
+        self.assertEqual(live.limite_super_chats_assinante, 4)
+
+    def test_inicio_recusa_limites_negativo_e_fracionario_de_super_chat(self):
+        resposta = self.iniciar(
+            limite_super_chats_nao_assinante="-1", limite_super_chats_assinante="1.5"
+        )
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn(
+            "limite_super_chats_nao_assinante", resposta.context["form"].errors
+        )
+        self.assertIn("limite_super_chats_assinante", resposta.context["form"].errors)
+        self.assertFalse(Transmissao.objects.exists())
+
     def test_iniciar_e_encerrar_pelo_fluxo_da_interface(self):
         resposta = self.iniciar(
             modo="slow",
@@ -118,6 +142,8 @@ class FluxoTransmissaoTests(TestCase):
         live = Transmissao.objects.get()
         self.assertEqual(live.canal, self.canal)
         self.assertEqual(live.tempo_slow_minutos, 2)
+        self.assertEqual(live.limite_super_chats_nao_assinante, 1)
+        self.assertEqual(live.limite_super_chats_assinante, 2)
         self.assertIsNone(live.encerrada_em)
         painel = self.client.get(reverse("transmissoes:canal"))
         self.assertContains(painel, "Live de hoje")

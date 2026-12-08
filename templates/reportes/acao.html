@@ -1,4 +1,4 @@
-<form class="chat-reporte" method="post"{% if mensagem %} action="{% url 'reportes:criar' transmissao.pk mensagem.pk %}"{% endif %}>
+<form class="chat-reporte" method="post" action="{% url 'reportes:criar' transmissao.pk mensagem.pk %}">
   {% csrf_token %}
   <button class="chat-reporte-botao" type="submit">Reportar</button>
 </form>

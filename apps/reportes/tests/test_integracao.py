@@ -126,6 +126,13 @@ class ReporteTests(TestCase):
         resposta = self.client.get(reverse("chat:feed", args=[self.live.pk]))
         self.assertEqual(resposta.json()["mensagens"][0]["reporte_url"], self.criar)
 
+    def test_atualizacao_htmx_inclui_reporte_para_mensagem_nova(self):
+        feed = reverse("chat:feed", args=[self.live.pk])
+        resposta = self.client.get(feed, headers={"HX-Request": "true"})
+        self.assertContains(resposta, 'hx-swap-oob="beforeend:#chat-mensagens"')
+        self.assertContains(resposta, f'id="mensagem-{self.mensagem.pk}"')
+        self.assertContains(resposta, f'action="{self.criar}"')
+
     def test_historico_permite_reportar_e_consultar_a_mensagem(self):
         dono = Client()
         dono.force_login(self.dono)

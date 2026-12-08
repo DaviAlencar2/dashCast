@@ -18,10 +18,12 @@ que a equipe localize a mensagem sem depender de copiar seu texto.
 
 ## COMO
 
-A ação **Reportar** é exibida junto da mensagem, inclusive quando ela chega pelo
-feed. O servidor identifica quem reportou pela sessão e confere se a mensagem
-pertence à transmissão da rota. Cada pessoa pode registrar um reporte por
-mensagem. Repetir a ação recupera o reporte já registrado.
+A ação **Reportar** é exibida junto da mensagem. A sala e o feed HTMX usam o
+mesmo fragmento HTML para apresentar o botão e manter o link do reporte para
+a mensagem, inclusive no caso de um Super Chat. O servidor identifica quem
+reportou pela sessão e confere se a mensagem pertence à transmissão da rota.
+Cada pessoa pode registrar um reporte por mensagem. Repetir a ação recupera
+o reporte já registrado.
 
 O app `apps.reportes` mantém a entidade de reporte e consulta as mensagens do
 app `apps.chat`. A autorização de consulta usa a mesma regra de moderação do

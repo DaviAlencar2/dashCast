@@ -173,6 +173,9 @@ banco; não o apague automaticamente.
    homepage ou na navegação, em `/canal/criar/`. **Agora não** retorna ao início.
 4. Em `/canal/`, escolha **Iniciar transmissão**, preencha nome, modo e tipo e
    confirme. O tempo de slow mode é opcional, em minutos inteiros a partir de 1.
+   A live também aceita limites de Super Chat por pessoa. Por padrão, uma
+   pessoa sem assinatura pode mandar um, e uma com assinatura ativa do canal
+   pode mandar dois. Use zero para desativar o Super Chat para aquele grupo.
 5. Use **Encerrar transmissão** para finalizar a sessão. Uma nova transmissão
    cria outra sessão, mantendo o registro da anterior.
 
@@ -193,7 +196,7 @@ O tempo do slow não possui teto de negócio; a persistência usa inteiro de
 truncadas: são recusadas. Esse tempo é a duração até desligar o modo lento.
 O intervalo entre mensagens é fixo de 10 segundos.
 
-## Chat — US01 e US02
+## Chat — US01, US02 e US03
 
 1. Entre em outra conta e use **Ao vivo** na navegação para abrir uma transmissão.
    O dono também pode usar **Abrir chat** no painel do canal.
@@ -204,7 +207,11 @@ O intervalo entre mensagens é fixo de 10 segundos.
    vez, crie uma conta com `sh scripts/com_postgres.sh uv run manage.py createsuperuser`. A assinatura é
    administrada no projeto nesta etapa. Assinaturas de outros canais, canceladas
    ou aguardando pagamento não autorizam o envio.
-4. Após encerrar, o dono pode abrir **Ver conversa** em **Transmissões
+4. Use **Enviar Super Chat** para publicar uma mensagem com fundo diferenciado.
+   O carrossel admite até três Super Chats por vez. Quando ele está cheio, a
+   mensagem já fica no feed e aguarda uma vaga por ordem de envio. Cada
+   destaque fica no topo por 30 segundos a partir da entrada no carrossel.
+5. Após encerrar, o dono pode abrir **Ver conversa** em **Transmissões
    anteriores**. Quem já estiver na sala passa a ter acesso somente de leitura.
 
 O chat pertence à transmissão. Uma nova transmissão começa com uma conversa
@@ -212,6 +219,11 @@ separada. As regras do envio estão em `apps/chat/services.py`. O envio adquire
 o advisory lock da transmissão e do par usuário/canal, além de bloquear a linha
 da transmissão. O encerramento disputa essa linha. As condições são verificadas
 na mesma transação que grava a mensagem.
+
+O HTMX 2.0.11 atualiza as mensagens, o carrossel e o painel de moderação na
+mesma consulta. O relógio do servidor define a troca dos destaques e o envio
+de Super Chat também passa pelas regras de timeout e modo lento.
+Consulte a [spec da US03](docs/specs/us03/SPEC.md).
 
 ## Reportar mensagens — US04
 
@@ -223,6 +235,11 @@ na mesma transação que grava a mensagem.
 
 O histórico também permite reportar e consultar mensagens. Cada pessoa pode
 registrar um reporte por mensagem. Veja a [spec da US04](docs/specs/us04/SPEC.md).
+
+A integração da US04 com o Super Chat passou em 122 testes em PostgreSQL, com
+99% de cobertura e seed de embaralhamento `4692142763`. No Chromium, um
+espectador reportou um Super Chat recebido por HTMX. O moderador encontrou o
+reporte e voltou à mensagem pelo link **Ver no chat**.
 
 ## Moderação — US05, US06 e US09
 
@@ -238,7 +255,7 @@ registrar um reporte por mensagem. Veja a [spec da US04](docs/specs/us04/SPEC.md
    presença confirmada nos últimos 5 segundos. A busca e a rolagem da lista
    são preservadas. Abrir a sala e consultar o feed renovam a presença, mesmo
    sem enviar mensagens. Seguidores e moderadores ficam no gerenciamento do canal.
-4. Aplique timeout pela lista ou clicando no autor de uma mensagem. Informe
+4. Aplique timeout pela lista ou pelo ícone ao lado do autor de uma mensagem. Informe
    minutos inteiros ou deixe vazio para permanente, sem valor padrão.
    A aplicação exige live ativa e presença atual, recusa dono/moderadores e
    não permite reaplicar uma punição ativa. O timeout vale para todo o canal,
@@ -286,11 +303,12 @@ sh scripts/com_postgres.sh uv run coverage run manage.py test
 uv run coverage report
 ```
 
-A validação de 06/12/2026 executou 52 testes, com cobertura total de 98%.
+A validação inicial da US03 em 08/12/2026 executou 61 testes, com 98% de cobertura.
 Além dos fluxos de conta e transmissão, a suíte verifica envio, feed
-compartilhado, autenticação, CSRF, acesso de assinantes e leitura da conversa
-após o encerramento. Em Chromium, também foram verificados o feed entre duas
-sessões, o encerramento com a sala aberta e o envio restrito.
+compartilhado, autenticação, CSRF, acesso de assinantes, limites por transmissão,
+fila de Super Chats e leitura após o encerramento. Em duas sessões do Chromium foram
+conferidas as trocas do carrossel, a preservação da ordem do feed, o envio
+restrito e o encerramento com a sala aberta.
 
 A validação de infraestrutura de 08/12/2026 executou 56 testes com SQLite
 e PostgreSQL, em ordem normal e com `--shuffle`, com cobertura total de 98%.
@@ -301,9 +319,6 @@ A persistência foi conferida recriando os containers com o mesmo volume.
 
 A implementação das US05, US06 e US09 ampliou a suíte para 96 testes em
 PostgreSQL, com cobertura de 99% e execução embaralhada com seed `1405557606`.
-A US04 acrescentou sete testes de integração. A suíte chegou a 103 testes
-com 99% de cobertura em PostgreSQL, com execução embaralhada. O Chromium
-validou o reporte pelo feed e a consulta por um moderador do canal.
 As disputas usam conexões reais, sem simular os advisory locks. Os fluxos HTTP
 e SSE passaram contra o Gunicorn com sessões separadas; a ferramenta de
 navegador estava indisponível para conferir a apresentação visual dos toasts.
@@ -316,6 +331,11 @@ O simulador de presença é testado com ciclos limitados, sem manter processos
 abertos durante a suíte.
 Os ajustes do header, da busca do streamer e do botão de timeout separado
 passaram em 103 testes, com cobertura de 99% e seed `9384351247`.
+
+A integração da US03 com a moderação passou em 114 testes em PostgreSQL,
+com 99% de cobertura e seed de embaralhamento `4363988677`. No Chromium,
+foram conferidos carrossel, busca de espectadores, timeout e modo lento
+na mesma sala. As migrations foram validadas a partir das duas bases.
 
 ## Visão geral da esteira
 

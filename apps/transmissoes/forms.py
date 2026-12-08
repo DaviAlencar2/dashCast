@@ -1,4 +1,5 @@
 import re
+from typing import ClassVar
 
 from django import forms
 
@@ -30,9 +31,26 @@ class TransmissaoForm(forms.ModelForm):
         help_text="Opcional. Use minutos inteiros, a partir de 1. Deixe vazio para não definir um tempo.",
     )
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["limite_super_chats_nao_assinante"].required = False
+        self.fields["limite_super_chats_assinante"].required = False
+
     class Meta:
         model = Transmissao
-        fields = ("nome", "modo", "tempo_slow_minutos", "tipo")
+        fields = (
+            "nome",
+            "modo",
+            "tempo_slow_minutos",
+            "tipo",
+            "limite_super_chats_nao_assinante",
+            "limite_super_chats_assinante",
+        )
+        help_texts: ClassVar[dict[str, str]] = {
+            "limite_super_chats_nao_assinante": (
+                "Use 0 em um dos campos para desativar os Super Chats para aquele grupo."
+            ),
+        }
 
 
 class TimeoutForm(forms.Form):
