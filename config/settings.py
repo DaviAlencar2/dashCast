@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.contas.apps.ContasConfig",
     "apps.transmissoes.apps.TransmissoesConfig",
     "apps.chat.apps.ChatConfig",
+    "apps.reportes.apps.ReportesConfig",
 ]
 
 MIDDLEWARE = [

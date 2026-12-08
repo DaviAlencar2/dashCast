@@ -89,6 +89,9 @@ def feed(request, transmissao_id):
                     else None,
                     "texto": mensagem.texto,
                     "hora": formats.date_format(mensagem.enviada_em, "H:i"),
+                    "reporte_url": reverse(
+                        "reportes:criar", args=[transmissao.pk, mensagem.pk]
+                    ),
                 }
                 for mensagem in mensagens
             ],

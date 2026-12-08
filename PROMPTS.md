@@ -401,3 +401,10 @@ e no CI, documentação e testes. Evidências e limites em
 `docs/plans/us05-us06-us09/VALIDACAO.md`.
 
 Resultado: aceito como veio.
+
+## 2026-12-08 — DaviAlencar2 — Implementação da US04 (Reportar mensagem)
+
+Prompt:
+> vamos para a implemebntacao da us4
+
+Resultado: aceito como veio

@@ -6,7 +6,12 @@
 <h1>{{ transmissao.nome }}</h1>
 <p class="muted">{{ transmissao.canal.nome }} · {{ transmissao.get_tipo_display }}</p>
 <p class="badge" data-chat-modo>{% if slow %}Modo lento: 10 segundos entre mensagens{% else %}Modo normal{% endif %}</p>
-{% if pode_moderar %}<p><a class="button secondary" href="{% url 'transmissoes:gerenciar' transmissao.canal_id %}">Gerenciar live e participantes</a></p>{% endif %}
+{% if pode_moderar %}
+  <div class="chat-acoes-moderacao">
+    <a class="button secondary" href="{% url 'transmissoes:gerenciar' transmissao.canal_id %}">Gerenciar live e participantes</a>
+    <a class="button secondary" href="{% url 'reportes:lista' transmissao.pk %}">Mensagens reportadas</a>
+  </div>
+{% endif %}
 
 <section class="card chat-sala"
          aria-labelledby="chat-titulo"
@@ -14,10 +19,11 @@
   <h2 id="chat-titulo">Chat</h2>
   <ol class="chat-mensagens" role="log" aria-labelledby="chat-titulo">
     {% for mensagem in mensagens %}
-      <li data-mensagem="{{ mensagem.pk }}">
+      <li id="mensagem-{{ mensagem.pk }}" data-mensagem="{{ mensagem.pk }}">
         <strong>{% if pode_moderar and not transmissao.encerrada_em %}<a href="{% url 'transmissoes:timeout' transmissao.pk mensagem.autor_id %}">{{ mensagem.autor.username }}</a>{% else %}{{ mensagem.autor.username }}{% endif %}</strong>
         <span class="muted chat-hora">{{ mensagem.enviada_em|time:'H:i' }}</span>
         <p>{{ mensagem.texto }}</p>
+        {% include 'reportes/acao.html' %}
       </li>
     {% empty %}
       <li class="muted" data-chat-vazio>Nenhuma mensagem ainda.</li>
@@ -28,6 +34,7 @@
     <div class="error-summary" role="alert">{{ form.non_field_errors }}</div>
   {% endif %}
   {% if not transmissao.encerrada_em %}
+    <template data-modelo-reporte>{% include 'reportes/acao.html' %}</template>
     <form method="post">
       <fieldset data-chat-controles {% if motivo %}disabled{% endif %}>
       {% csrf_token %}

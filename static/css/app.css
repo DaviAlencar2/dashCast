@@ -181,6 +181,21 @@ input:focus, select:focus, textarea:focus { border-color: var(--purple); }
 .chat-mensagens p { margin-block: .25rem 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .chat-hora { margin-inline-start: .5rem; font-size: .85rem; }
 .chat-status:empty { margin: 0; }
+.chat-acoes-moderacao { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chat-reporte { display: flex; justify-content: flex-end; margin-top: .25rem; }
+.chat-reporte-botao {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+  padding: .25rem;
+  text-decoration: underline;
+  text-underline-offset: .15rem;
+}
+.chat-reporte-item { margin-block: .75rem; padding: 1.25rem; }
+.chat-reporte-texto { overflow-wrap: anywhere; white-space: pre-wrap; }
 .chat-sala fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .chat-sala fieldset:disabled { opacity: .65; }
 .moderation-card { padding: 1.5rem; margin-block: 1rem; }

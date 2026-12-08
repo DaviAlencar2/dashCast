@@ -1,6 +1,7 @@
 const sala = document.querySelector("[data-feed]");
 const historico = sala.querySelector(".chat-mensagens");
 const aviso = sala.querySelector("[data-chat-status]");
+const modeloReporte = sala.querySelector("[data-modelo-reporte]");
 let cursor = historico.lastElementChild?.dataset.mensagem ?? "0";
 
 function exibirMensagem(mensagem) {
@@ -8,7 +9,10 @@ function exibirMensagem(mensagem) {
   const autor = document.createElement("strong");
   const hora = document.createElement("span");
   const texto = document.createElement("p");
+  const reporte = modeloReporte.content.cloneNode(true);
 
+  item.id = `mensagem-${mensagem.id}`;
+  reporte.querySelector("form").action = mensagem.reporte_url;
   if (mensagem.timeout_url) {
     const link = document.createElement("a");
     link.href = mensagem.timeout_url;
@@ -20,7 +24,7 @@ function exibirMensagem(mensagem) {
   hora.className = "muted chat-hora";
   hora.textContent = mensagem.hora;
   texto.textContent = mensagem.texto;
-  item.append(autor, " ", hora, texto);
+  item.append(autor, " ", hora, texto, reporte);
   historico.append(item);
 }
 
@@ -51,7 +55,7 @@ async function atualizarChat() {
     }
     if (!feed.ativa) {
       aviso.textContent = "A transmissão foi encerrada. O chat está disponível para leitura.";
-      sala.querySelector("form")?.remove();
+      controles?.closest("form")?.remove();
       return;
     }
   } catch {

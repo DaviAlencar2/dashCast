@@ -157,6 +157,17 @@ o advisory lock da transmissão e do par usuário/canal, além de bloquear a lin
 da transmissão. O encerramento disputa essa linha. As condições são verificadas
 na mesma transação que grava a mensagem.
 
+## Reportar mensagens — US04
+
+1. Abra uma transmissão com uma conta autenticada e use **Reportar** na
+   mensagem que deseja sinalizar. O chat confirma o registro.
+2. Na mesma sala, entre como dono ou moderador do canal e abra **Mensagens
+   reportadas**. A lista mostra o texto, o autor e quem reportou. Use **Ver no
+   chat** para localizar a mensagem.
+
+O histórico também permite reportar e consultar mensagens. Cada pessoa pode
+registrar um reporte por mensagem. Veja a [spec da US04](docs/specs/us04/SPEC.md).
+
 ## Moderação — US05, US06 e US09
 
 1. Em **Canais**, siga um canal. Seguir é diferente de assinar: não dá acesso
@@ -230,6 +241,9 @@ A persistência foi conferida recriando os containers com o mesmo volume.
 
 A implementação das US05, US06 e US09 ampliou a suíte para 96 testes em
 PostgreSQL, com cobertura de 99% e execução embaralhada com seed `1405557606`.
+A US04 acrescentou sete testes de integração. A suíte chegou a 103 testes
+com 99% de cobertura em PostgreSQL, com execução embaralhada. O Chromium
+validou o reporte pelo feed e a consulta por um moderador do canal.
 As disputas usam conexões reais, sem simular os advisory locks. Os fluxos HTTP
 e SSE passaram contra o Gunicorn com sessões separadas; a ferramenta de
 navegador estava indisponível para conferir a apresentação visual dos toasts.

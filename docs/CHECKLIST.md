@@ -25,7 +25,7 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% sobre o código atual em PostgreSQL em 08/12/2026; suíte ampliada para 96 testes. Revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% sobre o código atual em PostgreSQL em 08/12/2026; suíte ampliada para 103 testes. Revalidar ao acrescentar funcionalidades.
 - [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
 - [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
 
@@ -76,9 +76,9 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US4 — Reportar mensagem ofensiva (Espectador)
 
-- [ ] **[Pendente]** Permitir reportar mensagem ofensiva à equipe de moderação.
-- [ ] **[Pendente]** Disponibilizar o reporte à equipe responsável pela moderação.
-- [ ] **[Pendente]** Testar o fluxo de reporte e sua disponibilização à moderação.
+- [x] **[Atendido]** Permitir reportar uma mensagem a partir do chat, com confirmação e um reporte por pessoa e mensagem.
+- [x] **[Atendido]** Mostrar a mensagem reportada ao dono e aos moderadores autorizados do canal.
+- [x] **[Atendido]** Testar envio, repetição, isolamento por transmissão e revogação de permissão. Validar no navegador a ação em uma mensagem recebida pelo feed e a consulta pela moderação.
 
 ### US5 — Aplicar timeout (Moderador)
 
@@ -260,8 +260,8 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: ampliada para 96 testes em PostgreSQL em 08/12/2026. SQLite não valida os advisory locks.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 96 testes passaram em 08/12/2026 com seed `1405557606` (PostgreSQL).
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: ampliada para 103 testes em PostgreSQL em 08/12/2026. SQLite não valida os advisory locks.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 103 testes passaram em 08/12/2026 com seed `146226176` (PostgreSQL).
 - [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 99%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
