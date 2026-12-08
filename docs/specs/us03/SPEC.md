@@ -38,8 +38,9 @@ uma nova contagem por pessoa.
 ## COMO
 
 O formulário da sala oferece a opção de enviar um Super Chat pelo mesmo fluxo
-de envio utilizado para uma mensagem comum. O servidor registra na mensagem o
-horário de entrada no carrossel. A atribuição da próxima vaga acontece na mesma
+usado para mensagens comuns, incluindo as recusas por timeout e modo lento.
+O servidor registra na mensagem o horário de entrada no carrossel. A
+atribuição da próxima vaga acontece na mesma
 transação que grava a mensagem. A duração fixa permite calcular o fim da vaga
 a partir do horário de entrada.
 
@@ -49,9 +50,10 @@ o servidor recusa o Super Chat com um aviso. As mensagens comuns seguem as
 regras de envio da sala.
 
 A cada dois segundos, o HTMX solicita ao Django as mensagens posteriores ao
-último ID recebido e os destaques ativos. A resposta HTML acrescenta as
-mensagens ao feed e atualiza o carrossel. O relógio do servidor define quais
-destaques estão ativos para quem já está na sala e para quem acabou de entrar.
+último ID recebido, os destaques ativos e o estado da sala. A resposta HTML
+acrescenta as mensagens ao feed e atualiza o carrossel e a moderação. O relógio
+do servidor define quais destaques estão ativos para quem já está na sala e
+para quem acabou de entrar.
 
 ## Critérios de aceitação
 

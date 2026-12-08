@@ -7,25 +7,38 @@
   <meta name="theme-color" content="#121017">
   <title>{% block title %}DashCast{% endblock %} · DashCast</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% if user.is_authenticated %}
+  <meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false}'>
+  <script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
+  <script src="{% static 'vendor/htmx-ext-sse-2.2.4.js' %}" defer></script>
+  <script src="{% static 'js/avisos.js' %}" defer></script>
+  {% endif %}
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="header">
     <a class="brand" href="{% url 'transmissoes:inicio' %}" aria-label="DashCast, início"><span class="brand-icon" aria-hidden="true">d<span>.</span></span>dashcast<span class="brand-dot">/</span></a>
     <nav aria-label="Navegação principal">
+      <div class="nav-links">
       {% if user.is_authenticated %}
-        <a href="{% url 'chat:ao_vivo' %}">Ao vivo</a>
+        <a class="button secondary nav-link" href="{% url 'chat:ao_vivo' %}" {% if request.resolver_match.view_name == 'chat:ao_vivo' %}aria-current="page"{% endif %}>Ao vivo</a>
+        <a class="button secondary nav-link" href="{% url 'transmissoes:canais' %}" {% if request.resolver_match.view_name == 'transmissoes:canais' %}aria-current="page"{% endif %}>Canais</a>
         {% if user.canal %}
-          <a href="{% url 'transmissoes:canal' %}">Meu canal</a>
+          <a class="button secondary nav-link" href="{% url 'transmissoes:canal' %}" {% if request.resolver_match.view_name == 'transmissoes:canal' %}aria-current="page"{% endif %}>Meu canal</a>
         {% else %}
-          <a href="{% url 'transmissoes:inicio' %}">Início</a>
-          <a href="{% url 'transmissoes:criar_canal' %}">Criar canal</a>
+          <a class="button secondary nav-link" href="{% url 'transmissoes:inicio' %}" {% if request.resolver_match.view_name == 'transmissoes:inicio' %}aria-current="page"{% endif %}>Início</a>
+          <a class="button secondary nav-link" href="{% url 'transmissoes:criar_canal' %}" {% if request.resolver_match.view_name == 'transmissoes:criar_canal' %}aria-current="page"{% endif %}>Criar canal</a>
         {% endif %}
-        <span class="username">@{{ user.username }}</span>
-        <form method="post" action="{% url 'contas:logout' %}">{% csrf_token %}<button class="button subtle" type="submit">Sair</button></form>
       {% else %}
-        <a href="{% url 'contas:login' %}">Entrar</a>
-        <a class="button secondary" href="{% url 'contas:cadastro' %}">Criar conta <span aria-hidden="true">↗</span></a>
+        <a class="button secondary nav-link" href="{% url 'contas:login' %}">Entrar</a>
+        <a class="button primary nav-link" href="{% url 'contas:cadastro' %}">Criar conta <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      </div>
+      {% if user.is_authenticated %}
+      <div class="nav-account">
+        <span class="username">@{{ user.username }}</span>
+        <form method="post" action="{% url 'contas:logout' %}">{% csrf_token %}<button class="button secondary nav-link" type="submit">Sair</button></form>
+      </div>
       {% endif %}
     </nav>
   </header>
@@ -33,6 +46,7 @@
     {% if messages %}<div class="notices" role="status">{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}</div>{% endif %}
     {% block content %}{% endblock %}
   </main>
+  {% if user.is_authenticated %}<aside id="avisos" class="toast-container" aria-label="Notificações" data-usuario="{{ user.pk }}" hx-ext="sse" sse-connect="{% url 'transmissoes:avisos' %}" sse-swap="aviso" hx-swap="beforeend"></aside>{% endif %}
   <footer class="footer"><span>© {% now "Y" %} DashCast</span><a href="{% url 'transmissoes:sobre' %}">Sobre o DashCast</a></footer>
 </body>
 </html>

@@ -5,7 +5,10 @@
 <a class="back" href="{% url 'chat:ao_vivo' %}">← Transmissões ao vivo</a>
 <h1>{{ transmissao.nome }}</h1>
 <p class="muted">{{ transmissao.canal.nome }} · {{ transmissao.get_tipo_display }}</p>
+{% include 'chat/modo.html' %}
+{% if pode_moderar %}<p><a href="{% url 'transmissoes:gerenciar' transmissao.canal_id %}">Gerenciar canal e moderadores</a></p>{% endif %}
 
+<div class="chat-layout{% if pode_moderar %} com-moderacao{% endif %}" data-chat-layout>
 <section class="card chat-sala" aria-labelledby="chat-titulo">
   <h2 id="chat-titulo">Chat</h2>
   {% include 'chat/carrossel.html' %}
@@ -13,36 +16,44 @@
     {% include 'chat/mensagens.html' %}
   </ol>
   <p class="muted chat-vazio">Nenhuma mensagem ainda.</p>
-  <div id="chat-controles">
-    <p role="status" class="chat-status">{{ motivo|default_if_none:"" }}</p>
-    {% if form.non_field_errors %}
-      <div class="error-summary" role="alert">{{ form.non_field_errors }}</div>
-    {% endif %}
-    {% if not motivo %}
-      <form method="post">
-        {% csrf_token %}
-        {% for field in form %}
-          <div class="field">
-            {{ field.label_tag }}
-            {{ field }}
-            {% if field.errors %}<div role="alert">{{ field.errors }}</div>{% endif %}
-          </div>
-        {% endfor %}
-        <div class="chat-acoes">
-          <button class="button primary" type="submit">Enviar</button>
-          <button class="button secondary" type="submit" name="tipo" value="super_chat">Enviar Super Chat</button>
-        </div>
-      </form>
-    {% endif %}
-  </div>
+  {% include 'chat/status.html' %}
+  {% if form.non_field_errors %}
+    <div class="error-summary" role="alert">{{ form.non_field_errors }}</div>
+  {% endif %}
   {% if not transmissao.encerrada_em %}
+    <form method="post" id="chat-controles">
+      <fieldset data-chat-controles {% if motivo %}disabled{% endif %}>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.errors %}<div role="alert">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <div class="chat-acoes">
+        <button class="button primary" type="submit">Enviar</button>
+        <button class="button secondary" type="submit" name="tipo" value="super_chat">Enviar Super Chat</button>
+      </div>
+      </fieldset>
+    </form>
     <div id="chat-atualizacao" hx-get="{% url 'chat:feed' transmissao.pk %}"
-         hx-trigger="every 2s" hx-include="#chat-cursor" hx-swap="none">
+         hx-trigger="every 2s" hx-include="#chat-cursor, #busca-espectador" hx-swap="none">
       {% with ultima=mensagens|last %}
         <input type="hidden" name="apos" id="chat-cursor" value="{{ ultima.pk|default:0 }}">
       {% endwith %}
     </div>
   {% endif %}
 </section>
-{% if not transmissao.encerrada_em %}<script src="{% static 'vendor/htmx/htmx-2.0.11.min.js' %}" defer></script>{% endif %}
+<aside class="card live-tools" data-moderacao-live {% if not pode_moderar %}hidden{% endif %} aria-labelledby="moderacao-titulo">
+  <h2 id="moderacao-titulo">Gerenciar live</h2>
+  <form method="get" class="busca-usuarios">
+    <label for="busca-espectador">Buscar espectador</label>
+    <input id="busca-espectador" type="search" name="q" value="{{ busca }}" placeholder="Nome ou @usuário" data-busca-espectador>
+    <button class="button secondary">Buscar</button>
+  </form>
+  <div id="chat-moderacao-conteudo" data-moderacao-conteudo>{% if pode_moderar %}{% include 'chat/moderacao.html' %}{% endif %}</div>
+</aside>
+</div>
+{% if not transmissao.encerrada_em %}<script src="{% static 'js/chat.js' %}" defer></script>{% endif %}
 {% endblock %}

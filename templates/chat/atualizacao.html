@@ -7,9 +7,12 @@
   {% endwith %}
 {% endif %}
 {% include 'chat/carrossel.html' with atualizar=True %}
+{% include 'chat/status.html' with atualizar=True %}
+{% if transmissao %}{% include 'chat/modo.html' with atualizar=True %}{% endif %}
+<div id="chat-moderacao-conteudo" hx-swap-oob="innerHTML">
+  {% if pode_moderar %}{% include 'chat/moderacao.html' %}{% endif %}
+</div>
 {% if bloqueio %}
-  <div id="chat-controles" hx-swap-oob="innerHTML">
-    <p role="status" class="chat-status">{{ bloqueio }}</p>
-  </div>
+  <div id="chat-controles" hx-swap-oob="delete"></div>
   <div id="chat-atualizacao" hx-swap-oob="delete"></div>
 {% endif %}

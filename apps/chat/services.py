@@ -4,7 +4,9 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
 
+from apps.transmissoes.locks import bloquear_transmissao, bloquear_usuarios
 from apps.transmissoes.models import Transmissao
+from apps.transmissoes.moderacao import timeout_ativo
 
 from .models import Assinatura, Mensagem
 
@@ -12,10 +14,10 @@ VAGAS_CARROSSEL = 3
 DURACAO_DESTAQUE = timedelta(seconds=30)
 
 
-def motivo_recusa(usuario, transmissao, *, super_chat=False):
+def motivo_recusa(usuario, transmissao, agora=None, *, super_chat=False):
+    agora = agora or timezone.now()
     if transmissao.encerrada_em is not None:
         return "A transmissão foi encerrada. O chat está disponível para leitura."
-
     restrita = transmissao.tipo == Transmissao.Tipo.ASSINANTES
     assinatura_ativa = (restrita or super_chat) and Assinatura.objects.filter(
         usuario=usuario,
@@ -24,6 +26,19 @@ def motivo_recusa(usuario, transmissao, *, super_chat=False):
     ).exists()
     if restrita and not assinatura_ativa:
         return "Apenas assinantes ativos deste canal podem enviar mensagens."
+    if timeout_ativo(usuario, transmissao.canal, agora):
+        return "Você está sob timeout neste canal e não pode enviar mensagens."
+    if transmissao.slow_ativo(agora):
+        reinicio = transmissao.slow_reiniciado_em
+        recentes = transmissao.mensagens.filter(
+            autor=usuario, enviada_em__gt=agora - timedelta(seconds=10)
+        )
+        if reinicio is not None:
+            if agora < reinicio + timedelta(seconds=10):
+                return "Modo lento: aguarde 10 segundos entre mensagens."
+            recentes = recentes.filter(enviada_em__gte=reinicio)
+        if recentes.exists():
+            return "Modo lento: aguarde 10 segundos entre mensagens."
     if super_chat:
         limite = (
             transmissao.limite_super_chats_assinante
@@ -40,11 +55,11 @@ def motivo_recusa(usuario, transmissao, *, super_chat=False):
     return None
 
 
-def destaques_ativos(transmissao):
+def destaques_ativos(transmissao, agora=None):
     if transmissao.encerrada_em is not None:
         return []
 
-    agora = timezone.now()
+    agora = agora or timezone.now()
     return (
         transmissao.mensagens.filter(
             destaque_inicio__gt=agora - DURACAO_DESTAQUE, destaque_inicio__lte=agora
@@ -67,7 +82,7 @@ def _reservar_destaque(transmissao, agora):
     return horarios[-1] + DURACAO_DESTAQUE
 
 
-def enviar_mensagem(usuario, transmissao_id, texto, *, super_chat=False):
+def enviar_mensagem(usuario, transmissao_id, texto, *, agora=None, super_chat=False):
     if not usuario.is_authenticated:
         raise PermissionDenied("Entre para enviar mensagens.")
 
@@ -76,13 +91,13 @@ def enviar_mensagem(usuario, transmissao_id, texto, *, super_chat=False):
         raise ValidationError("Escreva uma mensagem.")
 
     with transaction.atomic():
-        # SQLite usa BEGIN IMMEDIATE. Nos bancos com lock de linha, o UPDATE
-        # de encerramento disputa o mesmo registro com select_for_update().
+        bloquear_transmissao(transmissao_id)
         transmissao = Transmissao.objects.select_for_update().get(pk=transmissao_id)
-        motivo = motivo_recusa(usuario, transmissao, super_chat=super_chat)
+        bloquear_usuarios(transmissao.canal_id, [usuario.pk])
+        agora = agora or timezone.now()
+        motivo = motivo_recusa(usuario, transmissao, agora, super_chat=super_chat)
         if motivo:
             raise ValidationError(motivo)
-        agora = timezone.now()
         return Mensagem.objects.create(
             transmissao=transmissao,
             autor=usuario,

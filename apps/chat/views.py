@@ -3,12 +3,16 @@ from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import ValidationError
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import formats
+from django.template.loader import render_to_string
+from django.urls import reverse
+from django.utils import formats, timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 from django.views.decorators.vary import vary_on_headers
 
+from apps.transmissoes.consultas import contexto_moderacao_chat
 from apps.transmissoes.models import Transmissao
+from apps.transmissoes.moderacao import confirmar_presenca, pode_moderar
 
 from .forms import MensagemForm
 from .services import destaques_ativos, enviar_mensagem, motivo_recusa
@@ -31,6 +35,7 @@ def sala(request, transmissao_id):
     transmissao = get_object_or_404(
         Transmissao.objects.select_related("canal"), pk=transmissao_id
     )
+    confirmar_presenca(request.user, transmissao)
     form = MensagemForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         try:
@@ -48,6 +53,8 @@ def sala(request, transmissao_id):
         else:
             return redirect("chat:sala", transmissao_id=transmissao_id)
 
+    moderador = pode_moderar(request.user, transmissao.canal)
+    busca = request.GET.get("q", "").strip()
     return render(
         request,
         "chat/sala.html",
@@ -57,6 +64,10 @@ def sala(request, transmissao_id):
             "destaques": destaques_ativos(transmissao),
             "form": form,
             "motivo": motivo_recusa(request.user, transmissao),
+            "pode_moderar": moderador,
+            "slow": transmissao.slow_ativo(),
+            "busca": busca,
+            **(contexto_moderacao_chat(transmissao, busca) if moderador else {}),
         },
         status=400 if request.method == "POST" else 200,
     )
@@ -72,7 +83,10 @@ def feed(request, transmissao_id):
             return render(
                 request,
                 "chat/atualizacao.html",
-                {"bloqueio": "Sua sessão expirou. Recarregue a página para entrar."},
+                {
+                    "motivo": "Sua sessão expirou. Recarregue a página para entrar.",
+                    "bloqueio": True,
+                },
             )
         return redirect_to_login(request.get_full_path())
 
@@ -81,26 +95,57 @@ def feed(request, transmissao_id):
     if len(apos) > 19 or not apos.isascii() or not apos.isdecimal():
         return JsonResponse({"erro": "Cursor inválido."}, status=400)
 
-    mensagens = transmissao.mensagens.filter(pk__gt=int(apos)).select_related("autor")
+    agora = timezone.now()
+    confirmar_presenca(request.user, transmissao, agora=agora)
+    moderador = pode_moderar(request.user, transmissao.canal)
+    motivo = motivo_recusa(request.user, transmissao, agora)
     ativa = transmissao.encerrada_em is None
+    slow = transmissao.slow_ativo(agora)
+    mensagens = transmissao.mensagens.filter(pk__gt=int(apos)).select_related("autor")
+    moderacao = (
+        contexto_moderacao_chat(transmissao, request.GET.get("q", ""), agora=agora)
+        if moderador
+        else {}
+    )
     if htmx:
         return render(
             request,
             "chat/atualizacao.html",
             {
+                "transmissao": transmissao,
                 "mensagens": list(mensagens),
-                "destaques": destaques_ativos(transmissao),
-                "bloqueio": None if ativa else motivo_recusa(request.user, transmissao),
+                "destaques": destaques_ativos(transmissao, agora),
+                "motivo": motivo,
+                "bloqueio": not ativa,
+                "pode_moderar": moderador,
+                "slow": slow,
+                **moderacao,
             },
         )
 
     return JsonResponse(
         {
             "ativa": ativa,
+            "motivo": motivo,
+            "pode_enviar": motivo is None,
+            "slow": slow,
+            "moderacao_html": render_to_string(
+                "chat/moderacao.html",
+                moderacao,
+                request=request,
+            )
+            if moderador
+            else None,
             "mensagens": [
                 {
                     "id": str(mensagem.pk),
                     "autor": mensagem.autor.username,
+                    "autor_id": str(mensagem.autor_id),
+                    "timeout_url": reverse(
+                        "transmissoes:timeout", args=[transmissao.pk, mensagem.autor_id]
+                    )
+                    if moderador
+                    else None,
                     "texto": mensagem.texto,
                     "hora": formats.date_format(mensagem.enviada_em, "H:i"),
                 }

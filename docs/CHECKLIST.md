@@ -25,7 +25,7 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 98% sobre o código atual, com 61 testes em 08/12/2026; revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL com 114 testes na integração da US3 em 08/12/2026. Revalidar ao acrescentar funcionalidades.
 - [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
 - [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
 
@@ -55,10 +55,10 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 - [x] **[Atendido]** Permitir enviar mensagens no chat de uma transmissão ao vivo.
 - [x] **[Atendido]** Exibir as mensagens aos participantes com atualização do feed a cada dois segundos.
-- [ ] **[Pendente]** Implementar a regra de recusa por intervalo de slow mode ainda não cumprido.
-- [ ] **[Pendente]** Implementar a regra de recusa por timeout ativo.
-- [ ] **[Parcial]** Exibir mensagens de recusa. As recusas por intervalo de slow mode e timeout permanecem pendentes.
-- [ ] **[Parcial]** Testar envio permitido, recusa por slow mode e recusa por timeout. Envio coberto. As duas recusas dependem da US5 e da US6.
+- [x] **[Atendido]** Implementar a regra de recusa por intervalo de slow mode ainda não cumprido.
+- [x] **[Atendido]** Implementar a regra de recusa por timeout ativo.
+- [x] **[Atendido]** Exibir mensagens de recusa, inclusive por slow mode e timeout.
+- [x] **[Atendido]** Testar envio permitido, recusa por slow mode e recusa por timeout, incluindo limites exatos e assinatura ativa sem ignorar essas restrições.
 
 ### US2 — Participar de chat restrito (Espectador)
 
@@ -83,18 +83,18 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US5 — Aplicar timeout (Moderador)
 
-- [ ] **[Pendente]** Permitir silenciar temporariamente um espectador do chat.
-- [ ] **[Pendente]** Impedir que o espectador envie mensagens enquanto o timeout estiver ativo.
-- [ ] **[Pendente]** Recusar timeout cujo alvo seja o streamer do canal.
-- [ ] **[Pendente]** Recusar timeout cujo alvo seja outro moderador do canal.
-- [ ] **[Pendente]** Exibir mensagem de recusa compreensível ao usuário.
-- [ ] **[Pendente]** Testar aplicação válida, recusa contra streamer e recusa contra moderador.
+- [x] **[Atendido]** Permitir silenciar temporariamente um espectador do chat, ou permanentemente sem duração.
+- [x] **[Atendido]** Impedir que o espectador envie mensagens enquanto o timeout estiver ativo no canal.
+- [x] **[Atendido]** Recusar timeout cujo alvo seja o streamer do canal.
+- [x] **[Atendido]** Recusar timeout cujo alvo seja outro moderador do canal ou o próprio operador.
+- [x] **[Atendido]** Exibir mensagem de recusa compreensível ao usuário.
+- [x] **[Atendido]** Testar aplicação válida, recusa contra streamer e recusa contra moderador, presença, expiração, remoção e concorrência em PostgreSQL.
 
 ### US6 — Configurar slow mode (Moderador)
 
-- [ ] **[Pendente]** Permitir configurar o intervalo do modo lento do chat.
-- [ ] **[Pendente]** Aplicar o intervalo configurado ao envio de mensagens (US1).
-- [ ] **[Pendente]** Testar configuração e aplicação do intervalo.
+- [x] **[Atendido]** Permitir ativar/desativar o modo lento e configurar sua duração. Conforme a spec consolidada, o intervalo entre mensagens é fixo de 10 segundos.
+- [x] **[Atendido]** Aplicar o intervalo de 10 segundos por usuário ao envio de mensagens (US1), incluindo dono e moderadores.
+- [x] **[Atendido]** Testar configuração, aplicação do intervalo, reinício, expiração e disputas com envio.
 
 ### US7 — Excluir mensagem inadequada (Moderador)
 
@@ -112,10 +112,10 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US9 — Gerenciar moderadores (Streamer)
 
-- [ ] **[Pendente]** Permitir conceder permissões de moderação a espectador do próprio canal.
-- [ ] **[Pendente]** Permitir revogar essas permissões.
-- [ ] **[Pendente]** Fazer as permissões concedidas ou revogadas produzirem efeito nas operações de moderação.
-- [ ] **[Pendente]** Testar concessão, revogação e autorização resultante.
+- [x] **[Atendido]** Permitir conceder permissões de moderação a um seguidor do próprio canal sem timeout ativo.
+- [x] **[Atendido]** Permitir revogar essas permissões.
+- [x] **[Atendido]** Fazer as permissões concedidas ou revogadas produzirem efeito nas operações de timeout e slow mode.
+- [x] **[Atendido]** Testar concessão, revogação, autorização resultante e avisos privados após confirmação no banco.
 
 ### US10 — Encerrar transmissão (Streamer)
 
@@ -128,10 +128,10 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 **Situação inicial:** Pendente: 7.
 
-- [ ] **[Parcial]** Disponibilizar autenticação para os papéis previstos na proposta: cadastro, login e operações iniciais de espectador implementados. Operações de moderador pendentes.
+- [x] **[Atendido]** Disponibilizar autenticação para os papéis previstos na proposta, com vínculos de moderação por canal.
 - [ ] **[Pendente]** Diferenciar o que Espectador, Moderador e Streamer podem visualizar e executar.
 - [ ] **[Pendente]** Aplicar as permissões no back-end, não apenas ocultar elementos na interface.
-- [ ] **[Pendente]** Respeitar o escopo do canal nas operações que dependem dele, como concessão de moderação e timeout.
+- [x] **[Atendido]** Respeitar o escopo do canal na concessão/revogação de moderação, timeout e modo lento, com testes de isolamento.
 - [ ] **[Pendente]** Disponibilizar interfaces funcionais para executar as dez histórias de ponta a ponta.
 - [ ] **[Pendente]** Garantir que as recusas não produzam alterações indevidas no banco.
 - [ ] **[Pendente]** Versionar os apps, models, views, URLs, templates e migrations necessários à implementação escolhida.
@@ -149,7 +149,7 @@ Os itens de integração acima são desdobramentos das histórias e dos critéri
 - [x] **[Atendido]** Não manter `requirements.txt` manualmente.
 - [x] **[Atendido]** Garantir coerência entre o lockfile e o projeto (`uv sync --locked`).
 - [x] **[Atendido]** Adotar front-end com templates Django, conforme arquitetura identificada na devolutiva.
-- [ ] **[Pendente]** Configurar o banco de dados (SQLite é suficiente; PostgreSQL é permitido).
+- [x] **[Atendido]** Configurar o banco de dados: PostgreSQL 18 no Compose, no CI e na suíte que verifica advisory locks.
 - [ ] **[A verificar]** Revalidar instalação das dependências após a implementação completa.
 
 Se o grupo mudar para front-end separado, passam a valer os seguintes requisitos condicionais:
@@ -165,15 +165,15 @@ Esses quatro itens não se aplicavam na avaliação de 04/12. Não é necessári
 
 **Situação inicial:** Pendente: 7 | Condicional: 3.
 
-- [ ] **[Pendente]** Criar `docker-compose.yml` funcional na raiz do repositório.
-- [ ] **[Pendente]** Disponibilizar o back-end e todos os serviços necessários com um único `docker compose up`.
-- [ ] **[Condicional]** Incluir PostgreSQL no mesmo Compose, caso seja o banco escolhido.
+- [x] **[Atendido]** Criar `docker-compose.yml` funcional na raiz do repositório: build e inicialização validados em 08/12/2026.
+- [x] **[Atendido]** Disponibilizar o back-end e todos os serviços necessários com um único `docker compose up`: PostgreSQL e Gunicorn iniciados pelo Compose.
+- [x] **[Atendido]** Incluir PostgreSQL no mesmo Compose: PostgreSQL 18 com volume persistente e verificação de saúde.
 - [ ] **[Condicional]** Incluir front-end no Compose, caso seja separado.
-- [ ] **[Pendente]** Garantir inicialização do banco e aplicação das migrations sem intervenção manual.
-- [ ] **[Pendente]** Garantir que o sistema fique acessível no navegador após subir.
-- [ ] **[Pendente]** Documentar portas e endereços no README.
-- [ ] **[Condicional]** Entregar `.env.example` com valores funcionais de exemplo, caso existam variáveis de ambiente necessárias.
-- [ ] **[Pendente]** Evitar que o avaliador precise inventar variáveis ou realizar configuração manual não prevista.
+- [x] **[Atendido]** Garantir inicialização do banco e aplicação das migrations sem intervenção manual: verificado com volume novo.
+- [x] **[Atendido]** Garantir que o sistema fique acessível no navegador após subir: páginas e estáticos responderam HTTP 200 pelo Gunicorn em `localhost:8000`.
+- [x] **[Atendido]** Documentar portas e endereços no README.
+- [x] **[Atendido]** Entregar `.env.example` com valores fictícios funcionais de demonstração.
+- [x] **[Atendido]** Evitar que o avaliador precise inventar variáveis ou realizar configuração manual não prevista: Compose funciona com os valores de exemplo sem criar `.env`.
 - [ ] **[Pendente]** Validar o Compose a partir de um clone limpo, preferencialmente em outro computador e sem depender de imagens em cache.
 
 Deploy público não é exigido.
@@ -182,19 +182,19 @@ Deploy público não é exigido.
 
 **Situação inicial:** Pendente: 13.
 
-- [ ] **[Pendente]** Implementar fixture, comando de gerência ou script de bootstrap versionado.
-- [ ] **[Pendente]** Carregar automaticamente os dados no Compose ou disponibilizar um comando de carga de uma linha no README.
-- [ ] **[Pendente]** Criar pelo menos uma conta de teste para Espectador.
-- [ ] **[Pendente]** Criar pelo menos uma conta de teste para Moderador.
-- [ ] **[Pendente]** Criar pelo menos uma conta de teste para Streamer.
-- [ ] **[Pendente]** Documentar usuários e senhas de demonstração no README.
-- [ ] **[Pendente]** Disponibilizar volume suficiente de dados para listagens, buscas, filtros e relatórios existentes no sistema.
-- [ ] **[Pendente]** Preparar cenário de slow mode e timeout para US1.
-- [ ] **[Pendente]** Preparar cenário de chat apenas para assinantes, com espectador autorizado e não autorizado, para US2.
-- [ ] **[Pendente]** Preparar cenário de moderador, streamer e espectador para US5.
-- [ ] **[Pendente]** Preparar cenário de canal com sessão ao vivo ativa para US8.
+- [x] **[Atendido]** Implementar comando de gerência `preparar_demo`, incluído nesta entrega e testado sem duplicação em duas cargas.
+- [x] **[Atendido]** Disponibilizar um comando de carga de uma linha no README.
+- [x] **[Atendido]** Criar pelo menos uma conta de teste para Espectador.
+- [x] **[Atendido]** Criar pelo menos uma conta de teste para Moderador.
+- [x] **[Atendido]** Criar pelo menos uma conta de teste para Streamer.
+- [x] **[Atendido]** Documentar usuários e senhas de demonstração no README.
+- [x] **[Atendido]** Disponibilizar volume de dados para as listagens e buscas existentes: 74 contas, seis canais com lives, seguidores, assinaturas e mensagens; simulador opcional de presença das contas fictícias.
+- [ ] **[Parcial]** Preparar cenário de slow mode e timeout para US1: contas e live disponíveis; ativação do slow e aplicação do timeout são feitas pelo fluxo documentado.
+- [x] **[Atendido]** Preparar cenário de chat apenas para assinantes para US2: duas lives restritas e contas com e sem assinatura ativa disponíveis na carga.
+- [x] **[Atendido]** Preparar cenário de moderador, streamer e espectador para US5.
+- [x] **[Atendido]** Preparar cenário de canal com sessão ao vivo ativa para US8.
 - [ ] **[Pendente]** Garantir que o avaliador não precise cadastrar manualmente os dados para demonstrar as funcionalidades.
-- [ ] **[Pendente]** Validar a carga em banco inicialmente vazio.
+- [x] **[Atendido]** Validar a carga em banco inicialmente vazio, na suíte Django e no projeto Compose isolado `dashcast-implementacao`.
 
 Recomendação de implementação (não obrigatória): comando `seed` idempotente, por exemplo `uv run manage.py seed`, utilizando contas fictícias exclusivas da demonstração.
 
@@ -261,22 +261,22 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 61 testes da etapa atual.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 61 testes passaram em 08/12/2026.
-- [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 98%; revalidar nas próximas etapas.
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 114 testes em PostgreSQL na integração da US3 em 08/12/2026. SQLite não valida os advisory locks.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 114 testes passaram em 08/12/2026 com seed `4363988677` (PostgreSQL).
+- [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 99%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
 
 A especificação exige pelo menos três histórias com recusa. A devolutiva identificou quatro e cobra a implementação e os testes de todas elas. Cada cenário deve verificar o comportamento permitido e o recusado.
 
-- [ ] **[Pendente]** US1: testar envio permitido após o intervalo e sem timeout.
-- [ ] **[Pendente]** US1: testar recusa por slow mode.
-- [ ] **[Pendente]** US1: testar recusa por timeout ativo.
+- [x] **[Atendido]** US1: testar envio permitido após o intervalo e sem timeout.
+- [x] **[Atendido]** US1: testar recusa por slow mode.
+- [x] **[Atendido]** US1: testar recusa por timeout ativo.
 - [x] **[Atendido]** US2: testar envio permitido por assinante ativo.
 - [x] **[Atendido]** US2: testar recusa por ausência de assinatura ativa no modo restrito.
-- [ ] **[Pendente]** US5: testar timeout permitido contra espectador.
-- [ ] **[Pendente]** US5: testar recusa de timeout contra streamer.
-- [ ] **[Pendente]** US5: testar recusa de timeout contra outro moderador.
+- [x] **[Atendido]** US5: testar timeout permitido contra espectador.
+- [x] **[Atendido]** US5: testar recusa de timeout contra streamer.
+- [x] **[Atendido]** US5: testar recusa de timeout contra outro moderador.
 - [x] **[Atendido]** US8: testar abertura permitida de transmissão.
 - [x] **[Atendido]** US8: testar recusa quando já existir sessão ao vivo no canal.
 - [ ] **[Condicional]** Testar as regras pelas duas portas (interface web e API), se houver API.
@@ -292,11 +292,11 @@ A especificação exige pelo menos três histórias com recusa. A devolutiva ide
 
 ```bash
 uv sync --locked
-uv run manage.py check
-uv run manage.py makemigrations --check
-uv run manage.py test --noinput
-uv run manage.py test --noinput --shuffle
-uv run coverage run manage.py test
+sh scripts/com_postgres.sh uv run manage.py check
+sh scripts/com_postgres.sh uv run manage.py makemigrations --check
+sh scripts/com_postgres.sh uv run manage.py test --noinput
+sh scripts/com_postgres.sh uv run manage.py test --noinput --shuffle
+sh scripts/com_postgres.sh uv run coverage run manage.py test
 uv run coverage report
 uv run pre-commit run --all-files
 ```
@@ -391,7 +391,7 @@ Observação adicional da devolutiva: substituir `Add your description here` no 
 
 Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-insecure` em `config/settings.py`. O relatório não a classifica como critério eliminatório. Como melhoria de configuração, recomenda-se externalizar o valor real e fornecer configuração local de exemplo que funcione no Compose.
 
-- [ ] **[Recomendação]** Avaliar e corrigir a configuração da `SECRET_KEY` sem introduzir dependência de configuração manual para o avaliador (recomendação).
+- [x] **[Atendido]** Avaliar e corrigir a configuração da `SECRET_KEY`: valor configurável por `DJANGO_SECRET_KEY`, com valores fictícios locais e de Compose documentados em `.env.example`, sem configuração manual obrigatória para a demonstração.
 
 ## 14. Apresentação (§11)
 

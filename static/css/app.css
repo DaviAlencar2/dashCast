@@ -23,8 +23,12 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .brand-icon { width: 37px; height: 37px; background: #9865eb; border-radius: 10px 10px 10px 2px; color: #16101e; display: grid; place-content: center; position: relative; font-size: 30px; line-height: 1; }
 .brand-icon span { position: absolute; right: 5px; bottom: 5px; color: #f5b1d0; }
 .brand-dot { color: var(--pink); margin-left: -7px; }
-.header nav { display: flex; align-items: center; gap: 24px; font-size: 14px; }
-.header nav > a:not(.button) { color: var(--text); }
+.header nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+.nav-links, .nav-account { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.nav-account { padding-left: 16px; border-left: 1px solid var(--line); }
+.header .nav-link { min-height: 42px; padding: 10px 15px; white-space: nowrap; }
+.header .nav-link[aria-current="page"] { background: #382c4c; border-color: var(--purple); color: #e5d6ff; }
+.header .username { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 8px 12px; background: #201b29; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; }
 .header nav form { margin: 0; }
 .username, .muted { color: var(--muted); }
 .shell { max-width: 1200px; margin: 0 auto; min-height: calc(100vh - 180px); padding: 52px 32px 72px; }
@@ -135,8 +139,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--purple); }
   .dashboard { grid-template-columns: minmax(0, 1fr) 230px; }
 }
 @media (max-width: 760px) {
-  .header { padding: 18px 20px; min-height: 78px; }
+  .header { padding: 18px 20px; min-height: 78px; flex-wrap: wrap; gap: 16px; }
   .header nav { gap: 10px; font-size: 12px; }
+  .nav-account { padding-left: 10px; }
   .username { display: none; }
   .brand { font-size: 21px; gap: 8px; }
   .header .button { padding: 9px 12px; font-size: 12px; }
@@ -181,6 +186,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--purple); }
 .chat-mensagens p { margin-block: .25rem 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .chat-mensagens:has(li) + .chat-vazio { display: none; }
 .chat-hora { margin-inline-start: .5rem; font-size: .85rem; }
+.timeout-action { display: inline-flex; flex: 0 0 auto; width: 36px; height: 36px; align-items: center; justify-content: center; margin-inline-start: .5rem; vertical-align: middle; background: #29212e; border: 1px solid #594052; border-radius: 8px; }
+.timeout-action:hover { background: #402a3d; border-color: var(--pink); }
+.timeout-action img { display: block; }
 .chat-status:empty { margin: 0; }
 .chat-acoes { display: flex; flex-wrap: wrap; gap: .6rem; }
 .chat-mensagens .chat-mensagem-super, .chat-destaque {
@@ -207,3 +215,18 @@ input:focus, select:focus, textarea:focus { border-color: var(--purple); }
   overflow: auto;
   white-space: pre-wrap;
 }
+.chat-sala fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.chat-sala fieldset:disabled { opacity: .65; }
+.session-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.session-actions form { margin: 0; }
+.chat-layout { display: grid; gap: 24px; align-items: start; }
+.chat-layout.com-moderacao { grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); }
+.live-tools { padding: 24px; }
+.lista-usuarios { max-height: 28rem; overflow-y: auto; }
+@media (max-width: 960px) { .chat-layout.com-moderacao { grid-template-columns: 1fr; } }
+.moderation-card { padding: 1.5rem; margin-block: 1rem; }
+.moderation-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.busca-usuarios { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-block: 1.5rem; }
+.busca-usuarios input { flex: 1; min-width: 10rem; }
+.toast-container { position: fixed; right: 1rem; bottom: 1rem; width: min(28rem, calc(100vw - 2rem)); z-index: 20; }
+.toast { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; margin-top: .75rem; border: 1px solid var(--purple); border-radius: .75rem; background: var(--surface); box-shadow: 0 8px 30px #0008; }

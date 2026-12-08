@@ -31,4 +31,4 @@ bloqueia novos envios e preserva as mensagens da sessão.
 1. Uma mensagem válida aparece no feed da mesma transmissão para outros participantes sem recarregar a página.
 2. Texto vazio, usuário anônimo e tentativa de enviar após o encerramento são recusados sem gravação.
 3. O histórico encerrado permanece consultável. Uma nova sessão começa com seu próprio feed.
-4. A recusa por timeout e a recusa pelo intervalo de slow mode permanecem pendentes da US05 e da US06. O campo de tempo do modo slow da transmissão ainda não define o contrato do intervalo entre mensagens.
+4. A implementação das recusas por timeout e slow mode depende da US05 e da US06. A US06 define intervalo fixo de 10 segundos por usuário enquanto o modo lento estiver vigente; o campo em minutos da transmissão define quanto tempo esse modo permanece ativo.

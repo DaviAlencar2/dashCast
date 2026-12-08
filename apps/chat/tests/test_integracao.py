@@ -184,6 +184,44 @@ class ChatTests(TestCase):
         self.assertRedirects(self.client.post(self.sala, dados), self.sala)
         self.assertContains(self.client.get(self.sala), dados["texto"], count=2)
 
+    def test_super_chat_respeita_os_dez_segundos_do_modo_lento(self):
+        agora = timezone.now()
+        self.live.modo = Transmissao.Modo.SLOW
+        self.live.tempo_slow_minutos = 1
+        self.live.iniciada_em = agora - timedelta(seconds=20)
+        self.live.limite_super_chats_nao_assinante = 3
+        self.live.save()
+
+        dados = {"texto": "Um Super Chat", "tipo": "super_chat"}
+        with patch("django.utils.timezone.now", return_value=agora):
+            self.assertRedirects(self.client.post(self.sala, dados), self.sala)
+        with patch(
+            "django.utils.timezone.now", return_value=agora + timedelta(seconds=9)
+        ):
+            resposta = self.client.post(self.sala, dados)
+            self.assertContains(resposta, "aguarde 10 segundos", status_code=400)
+        with patch(
+            "django.utils.timezone.now", return_value=agora + timedelta(seconds=10)
+        ):
+            self.assertRedirects(self.client.post(self.sala, dados), self.sala)
+        self.assertEqual(self.live.mensagens.count(), 2)
+
+    def test_feed_htmx_atualiza_carrossel_e_painel_de_moderacao(self):
+        self.client.post(
+            self.sala, {"texto": "Destaque no painel", "tipo": "super_chat"}
+        )
+        dono = Client()
+        dono.force_login(self.dono)
+        resposta = dono.get(self.feed, headers={"HX-Request": "true"})
+        self.assertContains(resposta, "Destaque no painel", count=2)
+        self.assertContains(resposta, "Configurar modo lento")
+        self.assertContains(resposta, 'class="timeout-action"')
+
+        resposta = self.client.get(self.feed, headers={"HX-Request": "true"})
+        self.assertContains(resposta, "Destaque no painel", count=2)
+        self.assertNotContains(resposta, "Configurar modo lento")
+        self.assertNotContains(resposta, 'class="timeout-action"')
+
     def test_limites_padrao_contam_por_pessoa_e_assinatura_do_canal(self):
         outro_canal = Canal.objects.create(
             nome="Outro canal", dono=Usuario.objects.create_user(username="outro_dono")
