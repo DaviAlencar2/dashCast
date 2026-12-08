@@ -1,0 +1,15 @@
+<div id="chat-carrossel"{% if atualizar %} hx-swap-oob="true"{% endif %}>
+  {% if destaques %}
+    <section class="chat-destaques" aria-labelledby="chat-destaques-titulo">
+      <h3 id="chat-destaques-titulo">Super Chats em destaque</h3>
+      <ul class="chat-destaques-lista">
+        {% for mensagem in destaques %}
+          <li class="chat-destaque">
+            <strong>{{ mensagem.autor.username }}</strong>
+            <p>{{ mensagem.texto }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>

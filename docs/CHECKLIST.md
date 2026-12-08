@@ -25,7 +25,7 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% sobre o código atual em PostgreSQL em 08/12/2026; suíte ampliada para 103 testes. Revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL com 114 testes na integração da US3 em 08/12/2026. Revalidar ao acrescentar funcionalidades.
 - [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
 - [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
 
@@ -70,9 +70,10 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US3 — Enviar super chat (Espectador)
 
-- [ ] **[Pendente]** Permitir envio de mensagem destacada (super chat).
-- [ ] **[Pendente]** Exibir a mensagem destacada fixada no topo do chat durante a transmissão.
-- [ ] **[Pendente]** Testar o fluxo de envio e exibição do destaque.
+- [x] **[Atendido]** Permitir envio de mensagem destacada (Super Chat), com fundo diferenciado no feed.
+- [x] **[Atendido]** Exibir até três Super Chats no topo, por ordem de envio e com duração de 30 segundos por vaga.
+- [x] **[Atendido]** Testar envio, fila, início e expiração do destaque. Conferir a atualização do feed e do carrossel em duas sessões do Chromium.
+- [x] **[Atendido]** Aplicar os limites de Super Chat configurados pelo streamer por live e por pessoa. Testar os padrões, a configuração e a recusa após atingir a cota.
 
 ### US4 — Reportar mensagem ofensiva (Espectador)
 
@@ -260,8 +261,8 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: ampliada para 103 testes em PostgreSQL em 08/12/2026. SQLite não valida os advisory locks.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 103 testes passaram em 08/12/2026 com seed `9384351247` (PostgreSQL).
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 114 testes em PostgreSQL na integração da US3 em 08/12/2026. SQLite não valida os advisory locks.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 114 testes passaram em 08/12/2026 com seed `4363988677` (PostgreSQL).
 - [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 99%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
@@ -362,7 +363,7 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [ ] **[Pendente]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2).
 - [x] **[Atendido]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
 - [ ] **[Pendente]** Incluir link da proposta aprovada.
-- [ ] **[Parcial]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; README descreve os fluxos da US01, US02, US08 e US10 e as recusas de envio ainda pendentes.
+- [ ] **[Parcial]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; README descreve os fluxos da US01, US02, US03, US08 e US10 e as recusas de envio ainda pendentes.
 - [ ] **[Pendente]** Listar as cinco histórias escolhidas para demonstração.
 - [ ] **[A verificar]** Revisar todas as instruções a partir de um clone limpo.
 

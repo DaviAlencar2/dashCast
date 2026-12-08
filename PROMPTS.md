@@ -305,6 +305,37 @@ Validação: 52 testes passaram em ordem normal e com `--shuffle`, com 98% de
 cobertura. Em Chromium, foram conferidos o feed entre contas, a leitura após
 o encerramento e o envio restrito a assinantes.
 
+## 2026-12-08 — DaviAlencar2 — Implementação da US03 (Super Chat)
+
+Prompt:
+>
+> Implemente a US03 sobre o chat já integrado à main. Permita o envio de
+> Super Chats em transmissões normais e restritas, respeitando as regras
+> de envio de cada sala.
+>
+> Mostre a mensagem imediatamente no feed, na ordem normal, com fundo
+> diferenciado. Exiba até três Super Chats no carrossel da transmissão.
+> Com as vagas ocupadas, organize os próximos por ordem de envio. Cada
+> mensagem fica fixada por 30 segundos a partir da entrada no carrossel.
+> Ao expirar, ela sai do carrossel e continua na posição original no feed.
+>
+> Centralize a fila e os horários no Django. Use HTMX para atualizar o feed
+> e o carrossel em uma única consulta periódica. Documente as regras na
+> spec da US03, siga TDD e valide o comportamento em duas sessões.
+
+Resultado: aceito com ajustes — manter o Super Chat com carrossel e acrescentar
+limites configuráveis por transmissão para assinantes e não assinantes.
+
+## 2026-12-08 — DaviAlencar2 — Limites de Super Chat por transmissão
+
+Prompt:
+>Não vamos mais implementar o sistema de créditos.
+>Em vez disso, quero mudar a lógica: ao iniciar a live,
+>o streamer poderá configurar o limite de Super Chats que cada usuário pode enviar.
+>Por padrão, não assinantes poderão enviar 1 por live e assinantes, 2 por live
+
+Resultado: aceito como veio
+
 ## 2026-12-08 — Arthur Araujo — specs das US05, US06 e US09
 
 Prompt:
@@ -425,3 +456,10 @@ espectadores com a sala aberta ou simulador ativo. A expiração de presença
 foi preservada. O README recebeu um roteiro de apresentação com o simulador.
 
 Resultado: aceito como veio.
+
+## 2026-12-08 — DaviAlencar2 — Integração da US03 com a moderação
+
+Prompt:
+> resolva e faça o merge com a main
+
+Resultado: aceito como veio

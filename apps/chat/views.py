@@ -1,19 +1,21 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import ValidationError
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils import formats
+from django.utils import formats, timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.vary import vary_on_headers
 
 from apps.transmissoes.consultas import contexto_moderacao_chat
 from apps.transmissoes.models import Transmissao
 from apps.transmissoes.moderacao import confirmar_presenca, pode_moderar
 
 from .forms import MensagemForm
-from .services import enviar_mensagem, motivo_recusa
+from .services import destaques_ativos, enviar_mensagem, motivo_recusa
 
 
 @login_required
@@ -37,7 +39,12 @@ def sala(request, transmissao_id):
     form = MensagemForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         try:
-            enviar_mensagem(request.user, transmissao_id, form.cleaned_data["texto"])
+            enviar_mensagem(
+                request.user,
+                transmissao_id,
+                form.cleaned_data["texto"],
+                super_chat=request.POST.get("tipo") == "super_chat",
+            )
         except Transmissao.DoesNotExist as erro:
             raise Http404 from erro
         except ValidationError as erro:
@@ -53,7 +60,8 @@ def sala(request, transmissao_id):
         "chat/sala.html",
         {
             "transmissao": transmissao,
-            "mensagens": transmissao.mensagens.select_related("autor"),
+            "mensagens": list(transmissao.mensagens.select_related("autor")),
+            "destaques": destaques_ativos(transmissao),
             "form": form,
             "motivo": motivo_recusa(request.user, transmissao),
             "pode_moderar": moderador,
@@ -65,28 +73,65 @@ def sala(request, transmissao_id):
     )
 
 
-@login_required
 @require_safe
 @never_cache
+@vary_on_headers("HX-Request")
 def feed(request, transmissao_id):
+    htmx = request.headers.get("HX-Request") == "true"
+    if not request.user.is_authenticated:
+        if htmx:
+            return render(
+                request,
+                "chat/atualizacao.html",
+                {
+                    "motivo": "Sua sessão expirou. Recarregue a página para entrar.",
+                    "bloqueio": True,
+                },
+            )
+        return redirect_to_login(request.get_full_path())
+
     transmissao = get_object_or_404(Transmissao, pk=transmissao_id)
     apos = request.GET.get("apos", "0")
     if len(apos) > 19 or not apos.isascii() or not apos.isdecimal():
         return JsonResponse({"erro": "Cursor inválido."}, status=400)
 
-    confirmar_presenca(request.user, transmissao)
+    agora = timezone.now()
+    confirmar_presenca(request.user, transmissao, agora=agora)
     moderador = pode_moderar(request.user, transmissao.canal)
-    motivo = motivo_recusa(request.user, transmissao)
+    motivo = motivo_recusa(request.user, transmissao, agora)
+    ativa = transmissao.encerrada_em is None
+    slow = transmissao.slow_ativo(agora)
     mensagens = transmissao.mensagens.filter(pk__gt=int(apos)).select_related("autor")
+    moderacao = (
+        contexto_moderacao_chat(transmissao, request.GET.get("q", ""), agora=agora)
+        if moderador
+        else {}
+    )
+    if htmx:
+        return render(
+            request,
+            "chat/atualizacao.html",
+            {
+                "transmissao": transmissao,
+                "mensagens": list(mensagens),
+                "destaques": destaques_ativos(transmissao, agora),
+                "motivo": motivo,
+                "bloqueio": not ativa,
+                "pode_moderar": moderador,
+                "slow": slow,
+                **moderacao,
+            },
+        )
+
     return JsonResponse(
         {
-            "ativa": transmissao.encerrada_em is None,
+            "ativa": ativa,
             "motivo": motivo,
             "pode_enviar": motivo is None,
-            "slow": transmissao.slow_ativo(),
+            "slow": slow,
             "moderacao_html": render_to_string(
                 "chat/moderacao.html",
-                contexto_moderacao_chat(transmissao, request.GET.get("q", "").strip()),
+                moderacao,
                 request=request,
             )
             if moderador

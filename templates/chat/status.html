@@ -1,0 +1,3 @@
+<p id="chat-status" role="status" class="chat-status" data-chat-status
+   data-pode-enviar="{% if motivo %}false{% else %}true{% endif %}"
+   data-pode-moderar="{% if pode_moderar %}true{% else %}false{% endif %}"{% if atualizar %} hx-swap-oob="true"{% endif %}>{{ motivo|default_if_none:"" }}</p>
