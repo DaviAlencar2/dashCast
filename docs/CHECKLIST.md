@@ -81,6 +81,8 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 - [x] **[Atendido]** Mostrar a mensagem reportada ao dono e aos moderadores autorizados do canal.
 - [x] **[Atendido]** Testar envio, repetição, isolamento por transmissão, revogação de permissão e a ação de reportar em mensagens recebidas por HTMX. No Chromium, reportar um Super Chat pelo feed e conferir sua consulta pela moderação.
 
+A integração da US4 no PR #8 passou em **122 testes em PostgreSQL**, com **99% de cobertura** e seed `4692142763`. Os 114 testes registrados para a US3 correspondem à validação anterior na `main`. Veja o [registro de validação no README](../README.md#reportar-mensagens--us04).
+
 ### US5 — Aplicar timeout (Moderador)
 
 - [x] **[Atendido]** Permitir silenciar temporariamente um espectador do chat, ou permanentemente sem duração.
