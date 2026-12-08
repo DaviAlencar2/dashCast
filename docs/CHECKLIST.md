@@ -25,7 +25,7 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 98% sobre o código atual, com 52 testes em 06/12/2026; revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 98% sobre o código atual, com 56 testes em SQLite e PostgreSQL em 08/12/2026; revalidar ao acrescentar funcionalidades.
 - [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
 - [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
 
@@ -164,15 +164,15 @@ Esses quatro itens não se aplicavam na avaliação de 04/12. Não é necessári
 
 **Situação inicial:** Pendente: 7 | Condicional: 3.
 
-- [ ] **[Pendente]** Criar `docker-compose.yml` funcional na raiz do repositório.
-- [ ] **[Pendente]** Disponibilizar o back-end e todos os serviços necessários com um único `docker compose up`.
-- [ ] **[Condicional]** Incluir PostgreSQL no mesmo Compose, caso seja o banco escolhido.
+- [x] **[Atendido]** Criar `docker-compose.yml` funcional na raiz do repositório: build e inicialização validados em 08/12/2026.
+- [x] **[Atendido]** Disponibilizar o back-end e todos os serviços necessários com um único `docker compose up`: PostgreSQL e Gunicorn iniciados pelo Compose.
+- [x] **[Atendido]** Incluir PostgreSQL no mesmo Compose: PostgreSQL 18 com volume persistente e verificação de saúde.
 - [ ] **[Condicional]** Incluir front-end no Compose, caso seja separado.
-- [ ] **[Pendente]** Garantir inicialização do banco e aplicação das migrations sem intervenção manual.
-- [ ] **[Pendente]** Garantir que o sistema fique acessível no navegador após subir.
-- [ ] **[Pendente]** Documentar portas e endereços no README.
-- [ ] **[Condicional]** Entregar `.env.example` com valores funcionais de exemplo, caso existam variáveis de ambiente necessárias.
-- [ ] **[Pendente]** Evitar que o avaliador precise inventar variáveis ou realizar configuração manual não prevista.
+- [x] **[Atendido]** Garantir inicialização do banco e aplicação das migrations sem intervenção manual: verificado com volume novo.
+- [x] **[Atendido]** Garantir que o sistema fique acessível no navegador após subir: páginas e estáticos responderam HTTP 200 pelo Gunicorn em `localhost:8000`.
+- [x] **[Atendido]** Documentar portas e endereços no README.
+- [x] **[Atendido]** Entregar `.env.example` com valores fictícios funcionais de demonstração.
+- [x] **[Atendido]** Evitar que o avaliador precise inventar variáveis ou realizar configuração manual não prevista: Compose funciona com os valores de exemplo sem criar `.env`.
 - [ ] **[Pendente]** Validar o Compose a partir de um clone limpo, preferencialmente em outro computador e sem depender de imagens em cache.
 
 Deploy público não é exigido.
@@ -260,8 +260,8 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 52 testes da etapa atual.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 52 testes passaram em 06/12/2026.
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 56 testes em SQLite e PostgreSQL em 08/12/2026.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 56 testes passaram em 08/12/2026, com seeds `540406511` (SQLite) e `7453494033` (PostgreSQL).
 - [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 98%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
@@ -390,7 +390,7 @@ Observação adicional da devolutiva: substituir `Add your description here` no 
 
 Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-insecure` em `config/settings.py`. O relatório não a classifica como critério eliminatório. Como melhoria de configuração, recomenda-se externalizar o valor real e fornecer configuração local de exemplo que funcione no Compose.
 
-- [ ] **[Recomendação]** Avaliar e corrigir a configuração da `SECRET_KEY` sem introduzir dependência de configuração manual para o avaliador (recomendação).
+- [x] **[Atendido]** Avaliar e corrigir a configuração da `SECRET_KEY`: valor configurável por `DJANGO_SECRET_KEY`, com valores fictícios locais e de Compose documentados em `.env.example`, sem configuração manual obrigatória para a demonstração.
 
 ## 14. Apresentação (§11)
 

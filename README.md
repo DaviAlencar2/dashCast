@@ -6,7 +6,45 @@ transmissões e chat com envio restrito a assinantes quando configurado.
 O projeto usa Python e Django, com ambiente e dependências gerenciados por
 [uv](https://docs.astral.sh/uv/).
 
-## Preparação do ambiente
+## Execução com Docker Compose
+
+Pré-requisitos: Docker Engine com o plugin Compose, ou Docker Desktop.
+Na raiz do repositório, execute:
+
+```bash
+docker compose up --build
+```
+
+Acesse <http://localhost:8000/>. O Compose inicia o PostgreSQL 18, aguarda a
+verificação de saúde do banco, aplica as migrations e inicia o Gunicorn com
+dois workers e quatro threads por worker. O servidor usa Python 3.14 e
+instala as dependências do `uv.lock`. O WhiteNoise serve CSS, JavaScript e
+arquivos do admin coletados na construção da imagem. O debug fica desativado.
+
+Não é necessário criar `.env`. O Compose já fornece valores fictícios para
+demonstração local; [.env.example](.env.example) documenta as variáveis que
+podem ser substituídas. A porta HTTP padrão é 8000 (`WEB_PORT`); o PostgreSQL
+fica na rede interna do Compose, em `db:5432`, sem publicar porta no host.
+`DJANGO_ALLOWED_HOSTS` define os hosts HTTP permitidos. Os valores de exemplo
+não são configuração para deploy público.
+
+Os dados PostgreSQL ficam em um volume persistente. `docker compose down`
+encerra os serviços preservando esse volume. Para executar comandos no
+servidor já iniciado:
+
+```bash
+docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py test --noinput
+docker compose exec -e COVERAGE_FILE=/tmp/dashcast.coverage web python -m coverage run manage.py test
+docker compose exec -e COVERAGE_FILE=/tmp/dashcast.coverage web python -m coverage report
+```
+
+A criação de contas e canais segue os fluxos abaixo. Não há carga automática
+de contas de demonstração nesta etapa. O banco SQLite local não é importado
+automaticamente para o PostgreSQL. As decisões de execução estão em
+[INFRAESTRUTURA.md](docs/specs/INFRAESTRUTURA.md).
+
+## Preparação do ambiente sem Docker
 
 Pré-requisitos: Git, Python 3.14 e uv instalado. Execute os comandos abaixo na
 raiz do repositório.
@@ -25,7 +63,12 @@ uv run manage.py runserver
 ```
 
 Acesse <http://127.0.0.1:8000/>. O SQLite é criado localmente e não deve ser
-versionado. As migrations incluem o usuário próprio do projeto; aplique-as em
+versionado. Sem `POSTGRES_HOST`, o uso local continua com SQLite e debug
+ativado. Para usar um PostgreSQL existente, informe `POSTGRES_HOST`,
+`POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` no ambiente.
+`DJANGO_SECRET_KEY`, `DJANGO_DEBUG` (`true` ou `false`) e
+`DJANGO_ALLOWED_HOSTS` também podem ser configurados pelo ambiente.
+As migrations incluem o usuário próprio do projeto; aplique-as em
 um banco novo. Caso sua cópia já tenha migrations de autenticação aplicadas ao
 usuário padrão do Django, avalie a migração dos dados antes de alterar esse
 banco; não o apague automaticamente.
@@ -74,9 +117,14 @@ timeout dependem da US06 e da US05.
    anteriores**. Quem já estiver na sala passa a ter acesso somente de leitura.
 
 O chat pertence à transmissão. Uma nova transmissão começa com uma conversa
-separada. As regras do envio estão em `apps/chat/services.py`. O SQLite usa
-transações `IMMEDIATE` para serializar o envio e o encerramento, de modo que
-a verificação de sessão ativa e a gravação ocorram juntas.
+separada. As regras do envio estão em `apps/chat/services.py`. No SQLite,
+transações `IMMEDIATE` serializam o envio e o encerramento. No PostgreSQL,
+o envio bloqueia a linha da transmissão com `select_for_update()`, e o
+encerramento disputa esse registro, mantendo a verificação e a gravação juntas.
+
+A [US05](docs/specs/us05/SPEC.md) documenta timeout, presença no feed, aviso
+por SSE com HTMX e advisory locks por usuário e canal. Essas funcionalidades
+ainda não foram implementadas; esta etapa acrescenta a infraestrutura Docker.
 
 Os apps próprios ficam em `apps/contas/`, `apps/transmissoes/` e `apps/chat/`;
 `config/` permanece na raiz. Templates compartilhados ficam em `templates/` e o tema
@@ -103,6 +151,13 @@ Além dos fluxos de conta e transmissão, a suíte verifica envio, feed
 compartilhado, autenticação, CSRF, acesso de assinantes e leitura da conversa
 após o encerramento. Em Chromium, também foram verificados o feed entre duas
 sessões, o encerramento com a sala aberta e o envio restrito.
+
+A validação de infraestrutura de 08/12/2026 executou 56 testes com SQLite
+e PostgreSQL, em ordem normal e com `--shuffle`, com cobertura total de 98%.
+Os quatro testes adicionais verificam configuração por ambiente e entrega de
+arquivos estáticos sem debug. Também foram conferidos por HTTP a homepage,
+a página Sobre, login, admin, CSS e JavaScript no Gunicorn.
+A persistência foi conferida recriando os containers com o mesmo volume.
 
 ## Visão geral da esteira
 
