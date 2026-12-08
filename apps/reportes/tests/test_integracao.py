@@ -77,7 +77,9 @@ class ReporteTests(TestCase):
                 self.assertNotContains(resposta, reporte_anterior.texto)
 
     def test_consulta_respeita_o_canal_e_a_revogacao(self):
+        feed = reverse("chat:feed", args=[self.live.pk])
         self.assertEqual(self.client.get(self.lista).status_code, 403)
+        self.assertIsNone(self.client.get(feed).json()["moderacao_html"])
         outro_dono = Usuario.objects.create_user(username="outro_dono")
         outro_canal = Canal.objects.create(dono=outro_dono, nome="Outro canal")
         outra_live = Transmissao.objects.create(
@@ -91,12 +93,16 @@ class ReporteTests(TestCase):
             403,
         )
         self.assertEqual(self.client.get(self.lista).status_code, 200)
+        self.assertIn(
+            f'href="{self.lista}"', self.client.get(feed).json()["moderacao_html"]
+        )
         dono = Client()
         dono.force_login(self.dono)
         dono.post(
             reverse("transmissoes:revogar", args=[self.canal.pk, self.moderador.pk])
         )
         self.assertEqual(self.client.get(self.lista).status_code, 403)
+        self.assertIsNone(self.client.get(feed).json()["moderacao_html"])
 
     def test_post_valida_sessao_csrf_e_transmissao_da_mensagem(self):
         anonimo = Client()

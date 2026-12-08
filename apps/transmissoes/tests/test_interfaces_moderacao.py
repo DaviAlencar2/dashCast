@@ -93,7 +93,7 @@ class InterfacesModeracaoTests(TestCase):
             self.client.post(timeout, {"minutos": "1.5"}), "inteiros", status_code=400
         )
         self.assertFalse(Timeout.objects.exists())
-        self.assertRedirects(self.client.post(timeout, {"minutos": ""}), self.painel)
+        self.assertRedirects(self.client.post(timeout, {"minutos": ""}), self.sala)
         puni = Timeout.objects.get()
         self.assertIsNone(puni.duracao)
         self.assertContains(self.client.post(timeout, {}), "já possui", status_code=400)
@@ -114,7 +114,7 @@ class InterfacesModeracaoTests(TestCase):
         )
         remover = reverse("transmissoes:remover_timeout", args=[puni.pk])
         self.client.force_login(self.mod)
-        self.assertRedirects(self.client.post(remover), self.painel)
+        self.assertRedirects(self.client.post(remover), self.sala)
         self.assertContains(self.client.post(remover), "já expirou", status_code=409)
 
     def test_slow_interface_permissoes_e_estado_atualizado_no_feed(self):
@@ -131,12 +131,12 @@ class InterfacesModeracaoTests(TestCase):
         )
         self.assertRedirects(
             self.client.post(slow, {"modo": "slow", "tempo_slow_minutos": "1"}),
-            self.painel,
+            self.sala,
         )
         dados = self.client.get(reverse("chat:feed", args=[self.live.pk])).json()
         self.assertTrue(dados["slow"])
         self.assertFalse(dados["pode_enviar"])
-        self.assertRedirects(self.client.post(slow, {"modo": "normal"}), self.painel)
+        self.assertRedirects(self.client.post(slow, {"modo": "normal"}), self.sala)
         self.live.refresh_from_db()
         self.assertEqual(self.live.modo, "normal")
 
@@ -229,6 +229,95 @@ class InterfacesModeracaoTests(TestCase):
         canais = reverse("transmissoes:canais")
         self.client.force_login(self.mod)
         self.assertContains(self.client.get(canais), self.painel)
-        self.assertContains(self.client.get(self.painel), "Nenhuma transmissão ativa")
+        self.assertContains(self.client.get(self.painel), self.sala)
         self.client.force_login(self.alvo)
         self.assertNotContains(self.client.get(canais), self.painel)
+
+    def test_canal_separa_seguidores_e_moderadores_das_acoes_da_live(self):
+        Seguimento.objects.create(usuario=self.mod, canal=self.canal)
+        Seguimento.objects.create(usuario=self.alvo, canal=self.canal)
+        conceder_mod = reverse(
+            "transmissoes:conceder", args=[self.canal.pk, self.mod.pk]
+        )
+        conceder_alvo = reverse(
+            "transmissoes:conceder", args=[self.canal.pk, self.alvo.pk]
+        )
+        resposta = self.client.get(self.painel)
+        self.assertContains(resposta, "Seguidores")
+        self.assertContains(resposta, "Moderadores")
+        self.assertContains(resposta, "@mod")
+        self.assertContains(resposta, conceder_alvo)
+        self.assertNotContains(resposta, conceder_mod)
+        self.assertNotIn(self.mod.pk, resposta.context["candidatos"])
+        for texto in [
+            "Participantes da live",
+            "Timeouts ativos",
+            "Configurar modo lento",
+        ]:
+            self.assertNotContains(resposta, texto)
+        self.client.post(conceder_alvo)
+        self.assertNotContains(self.client.get(self.painel), conceder_alvo)
+        self.client.post(
+            reverse("transmissoes:revogar", args=[self.canal.pk, self.alvo.pk])
+        )
+        self.assertContains(self.client.get(self.painel), conceder_alvo)
+
+    def test_chat_mostra_espectadores_e_timeouts_apenas_a_moderadores(self):
+        Presenca.objects.create(usuario=self.alvo, transmissao=self.live)
+        puni = Timeout.objects.create(usuario=self.alvo, canal=self.canal)
+        remover = reverse("transmissoes:remover_timeout", args=[puni.pk])
+        slow = reverse("transmissoes:slow", args=[self.live.pk])
+        self.client.force_login(self.mod)
+        resposta = self.client.get(self.sala)
+        self.assertContains(resposta, "Espectadores da live")
+        self.assertContains(resposta, remover)
+        self.assertContains(resposta, slow)
+        self.assertNotContains(resposta, "Conceder moderação")
+        self.client.force_login(self.alvo)
+        resposta = self.client.get(self.sala)
+        self.assertNotContains(resposta, remover)
+        self.assertNotContains(resposta, slow)
+
+    def test_busca_no_chat_e_feed_respeita_presenca_e_permissao_atual(self):
+        outro = Usuario.objects.create_user(username="outro_participante")
+        Presenca.objects.create(usuario=self.alvo, transmissao=self.live)
+        Presenca.objects.create(usuario=outro, transmissao=self.live)
+        self.client.force_login(self.mod)
+        resposta = self.client.get(self.sala, {"q": "alvo"})
+        self.assertContains(resposta, "@alvo")
+        self.assertNotContains(resposta, "@outro_participante")
+        feed = reverse("chat:feed", args=[self.live.pk])
+        dados = self.client.get(feed, {"q": "outro"}).json()
+        self.assertIn("@outro_participante", dados["moderacao_html"])
+        self.assertNotIn("@alvo", dados["moderacao_html"])
+        Presenca.objects.filter(usuario=outro).update(
+            ultima_confirmacao=timezone.now() - timedelta(seconds=6)
+        )
+        self.assertNotIn(
+            "@outro_participante", self.client.get(feed).json()["moderacao_html"]
+        )
+        Moderacao.objects.filter(usuario=self.mod, canal=self.canal).delete()
+        self.assertIsNone(self.client.get(feed).json()["moderacao_html"])
+
+    def test_streamer_busca_espectador_presente_por_prefixo_numero_e_nome(self):
+        espectador = Usuario.objects.create_user(
+            username="demo_espectador_42", nome_completo="Camila Santos"
+        )
+        Presenca.objects.create(usuario=espectador, transmissao=self.live)
+        feed = reverse("chat:feed", args=[self.live.pk])
+        for busca in ["demo", "42", "Camila", "@demo_espectador_42"]:
+            with self.subTest(busca=busca):
+                resposta = self.client.get(self.sala, {"q": busca})
+                self.assertContains(resposta, "@demo_espectador_42")
+                self.assertIn(
+                    "@demo_espectador_42",
+                    self.client.get(feed, {"q": busca}).json()["moderacao_html"],
+                )
+
+    def test_timeout_tem_acao_com_icone_separada_do_nome_do_autor(self):
+        Presenca.objects.create(usuario=self.alvo, transmissao=self.live)
+        Mensagem.objects.create(transmissao=self.live, autor=self.alvo, texto="Olá")
+        resposta = self.client.get(self.sala)
+        self.assertInHTML("<strong>alvo</strong>", resposta.content.decode())
+        self.assertContains(resposta, 'aria-label="Aplicar timeout em @alvo"')
+        self.assertContains(resposta, "icons/timeout")

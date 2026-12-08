@@ -20,7 +20,7 @@ Para reduzir a velocidade das mensagens em momentos de pico da transmissão.
 
 ## COMO
 
-O painel de gerenciamento da live deve oferecer um botão para configurar o
+O painel de gerenciamento da live, dentro da sala do chat, deve oferecer um botão para configurar o
 modo lento e um status visual simples indicando o modo vigente. Essa
 configuração somente pode ser alterada enquanto a transmissão estiver ativa.
 

@@ -1,0 +1,25 @@
+<div class="chat-acoes-moderacao">
+  {% if not transmissao.encerrada_em %}
+    <a class="button secondary" href="{% url 'transmissoes:slow' transmissao.pk %}">Configurar modo lento</a>
+  {% endif %}
+  <a class="button secondary" data-acao-moderacao="reportes" href="{% url 'reportes:lista' transmissao.pk %}">Mensagens reportadas</a>
+</div>
+{% if not transmissao.encerrada_em %}
+<section aria-labelledby="espectadores-titulo"><h3 id="espectadores-titulo">Espectadores da live</h3>
+  <p class="muted">Somente espectadores presentes nesta live aparecem aqui. Dono e moderadores não podem receber timeout.</p>
+  <p class="muted">{{ participantes|length }} espectador{{ participantes|length|pluralize:'es' }} encontrado{{ participantes|length|pluralize }}</p>
+  <ul class="chat-sessoes lista-usuarios" data-espectadores>
+    {% for participante in participantes %}<li class="moderation-row"><span>@{{ participante.usuario.username }}</span>
+      {% if participante.em_timeout %}<span class="badge">Em timeout</span>
+      {% else %}{% include 'chat/timeout_button.html' with usuario=participante.usuario %}{% endif %}
+    </li>{% empty %}<li>Nenhum espectador presente corresponde à busca. A pessoa precisa estar com esta live aberta; cadastro e mensagens antigas não confirmam presença.</li>{% endfor %}
+  </ul>
+</section>
+{% else %}<p class="muted">Live encerrada. Os timeouts do canal continuam disponíveis para remoção.</p>{% endif %}
+<section aria-labelledby="timeouts-titulo"><h3 id="timeouts-titulo">Timeouts ativos</h3>
+  <ul class="chat-sessoes lista-usuarios">
+    {% for puni in timeouts %}<li class="moderation-row"><span>@{{ puni.usuario.username }} · {% if puni.duracao == None %}Permanente{% else %}Temporário{% endif %}</span>
+      <form method="post" action="{% url 'transmissoes:remover_timeout' puni.pk %}">{% csrf_token %}<button class="button secondary" data-acao-moderacao="remover:{{ puni.pk }}">Remover timeout</button></form>
+    </li>{% empty %}<li>Nenhum timeout ativo.</li>{% endfor %}
+  </ul>
+</section>

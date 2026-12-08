@@ -323,6 +323,7 @@ As demais dúvidas permanecem abertas.
 
 Prompt:
 > sobre a us 5:
+>
 > - streamer tambem pode dar timeout
 > - a ideia é que haja uma listagem de espectadores onde o moderador possa procurar o nome do usuario e a partir daí aplicar o timeout ou diretamente no chat, de maneira que ele clique no usuario enquanto o chat rola e tambem haja essa opcao, ao abrir a interface de timeout deve haver um pequeno form apenas com o tempo ou se vai ser permanente, a unidade será minutos, sem valor padrao, pois pode ser permanente
 > - timeout é para o canal, nao apenas transmissao especifica
@@ -348,6 +349,7 @@ expiração, representação da remoção e contratos de integração.
 
 Prompt:
 > ainda sobre a us5:
+>
 > - minutos inteiros, sem limites, nao ter duracao deve significar permanente
 > - no momento exato da conta la deve ser ja expirado
 > - a presenca deve ser detectada atraves por exemplo das consultas do feed que o dashcast ja faz no navegador, servindo como confirmacao de presenca, sendo valida por exemplo por 5 segundos, ao entrar na transmissao deve ser criado um registro relacionando usuario, transmissao e com a ultima confirmacao, essa confirmacao deve ser atualizada, deve haver um desse registro por par transmisao+usuario numa entidade presenca por exemplo
@@ -406,5 +408,34 @@ Resultado: aceito como veio.
 
 Prompt:
 > vamos para a implemebntacao da us4
+
+Resultado: aceito como veio
+
+## 2026-12-08 — Arthur Araujo — separação dos painéis e ampliação da demonstração
+
+Prompt:
+> voltando a minha branch agora, separe gerenciamento de live de gerenciamento de canal, canal é onde tem moderadores e listagem de seguidores, chat é onde tem listagem de espectadores para timeout e configuracao de slow mode, alem disso conserte o botao de abrir chat na pagina principal do canal, ta colado no botao de encerrar transmissao, remova o botao de conceder moderacao para seguidores ja moderadores, remova eles da lista de possibilidade de dar moderacao, adicione mais dados de teste, bem mais espectadores principalmente e mais canais com lives
+
+Resultado: aceito com ajustes — header, busca, botão de timeout e roteiro de
+apresentação ajustados conforme a entrada seguinte.
+
+## 2026-12-08 — Arthur Araujo — header, busca da live e ação de timeout
+
+Prompt:
+> melhore o header, deixe os links com mais cara de botao, a busca nao ta funcionando na live do proprio streamer para dar timeout, o botao de dar timeout deve ser um botao a parte do nome do usuario com um icone, o nome do usuario nao deve ser o botao para dar timeout
+>
+> documente esse comando para facilitar na apresentacao no readme
+
+Esclarecimentos: o integrante informou que buscou números e `demo`, encontrou
+lista vazia e estava usando apenas cadastros e mensagens de teste, sem
+espectadores com a sala aberta ou simulador ativo. A expiração de presença
+foi preservada. O README recebeu um roteiro de apresentação com o simulador.
+
+Resultado: aceito como veio.
+
+## 2026-12-08 — DaviAlencar2 — Integração da US04 com o painel de moderação
+
+Prompt:
+> resolva esses conflitos e coloqeu na branch de reportar mensagem
 
 Resultado: aceito como veio
