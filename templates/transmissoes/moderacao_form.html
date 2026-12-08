@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'chat:sala' transmissao.pk %}">← Voltar ao chat de {{ transmissao.nome }}</a>
+<section class="card auth-card">
+  <h1>{{ titulo }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div role="alert" class="error-summary">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="field">{{ field.label_tag }}{{ field }}
+        {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+        {% if field.errors %}<div role="alert">{{ field.errors }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button class="button primary" type="submit">Confirmar</button>
+  </form>
+</section>
+{% endblock %}

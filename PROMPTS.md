@@ -304,3 +304,124 @@ pendentes dos contratos da US06 e da US05.
 Validação: 52 testes passaram em ordem normal e com `--shuffle`, com 98% de
 cobertura. Em Chromium, foram conferidos o feed entre contas, a leitura após
 o encerramento e o envio restrito a assinantes.
+
+## 2026-12-08 — Arthur Araujo — specs das US05, US06 e US09
+
+Prompt:
+> usando o mesmo formato das outras us, crie as specs das us 5, 6 e 9, com base no que voce ja tem de informacao, tudo que voce tiver duvida deixe aberto para eu especificar, nao tome decisao alguma
+
+Resultado: aceito com ajustes — detalhadas as regras da US05 conforme as
+definições do Arthur: aplicação e remoção pelo streamer e moderadores,
+seleção por listagem e pelo chat, duração em minutos ou punição permanente,
+escopo por canal, expiração consultada no envio, recusa de reaplicação e
+autossilenciamento, exigência de live ativa e participação, bloqueio de
+concessão de moderação durante timeout ativo e aviso por toast. Acrescentada
+a entidade Timeout em TRANSMISSAO.md e refletida a restrição na US09.
+As demais dúvidas permanecem abertas.
+
+## 2026-12-08 — Arthur Araujo — definição do timeout da US05
+
+Prompt:
+> sobre a us 5:
+>
+> - streamer tambem pode dar timeout
+> - a ideia é que haja uma listagem de espectadores onde o moderador possa procurar o nome do usuario e a partir daí aplicar o timeout ou diretamente no chat, de maneira que ele clique no usuario enquanto o chat rola e tambem haja essa opcao, ao abrir a interface de timeout deve haver um pequeno form apenas com o tempo ou se vai ser permanente, a unidade será minutos, sem valor padrao, pois pode ser permanente
+> - timeout é para o canal, nao apenas transmissao especifica
+> - a duracao é contada a partir do momento que o timeout for salvo, deve ser verificado ao tentar enviar a mensagem que o tempo do timeout passou e aí o timeout deixa de estar ativo
+> - nao deve ser possivel reaplicar timeout enquanto o espectador ja tem um ativo
+> - moderador nao pode silenciar a si proprio
+> - para aplicar timeout é necessario transmissao ativa e espectador na live, nao deve ser possivel selecionar um espectador que nao esta participando da transmissao
+> - nao deve ser possivel transformar um espectador em timeout em moderador, ou espera o timeout acabar ou o remove antes de dar essa permissao
+> - um timeout deve ser removivel por qualquer moderador do canal ou o streamer
+> - o espectador deve receber como que um toast que mostre que levou um timeout
+> - deve ficar no app de transmissao, timeout deve ser uma entidade, de maneira que ao enviar uma mensagem o servidor possa consultar os timeouts de um usuario e verificar se ha algum ativo, ou seja, com tempo de criacao + duracao < horario atual
+>
+> adicione timeout as entidades em transmissao.md
+> mude essas informacoes na spec e coloque o prompt anterior como aceito com ajustes e esse aceito como veio
+
+Resultado: aceito como veio — atualizadas a spec da US05, a entidade Timeout
+em TRANSMISSAO.md e a restrição de concessão de moderação na US09 conforme as
+definições informadas. Mantidos em aberto os detalhes ainda não definidos,
+incluindo valores da duração, presença na live, igualdade no instante de
+expiração, representação da remoção e contratos de integração.
+
+## 2026-12-08 — Arthur Araujo — detalhamento da US05 e infraestrutura Docker
+
+Prompt:
+> ainda sobre a us5:
+>
+> - minutos inteiros, sem limites, nao ter duracao deve significar permanente
+> - no momento exato da conta la deve ser ja expirado
+> - a presenca deve ser detectada atraves por exemplo das consultas do feed que o dashcast ja faz no navegador, servindo como confirmacao de presenca, sendo valida por exemplo por 5 segundos, ao entrar na transmissao deve ser criado um registro relacionando usuario, transmissao e com a ultima confirmacao, essa confirmacao deve ser atualizada, deve haver um desse registro por par transmisao+usuario numa entidade presenca por exemplo
+> - manter historico com punicao desativada, remocao nao precisa de live ativa, nao deve ser possivel remover punicao ja expirada ou removida
+> - o toast deve ser enviado atraves de server sent events que o navegador deve receber atraves de htmx no template depois de confirmado o timeout no banco sem erros
+> - o timeout permanente deve ser representado pela falta de um tempo determinado, a remocao deve mudar adicionar ou alterar a duracao para que o timeout acabe no momento da remocao
+> - na questao de simultaneidade, utilize advisory locks do postgres, de maneira a bloquear o par usuario+canal, nao prejudicando outros moderadoes de outros canais em seus pedidos de timeout
+>
+> para isso, adicione um compose com postgres e o dockerfile do servidor usando gunicorn
+>
+> no caso a parte do docker ja pode fazer, a parte da us por enquanto é documentaco ainda
+
+Resultado: aceito como veio.
+
+## 2026-12-08 — Arthur Araujo — consolidação das specs e plano das US05, US06 e US09
+
+Prompt:
+> trace um plano para implementar USs 5, 6 e 9 com o que está definido agora
+>
+> alem disso remova das specs as coisas em aberto e ajuste elas para que absorvam as respostas dadas
+
+Contexto utilizado: respostas do integrante anotadas nas specs da US06 e da
+US09. Foram incorporadas ao texto normativo e aos critérios de aceitação,
+incluindo a elegibilidade por seguimento, vínculo de moderação com data da
+concessão e sem histórico, poderes do dono e dos moderadores, interface,
+notificações e regras de reinício do modo lento.
+
+Esclarecimentos adicionais: as perguntas abaixo estão resumidas; as respostas
+estão transcritas literalmente.
+
+| Pergunta resumida | Resposta literal |
+| --- | --- |
+| Significado de `tempo_slow_minutos`. | `tmepo ate o modo desligar` |
+| Intervalo entre mensagens durante o modo lento. | `10 segundos` |
+| Reinício significa exigir nova espera de 10 segundos para todos desde a alteração, em vez de liberar uma primeira mensagem imediatamente; a duração até desligar também recomeça. | `segunda opcao, sim` |
+
+Resultado: aceito como veio.
+
+## 2026-12-08 — Arthur Araujo — implementação das US05, US06 e US09
+
+Prompt:
+> implemente o plano
+
+Contexto: plano em `docs/plans/us05-us06-us09/PLANO.md` e specs consolidadas
+das US05, US06 e US09, com os esclarecimentos registrados na entrada anterior.
+
+Entrega: modelos e migrations, serviços transacionais com advisory locks,
+interfaces de seguimento/moderação/timeout/slow, integração ao envio e feed,
+avisos SSE com HTMX e recibos, comando de demonstração, PostgreSQL nos hooks
+e no CI, documentação e testes. Evidências e limites em
+`docs/plans/us05-us06-us09/VALIDACAO.md`.
+
+Resultado: aceito como veio.
+
+## 2026-12-08 — Arthur Araujo — separação dos painéis e ampliação da demonstração
+
+Prompt:
+> voltando a minha branch agora, separe gerenciamento de live de gerenciamento de canal, canal é onde tem moderadores e listagem de seguidores, chat é onde tem listagem de espectadores para timeout e configuracao de slow mode, alem disso conserte o botao de abrir chat na pagina principal do canal, ta colado no botao de encerrar transmissao, remova o botao de conceder moderacao para seguidores ja moderadores, remova eles da lista de possibilidade de dar moderacao, adicione mais dados de teste, bem mais espectadores principalmente e mais canais com lives
+
+Resultado: aceito com ajustes — header, busca, botão de timeout e roteiro de
+apresentação ajustados conforme a entrada seguinte.
+
+## 2026-12-08 — Arthur Araujo — header, busca da live e ação de timeout
+
+Prompt:
+> melhore o header, deixe os links com mais cara de botao, a busca nao ta funcionando na live do proprio streamer para dar timeout, o botao de dar timeout deve ser um botao a parte do nome do usuario com um icone, o nome do usuario nao deve ser o botao para dar timeout
+>
+> documente esse comando para facilitar na apresentacao no readme
+
+Esclarecimentos: o integrante informou que buscou números e `demo`, encontrou
+lista vazia e estava usando apenas cadastros e mensagens de teste, sem
+espectadores com a sala aberta ou simulador ativo. A expiração de presença
+foi preservada. O README recebeu um roteiro de apresentação com o simulador.
+
+Resultado: aceito como veio.

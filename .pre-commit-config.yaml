@@ -26,16 +26,16 @@ repos:
     hooks:
       - id: django-check
         name: django check
-        entry: uv run manage.py check
+        entry: sh scripts/com_postgres.sh uv run manage.py check
         language: system
         pass_filenames: false
       - id: django-migrations
         name: pending migrations
-        entry: uv run manage.py makemigrations --check
+        entry: sh scripts/com_postgres.sh uv run manage.py makemigrations --check
         language: system
         pass_filenames: false
       - id: coverage
         name: test coverage
-        entry: bash -c "uv run coverage run manage.py test && uv run coverage report"
+        entry: sh scripts/com_postgres.sh bash -c "uv run coverage run manage.py test && uv run coverage report"
         language: system
         pass_filenames: false

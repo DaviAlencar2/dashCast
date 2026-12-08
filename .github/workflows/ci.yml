@@ -8,6 +8,24 @@ on:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: dashcast
+      POSTGRES_USER: dashcast
+      POSTGRES_PASSWORD: dashcast-local
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: dashcast
+          POSTGRES_USER: dashcast
+          POSTGRES_PASSWORD: dashcast-local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dashcast -d dashcast"
+          --health-interval 3s --health-timeout 5s --health-retries 15
 
     steps:
       - uses: actions/checkout@v6

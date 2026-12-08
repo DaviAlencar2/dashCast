@@ -33,3 +33,22 @@ class TransmissaoForm(forms.ModelForm):
     class Meta:
         model = Transmissao
         fields = ("nome", "modo", "tempo_slow_minutos", "tipo")
+
+
+class TimeoutForm(forms.Form):
+    minutos = MinutosField(
+        label="Duração (minutos)",
+        required=False,
+        help_text="Permanente: deixe o tempo vazio. Para duração definida, informe minutos inteiros.",
+    )
+
+
+class SlowForm(forms.Form):
+    modo = forms.ChoiceField(label="Modo", choices=Transmissao.Modo.choices)
+    tempo_slow_minutos = MinutosField(
+        label="Duração do modo lento (minutos)",
+        required=False,
+        min_value=1,
+        max_value=9223372036854775807,
+        help_text="Vazio mantém o modo ativo sem fim programado. O intervalo entre mensagens é sempre 10 segundos.",
+    )

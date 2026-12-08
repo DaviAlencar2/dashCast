@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Gerenciar {{ canal.nome }}{% endblock %}
+{% block content %}
+<h1>Gerenciar {{ canal.nome }}</h1>
+<p class="muted">Seguidores e equipe de moderação do canal.</p>
+{% if chat %}<p><a class="button secondary" href="{% url 'chat:sala' chat.pk %}">Abrir chat{% if chat.encerrada_em %} e timeouts do canal{% endif %}</a></p>{% endif %}
+<form method="get" class="busca-usuarios">
+  <label for="busca">Buscar seguidor</label><input id="busca" name="q" value="{{ busca }}" placeholder="Nome ou nome de usuário">
+  <button class="button secondary">Buscar</button>
+</form>
+<section class="card moderation-card"><h2>Seguidores</h2><ul class="chat-sessoes lista-usuarios">
+  {% for seguidor in seguidores %}<li class="moderation-row"><span>@{{ seguidor.usuario.username }}</span>
+    {% if seguidor.usuario_id in candidatos %}
+      {% if dono %}<form method="post" action="{% url 'transmissoes:conceder' canal.pk seguidor.usuario_id %}">{% csrf_token %}<button class="button secondary">Conceder moderação</button></form>{% endif %}
+    {% else %}<span class="badge">{% if seguidor.usuario_id == canal.dono_id %}Dono do canal{% else %}Moderador{% endif %}</span>{% endif %}
+  </li>{% empty %}<li>Nenhum seguidor encontrado.</li>{% endfor %}
+</ul></section>
+<section class="card moderation-card"><h2>Moderadores</h2><ul class="chat-sessoes">
+  {% for moderador in moderadores %}<li class="moderation-row"><span>@{{ moderador.usuario.username }} · {{ moderador.concedida_em|date:'d/m/Y H:i' }}</span>
+    {% if dono %}<form method="post" action="{% url 'transmissoes:revogar' canal.pk moderador.usuario_id %}">{% csrf_token %}<button class="button danger">Revogar</button></form>{% endif %}
+  </li>{% empty %}<li>Nenhum moderador.</li>{% endfor %}
+</ul></section>
+{% endblock %}

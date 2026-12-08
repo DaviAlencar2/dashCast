@@ -54,12 +54,14 @@ def meu_canal(request):
     if canal is None:
         return redirect("transmissoes:inicio")
     sessoes = canal.transmissoes.order_by("-iniciada_em", "-pk")
+    ativa = sessoes.filter(encerrada_em__isnull=True).first()
     return render(
         request,
         "transmissoes/canal.html",
         {
             "canal": canal,
-            "ativa": sessoes.filter(encerrada_em__isnull=True).first(),
+            "ativa": ativa,
+            "slow": ativa.slow_ativo() if ativa else False,
             "encerradas": sessoes.filter(encerrada_em__isnull=False),
         },
     )
