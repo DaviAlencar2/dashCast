@@ -578,6 +578,8 @@ Prompt:
 > coloque como us para apresentacao: 1, 4, 5, 7, 9 e a 8 como extra, depois me diga o que ainda falta
 >
 > as falas e etc vao ser feitas fora desse contexto entao coloque como feito, considere o commit inicial valido, foi um errinho de nada, confira os artefatos de IA commite tudo agora, deixe apenas questao de hook e maquina limpa nas pendencias
+>
+> em checklist a questao dos prs fechados precisa ser colocada como atendida pois esse pr sera fechado e nao podera ser editado depois que for
 
 Entrega: README com US1, US4, US5, US7 e US9 como histórias principais e
 US8 como extra, cenários e contas sugeridos, sem atribuir as falas aos
@@ -592,6 +594,9 @@ aceita pelo integrante, sem atribuir assinatura ou aceite ao professor.
 Conferidos 29 artefatos rastreados de instruções, prompts, documentação e
 scripts: nenhum ignorado e nenhuma credencial real encontrada na inspeção.
 O resumo de pendências mantém somente hooks e máquina limpa. Commit autorizado.
+O item de integração da documentação foi marcado como atendido no próprio
+PR #11 para seu fechamento, conforme orientação do integrante, sem registrar
+um merge remoto como já observado.
 
 Resultado: aceito com ajustes — apresentação tratada fora desta sessão,
 commit inicial aceito como exceção histórica, artefatos de IA conferidos e

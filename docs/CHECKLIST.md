@@ -490,7 +490,7 @@ Executar esta seção após concluir as funcionalidades, e não usar os resultad
 - [x] **[Atendido]** Artefatos de IA, planos e specs conferidos; registro das histórias e fechamento documental atualizado com a avaliação e os ajustes do integrante.
 - [x] **[Atendido]** Histórico de contribuição real dos dois integrantes presente no `main`.
 - [x] **[Atendido]** Assinaturas conferidas no histórico de referência: 48/49 verificadas; `233b20a` aceito pelo integrante como exceção histórica, sem alterar sua assinatura ou atribuir aceite ao professor.
-- [ ] **[Parcial]** Dez histórias e PR #2 integrados; PR #11 da documentação ainda aberto em 09/12, com CI verde em `5d4bd87`. Seleção das histórias e fechamento documental revisados pelo integrante; publicação e integração remotas seguem o fluxo do repositório.
+- [x] **[Atendido]** Dez histórias e PR #2 integrados; revisão documental concluída neste PR #11. A integração da documentação está contemplada no fechamento do próprio PR, e o item fica atendido neste checklist conforme orientação do integrante.
 - [ ] **[A verificar]** Pipeline verde no commit final do ramo principal.
 - [x] **[Atendido]** Cinco histórias listadas (US1, US4, US5, US7 e US9), com US8 extra; falas e ensaio considerados resolvidos pelo integrante e tratados fora desta sessão.
 - [ ] **[A verificar]** Todos os quatro critérios eliminatórios da seção 1 atendidos.
