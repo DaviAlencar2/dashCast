@@ -6,6 +6,9 @@
     <input type="hidden" name="apos" id="chat-cursor" value="{{ ultima.pk }}" hx-swap-oob="true">
   {% endwith %}
 {% endif %}
+{% if excluidas %}
+  <input type="hidden" id="chat-excluidas" value="{{ excluidas|join:' ' }}" hx-swap-oob="true">
+{% endif %}
 {% include 'chat/carrossel.html' with atualizar=True %}
 {% include 'chat/status.html' with atualizar=True %}
 {% if transmissao %}{% include 'chat/modo.html' with atualizar=True %}{% endif %}

@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import ValidationError
@@ -7,7 +8,11 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import formats, timezone
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import (
+    require_http_methods,
+    require_POST,
+    require_safe,
+)
 from django.views.decorators.vary import vary_on_headers
 
 from apps.transmissoes.consultas import contexto_moderacao_chat
@@ -15,7 +20,8 @@ from apps.transmissoes.models import Transmissao
 from apps.transmissoes.moderacao import confirmar_presenca, pode_moderar
 
 from .forms import MensagemForm
-from .services import destaques_ativos, enviar_mensagem, motivo_recusa
+from .models import Mensagem
+from .services import destaques_ativos, enviar_mensagem, excluir_mensagem, motivo_recusa
 
 
 @login_required
@@ -60,7 +66,7 @@ def sala(request, transmissao_id):
         "chat/sala.html",
         {
             "transmissao": transmissao,
-            "mensagens": list(transmissao.mensagens.select_related("autor")),
+            "mensagens": list(transmissao.mensagens.visiveis().select_related("autor")),
             "destaques": destaques_ativos(transmissao),
             "form": form,
             "motivo": motivo_recusa(request.user, transmissao),
@@ -94,6 +100,7 @@ def feed(request, transmissao_id):
     apos = request.GET.get("apos", "0")
     if len(apos) > 19 or not apos.isascii() or not apos.isdecimal():
         return JsonResponse({"erro": "Cursor inválido."}, status=400)
+    cursor = int(apos)
 
     agora = timezone.now()
     confirmar_presenca(request.user, transmissao, agora=agora)
@@ -101,7 +108,14 @@ def feed(request, transmissao_id):
     motivo = motivo_recusa(request.user, transmissao, agora)
     ativa = transmissao.encerrada_em is None
     slow = transmissao.slow_ativo(agora)
-    mensagens = transmissao.mensagens.filter(pk__gt=int(apos)).select_related("autor")
+    mensagens = (
+        transmissao.mensagens.visiveis().filter(pk__gt=cursor).select_related("autor")
+    )
+    excluidas = list(
+        transmissao.mensagens.filter(
+            pk__lte=cursor, excluida_em__isnull=False
+        ).values_list("pk", flat=True)
+    )
     moderacao = (
         contexto_moderacao_chat(transmissao, request.GET.get("q", ""), agora=agora)
         if moderador
@@ -114,6 +128,7 @@ def feed(request, transmissao_id):
             {
                 "transmissao": transmissao,
                 "mensagens": list(mensagens),
+                "excluidas": excluidas,
                 "destaques": destaques_ativos(transmissao, agora),
                 "motivo": motivo,
                 "bloqueio": not ativa,
@@ -129,6 +144,7 @@ def feed(request, transmissao_id):
             "motivo": motivo,
             "pode_enviar": motivo is None,
             "slow": slow,
+            "excluidas": [str(pk) for pk in excluidas],
             "moderacao_html": render_to_string(
                 "chat/moderacao.html",
                 moderacao,
@@ -148,8 +164,28 @@ def feed(request, transmissao_id):
                     else None,
                     "texto": mensagem.texto,
                     "hora": formats.date_format(mensagem.enviada_em, "H:i"),
+                    "reporte_url": reverse(
+                        "reportes:criar", args=[transmissao.pk, mensagem.pk]
+                    ),
                 }
                 for mensagem in mensagens
             ],
         }
     )
+
+
+@login_required
+@require_POST
+def excluir(request, transmissao_id, mensagem_id):
+    try:
+        removida = excluir_mensagem(request.user, transmissao_id, mensagem_id)
+    except (Transmissao.DoesNotExist, Mensagem.DoesNotExist) as erro:
+        raise Http404 from erro
+    except ValidationError as erro:
+        messages.error(request, erro.message)
+    else:
+        if removida:
+            messages.success(request, "Mensagem excluída.")
+        else:
+            messages.info(request, "Esta mensagem já foi excluída.")
+    return redirect("chat:sala", transmissao_id=transmissao_id)

@@ -1,5 +1,10 @@
+<div class="chat-acoes-moderacao">
+  {% if not transmissao.encerrada_em %}
+    <a class="button secondary" href="{% url 'transmissoes:slow' transmissao.pk %}">Configurar modo lento</a>
+  {% endif %}
+  <a class="button secondary" data-acao-moderacao="reportes" href="{% url 'reportes:lista' transmissao.pk %}">Mensagens reportadas</a>
+</div>
 {% if not transmissao.encerrada_em %}
-<p><a class="button secondary" href="{% url 'transmissoes:slow' transmissao.pk %}">Configurar modo lento</a></p>
 <section aria-labelledby="espectadores-titulo"><h3 id="espectadores-titulo">Espectadores da live</h3>
   <p class="muted">Somente espectadores presentes nesta live aparecem aqui. Dono e moderadores não podem receber timeout.</p>
   <p class="muted">{{ participantes|length }} espectador{{ participantes|length|pluralize:'es' }} encontrado{{ participantes|length|pluralize }}</p>

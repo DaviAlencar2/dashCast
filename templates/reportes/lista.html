@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Mensagens reportadas{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'chat:sala' transmissao.pk %}">← Voltar ao chat</a>
+<h1>Mensagens reportadas</h1>
+<p class="muted">{{ transmissao.canal.nome }} · {{ transmissao.nome }}</p>
+
+{% for reporte in reportes %}
+  <article class="card chat-reporte-item">
+    <h2>Mensagem de {{ reporte.mensagem.autor.username }}</h2>
+    <p class="muted">Reportada por {{ reporte.usuario.username }} · {{ reporte.criado_em|date:'d/m/Y H:i' }}</p>
+    <p class="chat-reporte-texto">{{ reporte.mensagem.texto }}</p>
+    {% if reporte.mensagem.excluida_em %}
+      <p class="muted">Mensagem excluída</p>
+    {% else %}
+      <a href="{% url 'chat:sala' transmissao.pk %}#mensagem-{{ reporte.mensagem_id }}">Ver no chat</a>
+    {% endif %}
+  </article>
+{% empty %}
+  <p class="muted">Nenhuma mensagem reportada nesta transmissão.</p>
+{% endfor %}
+{% endblock %}

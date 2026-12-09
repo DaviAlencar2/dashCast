@@ -13,6 +13,13 @@ document.body.addEventListener("htmx:oobBeforeSwap", ({ detail }) => {
 });
 
 function atualizarChat({ detail }) {
+  if (detail.target.id === "chat-excluidas") {
+    const ids = document.getElementById("chat-excluidas").value;
+    for (const id of ids.split(" ")) {
+      document.getElementById(`mensagem-${id}`)?.remove();
+    }
+  }
+
   if (detail.target === conteudo) {
     const espectadores = conteudo.querySelector("[data-espectadores]");
     if (espectadores) espectadores.scrollTop = topoEspectadores;

@@ -25,7 +25,7 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL com 114 testes na integração da US3 em 08/12/2026. Revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL com 119 testes na implementação da US7 em 08/12/2026. Revalidar ao acrescentar funcionalidades.
 - [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
 - [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
 
@@ -77,9 +77,13 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US4 — Reportar mensagem ofensiva (Espectador)
 
-- [ ] **[Pendente]** Permitir reportar mensagem ofensiva à equipe de moderação.
-- [ ] **[Pendente]** Disponibilizar o reporte à equipe responsável pela moderação.
-- [ ] **[Pendente]** Testar o fluxo de reporte e sua disponibilização à moderação.
+- [x] **[Atendido]** Permitir reportar uma mensagem a partir do chat, com confirmação e um reporte por pessoa e mensagem.
+- [x] **[Atendido]** Mostrar a mensagem reportada ao dono e aos moderadores autorizados do canal.
+- [x] **[Atendido]** Testar envio, repetição, isolamento por transmissão, revogação de permissão e a ação de reportar em mensagens recebidas por HTMX. No Chromium, reportar um Super Chat pelo feed e conferir sua consulta pela moderação.
+
+A integração da US4 no PR #8 passou em **122 testes em PostgreSQL**, com **99% de cobertura** e seed `4692142763`. Os 114 testes registrados para a US3 correspondem à validação anterior na `main`. Veja o [registro de validação no README](../README.md#reportar-mensagens--us04).
+
+A validação conjunta da US4 e da US7 com o ajuste do painel passou em **128 testes em PostgreSQL** e confirmou no Chromium o aviso de exclusão e o link da mensagem visível.
 
 ### US5 — Aplicar timeout (Moderador)
 
@@ -98,9 +102,9 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 ### US7 — Excluir mensagem inadequada (Moderador)
 
-- [ ] **[Pendente]** Permitir excluir mensagem inadequada do chat.
-- [ ] **[Pendente]** Garantir que a mensagem excluída deixe de ser visível no feed dos espectadores.
-- [ ] **[Pendente]** Testar exclusão e efeito sobre o feed.
+- [x] **[Atendido]** Permitir ao dono e aos moderadores do canal excluir mensagens de uma live ativa.
+- [x] **[Atendido]** Remover a mensagem do feed e do carrossel de Super Chats, inclusive em salas que já estavam abertas.
+- [x] **[Atendido]** Testar permissões, exclusão, histórico e efeito sobre o feed em PostgreSQL. Conferir a remoção em duas sessões no Chromium.
 
 ### US8 — Iniciar transmissão (Streamer)
 
@@ -261,8 +265,8 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 114 testes em PostgreSQL na integração da US3 em 08/12/2026. SQLite não valida os advisory locks.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 114 testes passaram em 08/12/2026 com seed `4363988677` (PostgreSQL).
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 119 testes em PostgreSQL na implementação da US7 em 08/12/2026. SQLite não valida os advisory locks.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 119 testes passaram em 08/12/2026 com seed `7293907633` (PostgreSQL).
 - [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 99%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias

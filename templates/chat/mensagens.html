@@ -1,9 +1,16 @@
 {% for mensagem in mensagens %}
-  <li data-mensagem="{{ mensagem.pk }}"{% if mensagem.destaque_inicio %} class="chat-mensagem-super"{% endif %}>
+  <li id="mensagem-{{ mensagem.pk }}" data-mensagem="{{ mensagem.pk }}"{% if mensagem.destaque_inicio %} class="chat-mensagem-super"{% endif %}>
     <strong>{{ mensagem.autor.username }}</strong>
     <span class="muted chat-hora">{{ mensagem.enviada_em|time:'H:i' }}</span>
     {% if pode_moderar and not transmissao.encerrada_em %}{% include 'chat/timeout_button.html' with usuario=mensagem.autor %}{% endif %}
+    {% if not transmissao.encerrada_em %}
+      <form class="chat-excluir" method="post" action="{% url 'chat:excluir' transmissao.pk mensagem.pk %}">
+        {% csrf_token %}
+        <button type="submit" aria-label="Excluir mensagem de @{{ mensagem.autor.username }}">Excluir</button>
+      </form>
+    {% endif %}
     {% if mensagem.destaque_inicio %}<span class="chat-rotulo-super">Super Chat</span>{% endif %}
     <p>{{ mensagem.texto }}</p>
+    {% include 'reportes/acao.html' %}
   </li>
 {% endfor %}

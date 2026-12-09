@@ -225,6 +225,28 @@ mesma consulta. O relógio do servidor define a troca dos destaques e o envio
 de Super Chat também passa pelas regras de timeout e modo lento.
 Consulte a [spec da US03](docs/specs/us03/SPEC.md).
 
+## Reportar mensagens — US04
+
+1. Abra uma transmissão com uma conta autenticada e use **Reportar** na
+   mensagem que deseja sinalizar. O chat confirma o registro.
+2. Na mesma sala, entre como dono ou moderador do canal e abra **Mensagens
+   reportadas**. A lista mostra o texto, o autor e quem reportou. Use **Ver no
+   chat** para localizar a mensagem. Se a moderação já a excluiu, a lista exibe
+   **Mensagem excluída** e preserva os dados do reporte.
+
+O histórico também permite reportar e consultar mensagens. Cada pessoa pode
+registrar um reporte por mensagem. Veja a [spec da US04](docs/specs/us04/SPEC.md).
+
+A integração da US04 com o Super Chat passou em 122 testes em PostgreSQL, com
+99% de cobertura e seed de embaralhamento `4692142763`. No Chromium, um
+espectador reportou um Super Chat recebido por HTMX. O moderador encontrou o
+reporte e voltou à mensagem pelo link **Ver no chat**.
+
+A validação conjunta da US04 e da US07 com o ajuste do painel passou em 128
+testes em PostgreSQL, com 99% de cobertura e seed `5961636777`. No Chromium,
+os reportes da mensagem comum e do Super Chat excluídos exibiram **Mensagem
+excluída**. O link do reporte da mensagem visível abriu a mensagem no chat.
+
 ## Moderação — US05, US06 e US09
 
 1. Em **Canais**, siga um canal. Seguir é diferente de assinar: não dá acesso

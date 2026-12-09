@@ -457,9 +457,57 @@ foi preservada. O README recebeu um roteiro de apresentação com o simulador.
 
 Resultado: aceito como veio.
 
+## 2026-12-08 — DaviAlencar2 — Integração da US04 com o painel de moderação
+
+Prompt:
+> resolva esses conflitos e coloqeu na branch de reportar mensagem
+
+Resultado: aceito como veio
+
+## 2026-12-08 — DaviAlencar2 — Integração da US04 com o feed HTMX
+
+Prompt:
+> pode corrigir
+
+Contexto: pedido para resolver os conflitos da US04 no PR #8 com a `main`.
+
+Resultado: aceito como veio
+
+## 2026-12-08 — DaviAlencar2 — Contagem de testes da US04 no checklist
+
+Prompt:
+> arthur diosse o seguinte: tem um que ta dizendo que tem 110 testes no checklist e o outro 114 sendo que o de 114 é antes
+
+Resultado: aceito como veio
+
+## 2026-12-08 — DaviAlencar2 — Plano de correção do painel de reportes
+
+Prompt:
+> gere um plano de correcao
+
+Contexto: corrigir o link **Ver no chat** para mensagens excluídas, conforme a validação conjunta das US04 e US07.
+
+Resultado: aceito como veio
+
+## 2026-12-08 — DaviAlencar2 — Estado de mensagem excluída no painel de reportes
+
+Prompt:
+> po aplicar , testar
+
+Contexto: aplicar e testar o [plano da US04 com a US07](docs/plans/us04-us07/PLANO.md).
+
+Resultado: aceito como veio
+
 ## 2026-12-08 — DaviAlencar2 — Integração da US03 com a moderação
 
 Prompt:
 > resolva e faça o merge com a main
+
+Resultado: aceito como veio
+
+## 2026-12-08 — DaviAlencar2 — US07: excluir mensagem inadequada
+
+Prompt:
+> pronto, vamos terminar a ultima us agora
 
 Resultado: aceito como veio
