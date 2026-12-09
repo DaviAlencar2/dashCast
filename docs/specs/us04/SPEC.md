@@ -30,9 +30,11 @@ app `apps.chat`. A autorização de consulta usa a mesma regra de moderação do
 canal implementada pela US09.
 
 Na sala, pessoas autorizadas encontram **Mensagens reportadas**. A consulta
-mostra o texto, o autor, quem reportou e o horário do reporte. Cada item aponta
-para a mensagem no chat. O servidor verifica a permissão do canal a cada
-consulta, inclusive para quem acessa a URL diretamente.
+mostra o texto, o autor, quem reportou e o horário do reporte. O link **Ver no
+chat** aparece enquanto a mensagem estiver visível no feed. Após a exclusão
+pela US07, o painel preserva o reporte e exibe **Mensagem excluída** no lugar
+do link. O servidor verifica a permissão do canal a cada consulta, inclusive
+para quem acessa a URL diretamente.
 
 Reportar preserva a mensagem no chat. A exclusão pertence à US07.
 A ação de reportar fica disponível no histórico para participantes autenticados
@@ -49,3 +51,6 @@ que conseguem ler a mensagem. A consulta também pode ser aberta após a live.
    revogada, tem a consulta recusada pelo servidor.
 5. A rota de reporte aceita POST com CSRF e recusa mensagens de outra
    transmissão sem gravar dados.
+6. Após a exclusão de uma mensagem pela moderação, o reporte continua
+   identificável no painel e informa que a mensagem foi excluída. As outras
+   mensagens reportadas que estão visíveis mantêm o link para o chat.

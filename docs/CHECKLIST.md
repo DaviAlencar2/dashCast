@@ -83,6 +83,8 @@ Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as h
 
 A integração da US4 no PR #8 passou em **122 testes em PostgreSQL**, com **99% de cobertura** e seed `4692142763`. Os 114 testes registrados para a US3 correspondem à validação anterior na `main`. Veja o [registro de validação no README](../README.md#reportar-mensagens--us04).
 
+A validação conjunta da US4 e da US7 com o ajuste do painel passou em **128 testes em PostgreSQL** e confirmou no Chromium o aviso de exclusão e o link da mensagem visível.
+
 ### US5 — Aplicar timeout (Moderador)
 
 - [x] **[Atendido]** Permitir silenciar temporariamente um espectador do chat, ou permanentemente sem duração.

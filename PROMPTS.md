@@ -480,6 +480,24 @@ Prompt:
 
 Resultado: aceito como veio
 
+## 2026-12-08 — DaviAlencar2 — Plano de correção do painel de reportes
+
+Prompt:
+> gere um plano de correcao
+
+Contexto: corrigir o link **Ver no chat** para mensagens excluídas, conforme a validação conjunta das US04 e US07.
+
+Resultado: aceito como veio
+
+## 2026-12-08 — DaviAlencar2 — Estado de mensagem excluída no painel de reportes
+
+Prompt:
+> po aplicar , testar
+
+Contexto: aplicar e testar o [plano da US04 com a US07](docs/plans/us04-us07/PLANO.md).
+
+Resultado: aceito como veio
+
 ## 2026-12-08 — DaviAlencar2 — Integração da US03 com a moderação
 
 Prompt:

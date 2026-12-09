@@ -76,6 +76,30 @@ class ReporteTests(TestCase):
                 )
                 self.assertNotContains(resposta, reporte_anterior.texto)
 
+    def test_lista_sinaliza_reporte_excluido_e_preserva_link_da_mensagem_visivel(self):
+        visivel = Mensagem.objects.create(
+            transmissao=self.live, autor=self.autor, texto="Outra mensagem reportada"
+        )
+        self.assertRedirects(self.client.post(self.criar), self.sala)
+        criar_visivel = reverse("reportes:criar", args=[self.live.pk, visivel.pk])
+        self.assertRedirects(self.client.post(criar_visivel), self.sala)
+
+        self.client.force_login(self.moderador)
+        excluir = reverse("chat:excluir", args=[self.live.pk, self.mensagem.pk])
+        self.assertRedirects(self.client.post(excluir), self.sala)
+
+        resposta = self.client.get(self.lista)
+        self.assertNotContains(
+            resposta, f'href="{self.sala}#mensagem-{self.mensagem.pk}"'
+        )
+        self.assertContains(resposta, "Mensagem excluída", count=1)
+        self.assertContains(resposta, self.mensagem.texto)
+        self.assertContains(
+            resposta, f"Reportada por {self.espectador.username}", count=2
+        )
+        self.assertContains(resposta, f'href="{self.sala}#mensagem-{visivel.pk}"')
+        self.assertEqual(Reporte.objects.filter(mensagem=self.mensagem).count(), 1)
+
     def test_consulta_respeita_o_canal_e_a_revogacao(self):
         feed = reverse("chat:feed", args=[self.live.pk])
         self.assertEqual(self.client.get(self.lista).status_code, 403)
