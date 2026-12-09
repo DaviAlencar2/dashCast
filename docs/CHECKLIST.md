@@ -50,7 +50,7 @@ pendências relacionadas à sua aprovação. Essa resolução é declaratória.
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL com 128 testes no commit `dc89c69`. Revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL, com suíte ampliada para 131 testes na atualização da auditoria em 09/12. Revalidar ao acrescentar funcionalidades.
 - [x] **[Atendido]** Commits de ambos os integrantes presentes no ramo principal: confirmados na `main` em `dc89c69`.
 - [ ] **[Parcial]** Sistema sobe com `docker compose up` em clone limpo local, com banco novo e sem `.env`; falta comprovar a execução em máquina limpa, sem depender do ambiente já instalado.
 
@@ -235,8 +235,8 @@ Recomendação de implementação (não obrigatória): comando `seed` idempotent
 - [ ] **[A verificar]** Confirmar instalação da esteira na máquina de ambos os integrantes (`pre-commit install --install-hooks`, utilizando o ambiente do projeto).
 - [x] **[Atendido]** Configurar `ruff-check` com `--fix`.
 - [x] **[Atendido]** Configurar `ruff-format`.
-- [x] **[Atendido]** Configurar `pip-audit` para auditar o projeto, com `args: ["."]` ou exportação do lockfile e `-r`.
-- [ ] **[A verificar]** Confirmar que o README informa qual estratégia de auditoria foi escolhida e por quê (§6.2).
+- [x] **[Atendido]** Configurar `pip-audit` para auditar a exportação do `uv.lock`: script com `uv export --locked`, arquivo temporário, `-r`, hashes obrigatórios e sem nova resolução pelo pip.
+- [x] **[Atendido]** README informa a estratégia e sua justificativa: auditar as versões travadas, correspondentes à instalação sincronizada, em vez de resolver novamente as faixas do `pyproject.toml`.
 - [x] **[Atendido]** Configurar `conventional-pre-commit` no estágio `commit-msg`.
 - [x] **[Atendido]** Configurar `default_install_hook_types: [pre-commit, commit-msg]`.
 - [x] **[Atendido]** Configurar hook local `uv run manage.py check`.
@@ -246,6 +246,10 @@ Recomendação de implementação (não obrigatória): comando `seed` idempotent
 - [x] **[Atendido]** Confirmar `show_missing = true` em `pyproject.toml`.
 - [x] **[Atendido]** Executar `pre-commit run --all-files` com sucesso no commit avaliado.
 - [x] **[Atendido]** Executar novamente `pre-commit run --all-files` com todo o sistema implementado: passou na revalidação de `dc89c69`.
+
+A atualização da auditoria em 09/12 passou nos três testes novos e no hook
+real, sem vulnerabilidades conhecidas. A esteira completa passou, com 99% de
+cobertura; os 131 testes também passaram embaralhados com seed `1766264253`.
 
 Configuração de referência da especificação (§6.5):
 
@@ -290,8 +294,8 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 128 testes em PostgreSQL no commit `dc89c69`. SQLite não valida os advisory locks.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 128 testes passaram em 08/12/2026 com seed `6629865421` (PostgreSQL).
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: suíte ampliada para 131 testes, com esteira completa passando em 09/12/2026. SQLite não valida os advisory locks.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 131 testes passaram em 09/12/2026 com seed `1766264253` (PostgreSQL).
 - [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 99%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
@@ -393,7 +397,7 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [ ] **[Condicional]** Informar token de teste, caso exista API que o utilize.
 - [x] **[Atendido]** Documentar recusas de US1, US2, US5 e US8, com cenários, arquivos, funções e testes na tabela do README.
 - [x] **[Atendido]** Explicar como o pipeline valida mensagens de commit.
-- [ ] **[Pendente]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2).
+- [x] **[Atendido]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2), com comando para executar o hook no README.
 - [x] **[Atendido]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
 - [x] **[Atendido]** Incluir no README o link da proposta no Google Drive, informado pelo integrante em 09/12/2026, além da cópia versionada. Pendências de aprovação consideradas resolvidas conforme a declaração registrada na seção 2.
 - [x] **[Atendido]** Informar quais histórias foram implementadas: README lista as dez USs, sem histórias excluídas do escopo, e descreve o fluxo da US07.
@@ -414,9 +418,9 @@ Observação adicional da devolutiva: substituir `Add your description here` no 
 - [x] **[Atendido]** Criar diretório `docs/` e versionar planos e specs usados: planos das US08/US10, US05/US06/US09 e US04/US07, além das specs das dez histórias.
 - [ ] **[Condicional]** Incluir em `docs/` quebras de tarefas e documentos de arquitetura gerados por IA, quando utilizados.
 - [x] **[Atendido]** Manter `PROMPTS.md`, ampliado com os registros das implementações e ajustes posteriores à devolutiva.
-- [x] **[Atendido]** `PROMPTS.md` inclui as implementações, a revisão documental de 08/12 e a inclusão do link e resolução da aprovação em 09/12, com avaliações registradas.
+- [x] **[Atendido]** `PROMPTS.md` inclui as implementações e revisões anteriores, além da mudança da auditoria para exportação do lock, aceita como veio pelo integrante.
 - [x] **[Atendido]** Registrar data, integrante, assunto, prompt e resultado nas entradas atuais.
-- [x] **[Atendido]** Registrar a avaliação real nas entradas: revisão documental de 08/12 e atualização da proposta em 09/12 aceitas como vieram pelo integrante.
+- [x] **[Atendido]** Registrar a avaliação real nas entradas: entregas anteriores e mudança da auditoria em 09/12 aceitas como vieram pelo integrante.
 - [x] **[Atendido]** Não incluir credenciais nos arquivos de IA, conforme avaliação de 04/12.
 - [ ] **[A verificar]** Revalidar ausência de chaves de API, tokens e senhas reais nos artefatos de IA; usar valores de exemplo no `.env.example` quando necessário.
 - [ ] **[Pendente]** Garantir que cada integrante saiba explicar qualquer parte do código produzido com auxílio de IA.
@@ -472,13 +476,13 @@ Executar esta seção após concluir as funcionalidades, e não usar os resultad
 - [x] **[Atendido]** As permissões dos três papéis funcionam e estão testadas.
 - [x] **[Atendido]** Dependências travadas e migrations versionadas e atualizadas em `dc89c69`.
 - [x] **[Atendido]** Testes unitários e de integração separados, sem skips, independentes do banco de desenvolvimento.
-- [x] **[Atendido]** Suíte normal e suíte com `--shuffle` passando: 128 testes, seed `6629865421`.
-- [x] **[Atendido]** Cobertura acima de 95% com a configuração exigida: 99% em `dc89c69`.
-- [x] **[Atendido]** Pre-commit passando em todos os arquivos na revalidação de `dc89c69`; repetir após as próximas alterações.
+- [x] **[Atendido]** Suíte normal pela esteira e suíte com `--shuffle` passando na atualização da auditoria em 09/12: 131 testes, seed `1766264253`.
+- [x] **[Atendido]** Cobertura acima de 95% com a configuração exigida: 99% na atualização da auditoria em 09/12.
+- [x] **[Atendido]** Pre-commit passando em todos os arquivos na atualização da auditoria em 09/12; repetir após as próximas alterações.
 - [x] **[Atendido]** Clone limpo local sobe via Compose com banco novo e sem `.env`, conforme os limites registrados acima.
 - [x] **[Atendido]** Dados iniciais carregam pelo comando documentado, sem duplicação em duas cargas.
-- [ ] **[Parcial]** README atualizado com o link e a resolução declarada da aprovação da proposta; faltam a escolha das cinco histórias e a justificativa do pip-audit.
-- [x] **[Atendido]** Artefatos de IA, planos e specs presentes; atualização da proposta em 09/12 registrada nesta entrega com resultado `aceito como veio`.
+- [ ] **[Parcial]** README atualizado com a proposta e a justificativa da auditoria do lock; falta preencher as cinco histórias da apresentação.
+- [x] **[Atendido]** Artefatos de IA, planos e specs presentes; script e testes da nova auditoria registrados nesta entrega, com resultado `aceito como veio`.
 - [x] **[Atendido]** Histórico de contribuição real dos dois integrantes presente no `main`.
 - [ ] **[Parcial]** Assinaturas conferidas: 48/49 verificadas; falta tratar o commit `233b20a` com o professor.
 - [ ] **[Parcial]** Dez histórias e PR #2 integrados; após o commit local, os ajustes documentais desta revisão ainda precisam ser enviados ao remoto e validados no CI.

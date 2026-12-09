@@ -416,6 +416,11 @@ uv run coverage report
 
 ### Validação integrada mais recente
 
+Na atualização da auditoria em 09/12/2026, os três testes novos passaram e a
+suíte chegou a 131 testes, passando também com `--shuffle`, seed `1766264253`.
+A cobertura permaneceu em 99% e `pre-commit run --all-files` passou. O hook
+real auditou a exportação do lock sem encontrar vulnerabilidades conhecidas.
+
 A análise do commit `dc89c69`, na `main`, em 08/12/2026 confirmou os resultados
 abaixo. São evidências daquele commit; o pipeline do commit final e o estado
 no momento da apresentação ainda precisam ser conferidos.
@@ -514,11 +519,41 @@ do uv disponível no `PATH`.
 | --- | --- | --- |
 | `ruff-check` | Ruff `v0.17.5`, com `--fix` | Analisa o código Python e aplica as correções automáticas disponíveis. |
 | `ruff-format` | Ruff `v0.17.5` | Formata o código Python. |
-| `pip-audit` | `v2.10.1`, com argumento `.` | Audita as dependências do projeto em busca de vulnerabilidades conhecidas. |
+| `pip-audit` | `v2.10.1`, via `sh scripts/auditar_dependencias.sh` | Exporta o `uv.lock` e audita as versões travadas com `-r`, hashes obrigatórios e sem nova resolução pelo pip. |
 | `django-check` | `sh scripts/com_postgres.sh uv run manage.py check` | Executa as verificações de configuração do Django. |
 | `django-migrations` | `sh scripts/com_postgres.sh uv run manage.py makemigrations --check` | Detecta alterações nos modelos que exigem novas migrations. |
 | `coverage` | Testes e relatório via `scripts/com_postgres.sh` | Executa os testes Django e exige cobertura mínima de 95%. |
 | `conventional-pre-commit` | `v4.5.0`, estágio `commit-msg` | Valida a mensagem conforme Conventional Commits. |
+
+### Estratégia de auditoria das dependências
+
+O hook usa [scripts/auditar_dependencias.sh](scripts/auditar_dependencias.sh)
+para exportar o `uv.lock` para um arquivo temporário no formato
+`requirements.txt`. A exportação usa `uv export --locked --format requirements.txt --no-emit-project`,
+mantendo as versões exatas, as dependências indiretas e os hashes do lock.
+`--locked` faz a checagem falhar se o lock estiver desatualizado, sem atualizá-lo
+durante a auditoria. O pacote local DashCast não é incluído na lista de
+dependências externas.
+
+Escolhemos essa estratégia porque ela é mais fiel ao que está de fato
+instalado após `uv sync --locked`: audita as versões travadas no projeto.
+Ao usar `pip-audit .`, as faixas do `pyproject.toml`, como `django>=6.1.3`, são
+resolvidas novamente e podem selecionar versões diferentes das usadas pela
+aplicação. A exportação segue os grupos padrão do uv e os marcadores de
+ambiente presentes no lock; pressupõe que a instalação foi sincronizada com
+esse mesmo lock.
+
+O `pip-audit` recebe o arquivo com `--require-hashes --disable-pip -r`, para
+auditar os requisitos fixados sem fazer outra resolução de dependências.
+O arquivo é removido ao terminar, inclusive em caso de falha. Não há
+`requirements.txt` mantido manualmente nem mudança nas dependências do projeto.
+O mesmo hook roda localmente e no CI. Para executar somente essa checagem:
+
+```bash
+pre-commit run pip-audit --all-files
+```
+
+### Checagens Django e cobertura
 
 As verificações Django e de cobertura usam `language: system` e
 `pass_filenames: false`: executam os comandos do projeto via uv sem receber uma

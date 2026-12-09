@@ -551,3 +551,23 @@ e as pendências relacionadas foram marcadas como resolvidas, com essa base
 declaratória identificada na documentação.
 
 Resultado: aceito como veio.
+
+## 2026-12-09 — Arthur Araujo — auditoria das dependências exportadas do lock
+
+Prompt:
+> mude o nosso pip-audit para a estrategia do export e coloque no readme a justificativa de que é mais fiel a realidade do que esta de fato instalado, ao inves de um range
+
+Entrega: hook da versão existente do pip-audit executa um script que exporta
+o `uv.lock` com `--locked` para um arquivo temporário e audita os requisitos
+com hashes obrigatórios, sem nova resolução pelo pip. O script remove a
+exportação ao terminar e propaga falhas. README, checklist e resumo de
+pendências atualizados; dependências e lock preservados.
+
+Validação TDD: os três testes novos falharam inicialmente pela ausência do
+script. Cobrem versões do lock sem alterá-lo, falha da auditoria, lock
+desatualizado e remoção da exportação temporária. Os três passaram após a
+implementação. Auditoria real sem vulnerabilidades conhecidas, esteira
+completa passando, cobertura de 99% e 131 testes passando com `--shuffle`,
+seed `1766264253`. Links da documentação e sintaxe do shell conferidos.
+
+Resultado: aceito como veio.

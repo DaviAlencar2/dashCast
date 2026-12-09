@@ -14,7 +14,8 @@ repos:
     rev: v2.10.1
     hooks:
       - id: pip-audit
-        args: ["."]
+        entry: sh scripts/auditar_dependencias.sh
+        pass_filenames: false
 
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0 # use: pre-commit autoupdate
