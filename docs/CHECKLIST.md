@@ -4,10 +4,11 @@
 **Entrega e apresentação:** 09/12/2026, às 14h40  
 **Repositório:** `DaviAlencar2/dashCast`  
 **Referência da avaliação:** commit `e46b3e9af2`, ramo `main`, em 04/12/2026 às 14h07.
+**Revalidação técnica:** commit `dc89c69`, ramo `main`, em 08/12/2026.
 
 ## Como utilizar
 
-- `[x]` **[Atendido]**: requisito considerado atendido na devolutiva de 04/12; deve ser preservado e revalidado na entrega.
+- `[x]` **[Atendido]**: requisito com evidência na devolutiva ou nas revalidações registradas; deve ser preservado e revalidado na entrega.
 - `[ ]` **[Parcial]**: há evidência de atendimento incompleto ou insuficiente na devolutiva.
 - `[ ]` **[Pendente]**: requisito ainda não atendido ou ação necessária sem evidência de conclusão.
 - `[ ]` **[A verificar]**: confirmação necessária, resultado contraditório ou validação final ainda não realizada.
@@ -16,7 +17,29 @@
 
 Os rótulos são textuais para preservar a compatibilidade com checkboxes nativos do GitHub. Ao concluir um item, marque `[x]` e atualize seu rótulo. Não foram atribuídos percentuais individuais de conclusão sem evidência.
 
-O checklist combina a especificação do professor (§§4–14) e a devolutiva do DashCast (p. 1–7). Não representa uma nova auditoria do repositório. O objetivo é concluir as dez histórias, não apenas as cinco demonstradas.
+O checklist combina a especificação do professor (§§4–14), a devolutiva do DashCast (p. 1–7) e as revalidações identificadas abaixo. Os totais de **Situação inicial** preservam o diagnóstico de 04/12 e não são contagens atuais. O objetivo é concluir as dez histórias, não apenas as cinco demonstradas.
+
+### Evidências da revalidação de 08/12
+
+No commit `dc89c69`, os 128 testes passaram em PostgreSQL, com 99% de cobertura,
+e passaram também com `--shuffle`, seed `6629865421`. `uv sync --locked` e
+`pre-commit run --all-files` passaram, incluindo checagens Django e migrations.
+O [CI desse commit](https://github.com/DaviAlencar2/dashCast/actions/runs/48199001611)
+concluiu com sucesso.
+
+Um clone local limpo subiu no Compose isolado `dashcast-auditoria`, com volume
+novo, sem `.env`, e páginas e estáticos responderam HTTP 200 na porta 18008.
+Duas cargas de demonstração mantiveram 74 contas, seis canais e seis lives,
+sem duplicação. O ambiente temporário foi encerrado. A execução foi nesta
+máquina, com possibilidade de imagens em cache; outro computador e a
+conferência visual das dez histórias não foram revalidados nessa análise.
+Os comandos e limites estão no [README](../README.md#validação-integrada-mais-recente).
+
+O histórico da `main` contém código e testes dos dois integrantes. Dos 49
+commits consultados no GitHub, 48 estavam verificados; o primeiro, `233b20a`,
+permanece sem assinatura. O PR #2 e os PRs das dez histórias foram integrados.
+Estas evidências não antecipam o CI do próximo commit nem as confirmações do
+Classroom, da máquina do colega ou da apresentação.
 
 ## 1. Critérios eliminatórios (§12)
 
@@ -25,11 +48,11 @@ O checklist combina a especificação do professor (§§4–14) e a devolutiva d
 Todos devem estar atendidos no momento da apresentação, independentemente dos demais critérios.
 
 - [ ] **[A verificar]** Pipeline do GitHub Actions verde no commit final.
-- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL com 119 testes na implementação da US7 em 08/12/2026. Revalidar ao acrescentar funcionalidades.
-- [ ] **[A verificar]** Commits de ambos os integrantes presentes no ramo principal na entrega.
-- [ ] **[Pendente]** Sistema sobe em máquina limpa com `docker compose up`, seguindo o README.
+- [x] **[Atendido]** Cobertura real acima de 95%, medida conforme §6.5, com `fail_under = 95` ou superior: 99% em PostgreSQL com 128 testes no commit `dc89c69`. Revalidar ao acrescentar funcionalidades.
+- [x] **[Atendido]** Commits de ambos os integrantes presentes no ramo principal: confirmados na `main` em `dc89c69`.
+- [ ] **[Parcial]** Sistema sobe com `docker compose up` em clone limpo local, com banco novo e sem `.env`; falta comprovar a execução em máquina limpa, sem depender do ambiente já instalado.
 
-**Atenção:** a devolutiva registra pipeline verde e commits de ambos os integrantes, mas não existe Compose no commit avaliado. Os 100% de cobertura referem-se ao esqueleto do Django, sem testes ou código de domínio, e não comprovam o atendimento do requisito final.
+**Diagnóstico histórico de 04/12:** a devolutiva registra pipeline verde e commits de ambos os integrantes, mas não existia Compose naquele commit. Os 100% de cobertura eram do esqueleto do Django. A revalidação acima mede código de domínio e substitui essa evidência inicial para os itens técnicos atuais.
 
 ## 2. Proposta e escopo (§4)
 
@@ -40,16 +63,16 @@ Todos devem estar atendidos no momento da apresentação, independentemente dos 
 - [x] **[Atendido]** Definir dez histórias de usuário.
 - [x] **[Atendido]** Garantir pelo menos duas histórias por papel (Espectador: 4; Moderador: 3; Streamer: 3).
 - [x] **[Atendido]** Incluir pelo menos três histórias com critérios de recusa (a proposta tem quatro: US1, US2, US5 e US8).
-- [ ] **[A verificar]** Confirmar que a proposta contém nome, finalidade, descrição dos papéis, nomes completos, usuários GitHub e link do repositório, e que está acessível ao professor.
+- [ ] **[Parcial]** A proposta versionada contém nome, finalidade, papéis, nomes completos, usuários GitHub e link do repositório; falta confirmar o acesso do professor à versão submetida.
 - [x] **[Atendido]** Identificar os usuários GitHub de todos os integrantes.
-- [ ] **[Pendente]** Manter as dez histórias no formato papel, ação e objetivo, sem descrever funcionamento interno como história.
-- [ ] **[Pendente]** Garantir correspondência entre o sistema entregue e a proposta aprovada.
+- [x] **[Atendido]** Manter as dez histórias no formato papel, ação e objetivo, sem descrever funcionamento interno como história: proposta e `docs/historias-de-usuario.md` conferidos.
+- [ ] **[Parcial]** As dez histórias da proposta versionada possuem implementação e testes; falta confirmar a correspondência com o documento efetivamente aprovado no Classroom.
 
 ## 3. Implementação das histórias de usuário
 
 **Situação inicial:** Pendente: 42.
 
-Situação da devolutiva: 0/10 implementadas. Os subitens abaixo decompõem as histórias e as regras explicitadas na devolutiva; não determinam uma arquitetura específica.
+Situação histórica da devolutiva: 0/10 implementadas. Na revalidação de `dc89c69`, as dez possuem implementação e testes. Os subitens abaixo decompõem as histórias e as regras explicitadas na devolutiva; não determinam uma arquitetura específica.
 
 ### US1 — Enviar mensagem no chat (Espectador)
 
@@ -133,12 +156,12 @@ A validação conjunta da US4 e da US7 com o ajuste do painel passou em **128 te
 **Situação inicial:** Pendente: 7.
 
 - [x] **[Atendido]** Disponibilizar autenticação para os papéis previstos na proposta, com vínculos de moderação por canal.
-- [ ] **[Pendente]** Diferenciar o que Espectador, Moderador e Streamer podem visualizar e executar.
-- [ ] **[Pendente]** Aplicar as permissões no back-end, não apenas ocultar elementos na interface.
+- [x] **[Atendido]** Diferenciar os acessos e operações de Espectador, Moderador e Streamer, com permissões testadas nas interfaces e no servidor.
+- [x] **[Atendido]** Aplicar as permissões no back-end: verificações de dono e moderação nas operações, inclusive em requisições diretas.
 - [x] **[Atendido]** Respeitar o escopo do canal na concessão/revogação de moderação, timeout e modo lento, com testes de isolamento.
-- [ ] **[Pendente]** Disponibilizar interfaces funcionais para executar as dez histórias de ponta a ponta.
-- [ ] **[Pendente]** Garantir que as recusas não produzam alterações indevidas no banco.
-- [ ] **[Pendente]** Versionar os apps, models, views, URLs, templates e migrations necessários à implementação escolhida.
+- [x] **[Atendido]** Disponibilizar interfaces para as dez histórias, exercitadas pelos testes de integração; ensaio visual final permanece na seção 14.
+- [x] **[Atendido]** Garantir que as recusas não produzam alterações indevidas no banco, com asserções nos testes de envio, transmissão e moderação.
+- [x] **[Atendido]** Versionar os apps, models, views, URLs, templates e migrations: contas, transmissões, chat e reportes presentes na `main`.
 
 Os itens de integração acima são desdobramentos das histórias e dos critérios de autorização. A especificação não impõe nomes de apps, models ou mecanismo de comunicação em tempo real.
 
@@ -154,7 +177,7 @@ Os itens de integração acima são desdobramentos das histórias e dos critéri
 - [x] **[Atendido]** Garantir coerência entre o lockfile e o projeto (`uv sync --locked`).
 - [x] **[Atendido]** Adotar front-end com templates Django, conforme arquitetura identificada na devolutiva.
 - [x] **[Atendido]** Configurar o banco de dados: PostgreSQL 18 no Compose, no CI e na suíte que verifica advisory locks.
-- [ ] **[A verificar]** Revalidar instalação das dependências após a implementação completa.
+- [x] **[Atendido]** Revalidar instalação das dependências após a implementação completa: `uv sync --locked` passou em `dc89c69`; o build do clone também instalou o lock.
 
 Se o grupo mudar para front-end separado, passam a valer os seguintes requisitos condicionais:
 
@@ -178,7 +201,7 @@ Esses quatro itens não se aplicavam na avaliação de 04/12. Não é necessári
 - [x] **[Atendido]** Documentar portas e endereços no README.
 - [x] **[Atendido]** Entregar `.env.example` com valores fictícios funcionais de demonstração.
 - [x] **[Atendido]** Evitar que o avaliador precise inventar variáveis ou realizar configuração manual não prevista: Compose funciona com os valores de exemplo sem criar `.env`.
-- [ ] **[Pendente]** Validar o Compose a partir de um clone limpo, preferencialmente em outro computador e sem depender de imagens em cache.
+- [x] **[Atendido]** Validar o Compose a partir de um clone limpo: build e healthchecks passaram com volume novo no projeto `dashcast-auditoria`, sem `.env`. Validação local; repetir em outro computador e sem cache continua recomendado.
 
 Deploy público não é exigido.
 
@@ -193,11 +216,11 @@ Deploy público não é exigido.
 - [x] **[Atendido]** Criar pelo menos uma conta de teste para Streamer.
 - [x] **[Atendido]** Documentar usuários e senhas de demonstração no README.
 - [x] **[Atendido]** Disponibilizar volume de dados para as listagens e buscas existentes: 74 contas, seis canais com lives, seguidores, assinaturas e mensagens; simulador opcional de presença das contas fictícias.
-- [ ] **[Parcial]** Preparar cenário de slow mode e timeout para US1: contas e live disponíveis; ativação do slow e aplicação do timeout são feitas pelo fluxo documentado.
+- [x] **[Atendido]** Preparar cenário de slow mode e timeout para US1: contas, live e simulador disponíveis; o README descreve como ativar o slow e aplicar o timeout, sem cadastrar dados adicionais.
 - [x] **[Atendido]** Preparar cenário de chat apenas para assinantes para US2: duas lives restritas e contas com e sem assinatura ativa disponíveis na carga.
 - [x] **[Atendido]** Preparar cenário de moderador, streamer e espectador para US5.
 - [x] **[Atendido]** Preparar cenário de canal com sessão ao vivo ativa para US8.
-- [ ] **[Pendente]** Garantir que o avaliador não precise cadastrar manualmente os dados para demonstrar as funcionalidades.
+- [x] **[Atendido]** Garantir dados para demonstrar as funcionalidades sem cadastros manuais: `preparar_demo` cria contas, vínculos, lives e mensagens; as ações de moderação são executadas pelos fluxos documentados.
 - [x] **[Atendido]** Validar a carga em banco inicialmente vazio, na suíte Django e no projeto Compose isolado `dashcast-implementacao`.
 
 Recomendação de implementação (não obrigatória): comando `seed` idempotente, por exemplo `uv run manage.py seed`, utilizando contas fictícias exclusivas da demonstração.
@@ -218,9 +241,9 @@ Recomendação de implementação (não obrigatória): comando `seed` idempotent
 - [x] **[Atendido]** Configurar hook local `uv run manage.py makemigrations --check`.
 - [x] **[Atendido]** Configurar hook local que execute testes e relatório de cobertura.
 - [x] **[Atendido]** Configurar cobertura com `source = ["."]`, exclusões da especificação e `fail_under = 95`.
-- [ ] **[A verificar]** Confirmar `show_missing = true` na configuração final.
+- [x] **[Atendido]** Confirmar `show_missing = true` em `pyproject.toml`.
 - [x] **[Atendido]** Executar `pre-commit run --all-files` com sucesso no commit avaliado.
-- [ ] **[Pendente]** Executar novamente `pre-commit run --all-files` com todo o sistema implementado.
+- [x] **[Atendido]** Executar novamente `pre-commit run --all-files` com todo o sistema implementado: passou na revalidação de `dc89c69`.
 
 Configuração de referência da especificação (§6.5):
 
@@ -250,7 +273,7 @@ show_missing = true
 - [x] **[Atendido]** Publicar o resultado da cobertura.
 - [x] **[Atendido]** Documentar no README como o CI valida mensagens de commit.
 - [x] **[Atendido]** Pipeline verde no commit avaliado.
-- [ ] **[A verificar]** Revalidar pipeline no ramo principal após integrar todas as funcionalidades.
+- [x] **[Atendido]** Revalidar pipeline no ramo principal após integrar todas as funcionalidades: execução `48199001611` passou em `dc89c69`.
 - [ ] **[A verificar]** Garantir pipeline verde no commit entregue e no momento da apresentação.
 
 ## 10. Testes e cobertura (§8)
@@ -265,8 +288,8 @@ show_missing = true
 - [x] **[Atendido]** Separar testes unitários e de integração em diretórios ou arquivos identificáveis.
 - [x] **[Atendido]** Garantir que nenhum teste dependa do banco de desenvolvimento.
 - [x] **[Atendido]** Garantir que nenhum teste esteja marcado para ser pulado.
-- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 119 testes em PostgreSQL na implementação da US7 em 08/12/2026. SQLite não valida os advisory locks.
-- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 119 testes passaram em 08/12/2026 com seed `7293907633` (PostgreSQL).
+- [x] **[Atendido]** Garantir que a suíte execute efetivamente testes e passe por completo: 128 testes em PostgreSQL no commit `dc89c69`. SQLite não valida os advisory locks.
+- [x] **[Atendido]** Garantir que a suíte passe com `--shuffle`: 128 testes passaram em 08/12/2026 com seed `6629865421` (PostgreSQL).
 - [x] **[Atendido]** Garantir cobertura acima de 95% sobre o código de domínio implementado, conforme §6.5: total atual de 99%; revalidar nas próximas etapas.
 
 ### Recusas obrigatórias
@@ -287,10 +310,14 @@ A especificação exige pelo menos três histórias com recusa. A devolutiva ide
 
 ### Autorização
 
-- [ ] **[Pendente]** Testar operações permitidas aos papéis autorizados.
-- [ ] **[Pendente]** Testar operações recusadas aos papéis não autorizados.
-- [ ] **[Pendente]** Verificar a resposta nas operações de autorização.
-- [ ] **[Pendente]** Verificar o estado do banco após as operações de autorização, incluindo ausência de efeitos indevidos em recusas.
+- [x] **[Atendido]** Testar operações permitidas aos papéis autorizados.
+- [x] **[Atendido]** Testar operações recusadas aos papéis não autorizados.
+- [x] **[Atendido]** Verificar a resposta nas operações de autorização.
+- [x] **[Atendido]** Verificar o estado do banco após as operações de autorização, incluindo ausência de efeitos indevidos em recusas.
+
+Evidências nos testes de integração de transmissões, nas interfaces de
+moderação, em `apps/chat/tests/test_exclusao.py` e nos testes de reportes;
+todos fazem parte da suíte de 128 testes revalidada.
 
 ### Comandos de validação
 
@@ -314,15 +341,15 @@ uv run pre-commit run --all-files
 ### Requisitos obrigatórios
 
 - [x] **[Atendido]** Utilizar Conventional Commits (8/8 commits no padrão na avaliação).
-- [ ] **[Parcial]** Garantir assinatura Verified em todos os novos commits de ambos os integrantes.
-- [ ] **[A verificar]** Verificar situação do commit histórico sem selo Verified e alinhar eventual correção com o professor, sem reescrever o histórico unilateralmente.
+- [x] **[Atendido]** Garantir assinatura Verified nos commits posteriores ao primeiro: 48 commits verificados na consulta do histórico de `dc89c69`. Conferir novamente os próximos commits.
+- [ ] **[Parcial]** O commit inicial `233b20a` está sem assinatura; falta alinhar a situação com o professor, sem reescrever o histórico unilateralmente.
 - [x] **[Atendido]** Possuir commits de ambos os integrantes no ramo principal.
 - [x] **[Atendido]** Preservar autoria consistente: quem fez o trabalho assina o commit correspondente.
-- [ ] **[Pendente]** Garantir contribuição efetiva de Davi Leite Alencar Bezerra (`DaviAlencar2`) em código de domínio e testes.
-- [ ] **[Pendente]** Garantir contribuição efetiva de Arthur Felipe Araujo da Silva (`araujofs`) em código de domínio e testes.
-- [ ] **[Pendente]** Distribuir contribuições ao longo dos dias restantes, com histórico representativo do trabalho realizado.
-- [ ] **[Parcial]** Garantir participação de ambos em partes relevantes do sistema, sem limitar um integrante a configuração, documentação ou artefatos de IA.
-- [ ] **[Pendente]** Integrar ao `main` todo o trabalho válido que deve entrar na avaliação, incluindo o trabalho pendente do ramo `docs/especificacao` (PR #2), após revisão.
+- [x] **[Atendido]** Garantir contribuição efetiva de Davi Leite Alencar Bezerra (`DaviAlencar2`) em código de domínio e testes: envio, assinaturas, Super Chat, reportes e exclusão.
+- [x] **[Atendido]** Garantir contribuição efetiva de Arthur Felipe Araujo da Silva (`araujofs`) em código de domínio e testes: contas, canais, ciclo de transmissões, timeout, slow mode e moderação.
+- [x] **[Atendido]** Preservar histórico representativo do trabalho: há contribuições reais de implementação entre 06 e 08/12, além dos registros anteriores de configuração e documentação.
+- [x] **[Atendido]** Garantir participação de ambos em partes relevantes do sistema, incluindo regras de domínio e testes.
+- [x] **[Atendido]** Integrar ao `main` o trabalho das dez histórias e do ramo `docs/especificacao`: PR #2 e PRs de implementação integrados em `dc89c69`.
 - [ ] **[A verificar]** Confirmar que ambos conseguem explicar as contribuições próprias e do colega.
 
 ### Diagnóstico da contribuição em 04/12 (devolutiva, p. 6–7)
@@ -332,7 +359,7 @@ uv run pre-commit run --all-files
 | Davi | 1 (12%) | 1 (33%) | 0% | 15% | 0% |
 | Arthur | 7 (88%) | 2 (67%) | 0% | 51% | 100% |
 
-A devolutiva alerta que ambos só possuem alterações de configuração, documentação ou artefatos de IA. O índice considera commits, dias ativos e linhas alteradas em domínio e testes; a especificação também considera áreas trabalhadas, PRs e revisões. Não há percentual obrigatório de equilíbrio declarado. Não criar commits artificiais, atribuir trabalho de um ao outro ou usar contagem de linhas como objetivo isolado.
+Naquele momento, a devolutiva alertava que ambos só possuíam alterações de configuração, documentação ou artefatos de IA. O histórico atual inclui as implementações e os testes descritos acima. O índice considera commits, dias ativos e linhas alteradas em domínio e testes; a especificação também considera áreas trabalhadas, PRs e revisões. Não há percentual obrigatório de equilíbrio declarado. Não criar commits artificiais, atribuir trabalho de um ao outro ou usar contagem de linhas como objetivo isolado.
 
 ### Recomendações da especificação (§9.5)
 
@@ -353,27 +380,27 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [x] **[Atendido]** Repositório no ar desde 16/11/2026.
 - [x] **[Atendido]** README com título DashCast.
 - [x] **[Atendido]** Descrever claramente o propósito do sistema: chat e moderação de transmissões ao vivo.
-- [ ] **[Pendente]** Informar nome completo e usuário GitHub de Davi Leite Alencar Bezerra — `DaviAlencar2`.
-- [ ] **[Pendente]** Informar nome completo e usuário GitHub de Arthur Felipe Araujo da Silva — `araujofs`.
-- [ ] **[Pendente]** Documentar comando `docker compose up`.
-- [ ] **[Pendente]** Documentar portas de todas as partes do sistema.
-- [ ] **[Pendente]** Documentar comando de carga dos dados, se não for automática.
+- [x] **[Atendido]** Informar nome completo e usuário GitHub de Davi Leite Alencar Bezerra — `DaviAlencar2`.
+- [x] **[Atendido]** Informar nome completo e usuário GitHub de Arthur Felipe Araujo da Silva — `araujofs`.
+- [x] **[Atendido]** Documentar comando `docker compose up --build`.
+- [x] **[Atendido]** Documentar portas de todas as partes do sistema: HTTP em 8000, PostgreSQL interno em 5432 e banco de apoio local em 5434.
+- [x] **[Atendido]** Documentar comando de carga dos dados: `docker compose exec web python manage.py preparar_demo`.
 - [x] **[Atendido]** Documentar como executar testes.
 - [x] **[Atendido]** Documentar como consultar cobertura.
-- [ ] **[Pendente]** Informar contas de teste de Espectador, Moderador e Streamer, com usuários e senhas fictícios.
+- [x] **[Atendido]** Informar contas de teste de Espectador, Moderador e Streamer, com usuários e senhas fictícios.
 - [ ] **[Condicional]** Informar token de teste, caso exista API que o utilize.
-- [ ] **[Pendente]** Documentar recusas de US1, US2, US5 e US8 e indicar os arquivos/funções onde estão implementadas.
+- [x] **[Atendido]** Documentar recusas de US1, US2, US5 e US8, com cenários, arquivos, funções e testes na tabela do README.
 - [x] **[Atendido]** Explicar como o pipeline valida mensagens de commit.
 - [ ] **[Pendente]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2).
 - [x] **[Atendido]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
-- [ ] **[Pendente]** Incluir link da proposta aprovada.
-- [ ] **[Parcial]** Informar quais das dez histórias foram implementadas e quais ficaram de fora, se houver; README descreve os fluxos da US01, US02, US03, US08 e US10 e as recusas de envio ainda pendentes.
-- [ ] **[Pendente]** Listar as cinco histórias escolhidas para demonstração.
-- [ ] **[A verificar]** Revisar todas as instruções a partir de um clone limpo.
+- [ ] **[Parcial]** README referencia a proposta versionada; falta incluir o link do registro de aprovação no Classroom, ainda não fornecido.
+- [x] **[Atendido]** Informar quais histórias foram implementadas: README lista as dez USs, sem histórias excluídas do escopo, e descreve o fluxo da US07.
+- [ ] **[Pendente]** Preencher as cinco histórias escolhidas para demonstração: tabela com cinco vagas `A definir` preparada no README; seleção reservada ao grupo.
+- [ ] **[Parcial]** Subida e carga de demonstração conferidas em clone limpo local; falta revisar os demais passos de desenvolvimento e o roteiro visual completo nessa cópia.
 
 Observação adicional da devolutiva: substituir `Add your description here` no `pyproject.toml` por uma descrição real do DashCast.
 
-- [ ] **[Pendente]** Atualizar descrição padrão no `pyproject.toml`.
+- [x] **[Atendido]** Atualizar descrição padrão no `pyproject.toml`: chat e moderação de transmissões ao vivo por canal.
 
 ## 13. Artefatos de inteligência artificial (§13)
 
@@ -382,12 +409,12 @@ Observação adicional da devolutiva: substituir `Add your description here` no 
 - [x] **[Atendido]** Versionar arquivo de instruções do assistente (`AGENTS.md`).
 - [x] **[Atendido]** Manter arquivos de IA fora do `.gitignore`.
 - [ ] **[Condicional]** Versionar demais configurações, agentes, skills, comandos, scripts e prompts próprios utilizados pelo grupo, quando existirem.
-- [ ] **[Pendente]** Criar diretório `docs/` e versionar planos e specs gerados por IA efetivamente utilizados antes da implementação.
+- [x] **[Atendido]** Criar diretório `docs/` e versionar planos e specs usados: planos das US08/US10, US05/US06/US09 e US04/US07, além das specs das dez histórias.
 - [ ] **[Condicional]** Incluir em `docs/` quebras de tarefas e documentos de arquitetura gerados por IA, quando utilizados.
-- [x] **[Atendido]** Manter `PROMPTS.md` (3 entradas com linha de resultado na devolutiva).
-- [ ] **[Pendente]** Atualizar `PROMPTS.md` com os prompts relevantes que produzirem código, regras, modelos, testes ou configuração incorporados ao projeto.
-- [ ] **[Pendente]** Registrar data, integrante, assunto, prompt e resultado de cada entrada pertinente.
-- [ ] **[Pendente]** Indicar se o resultado foi aceito como veio, aceito com ajustes (descrevendo o ajuste) ou descartado.
+- [x] **[Atendido]** Manter `PROMPTS.md`, ampliado com os registros das implementações e ajustes posteriores à devolutiva.
+- [x] **[Atendido]** `PROMPTS.md` inclui os registros das implementações e desta revisão documental, avaliada como `aceito como veio` pelo integrante.
+- [x] **[Atendido]** Registrar data, integrante, assunto, prompt e resultado nas entradas atuais.
+- [x] **[Atendido]** Registrar a avaliação real nas entradas: revisão documental aceita como veio, assim como os aceites e ajustes já registrados nas entregas anteriores.
 - [x] **[Atendido]** Não incluir credenciais nos arquivos de IA, conforme avaliação de 04/12.
 - [ ] **[A verificar]** Revalidar ausência de chaves de API, tokens e senhas reais nos artefatos de IA; usar valores de exemplo no `.env.example` quando necessário.
 - [ ] **[Pendente]** Garantir que cada integrante saiba explicar qualquer parte do código produzido com auxílio de IA.
@@ -406,8 +433,8 @@ Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-i
 ### Preparação
 
 - [ ] **[A verificar]** Escolher cinco histórias representativas do funcionamento do sistema, não apenas telas de cadastro.
-- [ ] **[A verificar]** Registrar as cinco histórias no README.
-- [ ] **[A verificar]** Preparar os dados de demonstração e as contas dos três papéis.
+- [ ] **[A verificar]** Preencher as cinco histórias na tabela reservada no README.
+- [x] **[Atendido]** Preparar os dados de demonstração e as contas dos três papéis: carga revalidada em banco novo; preparar novamente no ambiente da apresentação.
 - [ ] **[A verificar]** Preparar-se para demonstrar uma sexta história, caso solicitada.
 - [ ] **[A verificar]** Preparar todos os quatro cenários de recusa da proposta, ainda que apenas um seja demonstrado obrigatoriamente.
 - [ ] **[A verificar]** Ensaiar apresentação dentro dos 20 minutos, com margem para perguntas.
@@ -439,20 +466,20 @@ Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-i
 Executar esta seção após concluir as funcionalidades, e não usar os resultados do esqueleto inicial como evidência final.
 
 - [ ] **[A verificar]** Todas as dez histórias funcionam e correspondem à proposta aprovada.
-- [ ] **[A verificar]** As quatro histórias com recusa possuem regras e testes de sucesso e recusa.
-- [ ] **[A verificar]** As permissões dos três papéis funcionam e estão testadas.
-- [ ] **[A verificar]** Dependências travadas e migrations versionadas e atualizadas.
-- [ ] **[A verificar]** Testes unitários e de integração separados, sem skips, independentes do banco de desenvolvimento.
-- [ ] **[A verificar]** Suíte normal e suíte com `--shuffle` passando.
-- [ ] **[A verificar]** Cobertura acima de 95% com a configuração exigida.
-- [ ] **[A verificar]** Pre-commit passando em todos os arquivos.
-- [ ] **[A verificar]** Clone limpo sobe via `docker compose up`.
-- [ ] **[A verificar]** Dados iniciais carregam automaticamente ou pelo comando documentado.
-- [ ] **[A verificar]** README completo e atualizado.
-- [ ] **[A verificar]** Artefatos de IA, planos, specs e PROMPTS.md atualizados e versionados.
-- [ ] **[A verificar]** Histórico de contribuição real dos dois integrantes presente no `main`.
-- [ ] **[A verificar]** Commits assinados conferidos; eventual exceção histórica tratada com o professor.
-- [ ] **[A verificar]** Nenhum trabalho necessário permanece exclusivamente em ramo não integrado.
+- [x] **[Atendido]** As quatro histórias com recusa possuem regras e testes de sucesso e recusa.
+- [x] **[Atendido]** As permissões dos três papéis funcionam e estão testadas.
+- [x] **[Atendido]** Dependências travadas e migrations versionadas e atualizadas em `dc89c69`.
+- [x] **[Atendido]** Testes unitários e de integração separados, sem skips, independentes do banco de desenvolvimento.
+- [x] **[Atendido]** Suíte normal e suíte com `--shuffle` passando: 128 testes, seed `6629865421`.
+- [x] **[Atendido]** Cobertura acima de 95% com a configuração exigida: 99% em `dc89c69`.
+- [x] **[Atendido]** Pre-commit passando em todos os arquivos na revalidação de `dc89c69`; repetir após as próximas alterações.
+- [x] **[Atendido]** Clone limpo local sobe via Compose com banco novo e sem `.env`, conforme os limites registrados acima.
+- [x] **[Atendido]** Dados iniciais carregam pelo comando documentado, sem duplicação em duas cargas.
+- [ ] **[Parcial]** README atualizado; faltam a escolha das cinco histórias, a justificativa do pip-audit e o link de aprovação no Classroom.
+- [x] **[Atendido]** Artefatos de IA, planos e specs presentes; registro de prompts atualizado e revisão documental aceita como veio para versionamento nesta entrega.
+- [x] **[Atendido]** Histórico de contribuição real dos dois integrantes presente no `main`.
+- [ ] **[Parcial]** Assinaturas conferidas: 48/49 verificadas; falta tratar o commit `233b20a` com o professor.
+- [ ] **[Parcial]** Dez histórias e PR #2 integrados; após o commit local, os ajustes documentais desta revisão ainda precisam ser enviados ao remoto e validados no CI.
 - [ ] **[A verificar]** Pipeline verde no commit final do ramo principal.
 - [ ] **[A verificar]** Cinco histórias listadas e apresentação ensaiada por ambos.
 - [ ] **[A verificar]** Todos os quatro critérios eliminatórios da seção 1 atendidos.
@@ -462,4 +489,12 @@ Executar esta seção após concluir as funcionalidades, e não usar os resultad
 - `trabalho-final-especificacao.pdf`, Trabalho de Conclusão da Disciplina RAD, IFPB, 12 páginas, especialmente §§4–14.
 - `Devolutiva do trabalho final — DashCast.pdf`, avaliação de 04/12/2026, 7 páginas, especialmente p. 1 (pendências), p. 2–3 (histórias e recusas), p. 4–5 (esteira, testes, commits e README), p. 6–7 (contribuição, execução e observações).
 
-As histórias e recusas foram extraídas da devolutiva; o documento original da proposta do DashCast não foi usado como terceira fonte. Não foram adicionados requisitos como pagamento real de super chat, streaming de vídeo, WebSockets obrigatórios, deploy público ou arquitetura específica, pois não são estabelecidos pelos dois documentos consultados. Os subitens técnicos são decomposições para permitir acompanhamento, não novas exigências formais do professor. As marcações correspondem exclusivamente ao snapshot avaliado; as condições finais precisam ser verificadas novamente no repositório.
+As histórias e recusas foram extraídas da devolutiva. Na revalidação de 08/12,
+também foram consultados a proposta versionada em `docs/dashcast-especificacao.md`,
+o código, os testes, o README e o histórico da `main`. A consulta não comprova
+a aprovação no Classroom. Não foram adicionados requisitos como pagamento
+real de super chat, streaming de vídeo, WebSockets obrigatórios, deploy público
+ou arquitetura específica. Os subitens técnicos são decomposições para permitir
+acompanhamento, não novas exigências formais do professor. As evidências atuais
+estão vinculadas ao commit indicado; as condições finais precisam ser
+verificadas novamente na entrega. Veja o [resumo das pendências](PENDENCIAS.md).

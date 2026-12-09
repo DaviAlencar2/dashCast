@@ -511,3 +511,24 @@ Prompt:
 > pronto, vamos terminar a ultima us agora
 
 Resultado: aceito como veio
+
+## 2026-12-08 — Arthur Araujo — revisão da documentação e resumo das pendências
+
+Prompt:
+> corrija os pontos faltantes da documentacao mas no readme nao faca a lista das 5 historias mas deixe o placeholder pronto e nem faca a justificativa do pip audit, de resto pode dale
+>
+> crie um md listando essa possiveis pendencias ainda faltantes de maneira mais resumida pra identificar facil
+
+Contexto: análise do estado da `main` em `dc89c69`, com 128 testes passando em
+PostgreSQL, 99% de cobertura, seed `6629865421`, pre-commit e CI verdes, clone
+local limpo com Compose e carga repetida sem duplicação. A análise também
+consultou as assinaturas dos 49 commits e a integração dos PRs no GitHub.
+
+Entrega: README com integrantes, proposta versionada, resumo das dez USs,
+fluxo da US07, mapa das recusas, evidências e espaço para a seleção das cinco
+histórias; descrição do projeto em `pyproject.toml`; checklist atualizado e
+resumo em `docs/PENDENCIAS.md`. Aprovação no Classroom, justificativa do
+pip-audit, escolha das cinco histórias e confirmações externas permanecem
+pendentes, sem presumir conclusão.
+
+Resultado: aceito como veio.
