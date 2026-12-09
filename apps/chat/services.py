@@ -1,3 +1,4 @@
+from collections import deque
 from datetime import timedelta
 
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -6,7 +7,7 @@ from django.utils import timezone
 
 from apps.transmissoes.locks import bloquear_transmissao, bloquear_usuarios
 from apps.transmissoes.models import Transmissao
-from apps.transmissoes.moderacao import timeout_ativo
+from apps.transmissoes.moderacao import exigir_moderacao, timeout_ativo
 
 from .models import Assinatura, Mensagem
 
@@ -55,15 +56,20 @@ def motivo_recusa(usuario, transmissao, agora=None, *, super_chat=False):
     return None
 
 
+def _destaques_agendados(transmissao, agora):
+    return transmissao.mensagens.visiveis().filter(
+        destaque_inicio__gt=agora - DURACAO_DESTAQUE
+    )
+
+
 def destaques_ativos(transmissao, agora=None):
     if transmissao.encerrada_em is not None:
         return []
 
     agora = agora or timezone.now()
     return (
-        transmissao.mensagens.filter(
-            destaque_inicio__gt=agora - DURACAO_DESTAQUE, destaque_inicio__lte=agora
-        )
+        _destaques_agendados(transmissao, agora)
+        .filter(destaque_inicio__lte=agora)
         .select_related("autor")
         .order_by("destaque_inicio", "pk")
     )
@@ -71,7 +77,7 @@ def destaques_ativos(transmissao, agora=None):
 
 def _reservar_destaque(transmissao, agora):
     horarios = list(
-        transmissao.mensagens.filter(destaque_inicio__gt=agora - DURACAO_DESTAQUE)
+        _destaques_agendados(transmissao, agora)
         .order_by("-destaque_inicio", "-pk")
         .values_list("destaque_inicio", flat=True)[:VAGAS_CARROSSEL]
     )
@@ -80,6 +86,27 @@ def _reservar_destaque(transmissao, agora):
 
     # A mensagem que entrou primeiro entre as três últimas reservas libera a próxima vaga.
     return horarios[-1] + DURACAO_DESTAQUE
+
+
+def _reagendar_destaques(transmissao, agora):
+    agendados = _destaques_agendados(transmissao, agora).order_by(
+        "destaque_inicio", "pk"
+    )
+    fim_dos_ativos = [
+        inicio + DURACAO_DESTAQUE
+        for inicio in agendados.filter(destaque_inicio__lte=agora).values_list(
+            "destaque_inicio", flat=True
+        )
+    ]
+    vagas = deque([agora] * (VAGAS_CARROSSEL - len(fim_dos_ativos)) + fim_dos_ativos)
+    alterados = []
+    for mensagem in agendados.filter(destaque_inicio__gt=agora):
+        inicio = vagas.popleft()
+        vagas.append(inicio + DURACAO_DESTAQUE)
+        if mensagem.destaque_inicio != inicio:
+            mensagem.destaque_inicio = inicio
+            alterados.append(mensagem)
+    Mensagem.objects.bulk_update(alterados, ["destaque_inicio"])
 
 
 def enviar_mensagem(usuario, transmissao_id, texto, *, agora=None, super_chat=False):
@@ -107,3 +134,30 @@ def enviar_mensagem(usuario, transmissao_id, texto, *, agora=None, super_chat=Fa
             if super_chat
             else None,
         )
+
+
+def excluir_mensagem(operador, transmissao_id, mensagem_id):
+    with transaction.atomic():
+        bloquear_transmissao(transmissao_id)
+        transmissao = (
+            Transmissao.objects.select_for_update(of=("self",))
+            .select_related("canal")
+            .get(pk=transmissao_id)
+        )
+        bloquear_usuarios(transmissao.canal_id, [operador.pk])
+        exigir_moderacao(operador, transmissao.canal)
+        mensagem = transmissao.mensagens.get(pk=mensagem_id)
+        if transmissao.encerrada_em is not None:
+            raise ValidationError("A transmissão foi encerrada.")
+        if mensagem.excluida_em is not None:
+            return False
+
+        agora = timezone.now()
+        mensagem.excluida_em = agora
+        mensagem.save(update_fields=["excluida_em"])
+        if (
+            mensagem.destaque_inicio is not None
+            and mensagem.destaque_inicio > agora - DURACAO_DESTAQUE
+        ):
+            _reagendar_destaques(transmissao, agora)
+        return True
