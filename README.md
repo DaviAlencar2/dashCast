@@ -7,6 +7,38 @@ O chat também permite restringir o envio a assinantes ativos.
 O projeto usa Python e Django, com ambiente e dependências gerenciados por
 [uv](https://docs.astral.sh/uv/).
 
+## Integrantes e proposta
+
+| Integrante | GitHub |
+| --- | --- |
+| Davi Leite Alencar Bezerra | [DaviAlencar2](https://github.com/DaviAlencar2) |
+| Arthur Felipe Araujo da Silva | [araujofs](https://github.com/araujofs) |
+
+A [proposta do DashCast no Google Drive](https://drive.google.com/file/d/1JvApZ6UtethuOhtzsqqVX2DUggUy4bk7/view)
+é a referência da proposta submetida. O grupo a considera aprovada, conforme
+declaração do integrante em 09/12/2026 de que não houve recusa do professor.
+A [cópia versionada](docs/dashcast-especificacao.md) contém os papéis e as dez
+histórias.
+
+## Histórias implementadas
+
+As dez histórias possuem implementação e testes; nenhuma ficou de fora do
+escopo versionado. Os fluxos estão descritos nas seções abaixo e os critérios
+detalhados ficam nas [specs](docs/specs/) e no [checklist](docs/CHECKLIST.md).
+
+| História | Papel | Comportamento entregue |
+| --- | --- | --- |
+| US1 | Espectador | Envio e atualização do chat, com recusas por slow mode e timeout. |
+| US2 | Espectador | Envio restrito a quem possui assinatura ativa do canal. |
+| US3 | Espectador | Super Chat com destaque, fila e limites por pessoa na transmissão. |
+| US4 | Espectador | Reporte de mensagem e consulta pela moderação. |
+| US5 | Moderador | Aplicação e remoção de timeout, com proteção do dono e dos moderadores. |
+| US6 | Moderador | Configuração do modo lento, com intervalo de 10 segundos. |
+| US7 | Moderador | Exclusão de mensagem do feed e do carrossel, preservando o registro. |
+| US8 | Streamer | Abertura de transmissão, com recusa de outra sessão ativa no canal. |
+| US9 | Streamer | Concessão e revogação de moderação por canal. |
+| US10 | Streamer | Encerramento da transmissão e preservação do histórico em leitura. |
+
 ## Execução com Docker Compose
 
 Pré-requisitos: Docker Engine com o plugin Compose, ou Docker Desktop.
@@ -88,6 +120,29 @@ para testar a presença real pelo feed. Esses comandos são para demonstração 
 
 ## Roteiro rápido para a apresentação
 
+### Histórias escolhidas para demonstração
+
+As cinco histórias escolhidas são **US1, US4, US5, US7 e US9**, nessa ordem.
+A **US8** fica como história extra. A divisão das falas e a preparação da
+apresentação são conduzidas diretamente pelos integrantes, fora desta sessão,
+e consideradas resolvidas conforme orientação do integrante em 09/12/2026.
+
+| Ordem | História | Cenário e conta utilizada |
+| --- | --- | --- |
+| 1 | US1 — Enviar mensagem no chat | `demo_espectador` envia; outra sessão acompanha a atualização do feed. |
+| 2 | US4 — Reportar mensagem ofensiva | `demo_espectador` reporta uma mensagem; `demo_moderador` consulta o reporte. |
+| 3 | US5 — Aplicar timeout | `demo_moderador` aplica timeout em `demo_espectador`, presente na sala; o envio pela conta punida é recusado. |
+| 4 | US7 — Excluir mensagem inadequada | `demo_moderador` exclui a mensagem reportada; a outra sessão confirma a remoção do feed e o reporte mantém o registro. |
+| 5 | US9 — Gerenciar moderadores | `demo_streamer` concede e revoga moderação de `demo_espectador_01`, seguidor sem timeout ativo. |
+| Extra | US8 — Iniciar transmissão | `demo_streamer` abre uma live em seu canal sem sessão ativa e demonstra a recusa de abertura duplicada. |
+
+Para preparar a US8, encerre a live existente do canal de demonstração antes
+de mostrar uma abertura permitida: a carga inicial já cria uma sessão ativa.
+O timeout da US5 deve atingir uma conta diferente da candidata à moderação
+na US9, conforme os cenários acima.
+
+### Preparação do ambiente
+
 1. Suba o app e prepare as contas, canais e mensagens:
 
    ```bash
@@ -122,6 +177,23 @@ Se estiver executando o Django com uv e o banco de apoio, use no segundo termina
 ```bash
 sh scripts/com_postgres.sh uv run manage.py simular_espectadores
 ```
+
+### Ordem da apresentação e ensaio
+
+A apresentação de 09/12/2026, às 14h40, dura 20 minutos, incluindo perguntas.
+Ambos os integrantes devem falar e conseguir explicar as regras, os testes e
+o código do colega. A preparação é tratada pelo grupo fora desta sessão; a
+sequência de referência é:
+
+1. Demonstrar as cinco histórias escolhidas de ponta a ponta.
+2. Mostrar uma recusa ao vivo e a mensagem apresentada ao usuário.
+3. Comparar os acessos de espectador, moderador e streamer.
+4. Executar os testes e apresentar o relatório de cobertura.
+5. Abrir o pipeline verde no GitHub.
+6. Mostrar o histórico de commits e os selos Verified.
+
+Deixar a US8, escolhida como história extra, e os cenários das quatro histórias
+com recusa preparados para perguntas. A validação do Compose é feita à parte.
 
 ## Desenvolvimento com uv e PostgreSQL
 
@@ -247,6 +319,26 @@ testes em PostgreSQL, com 99% de cobertura e seed `5961636777`. No Chromium,
 os reportes da mensagem comum e do Super Chat excluídos exibiram **Mensagem
 excluída**. O link do reporte da mensagem visível abriu a mensagem no chat.
 
+## Excluir mensagens — US07
+
+1. Entre como `demo_streamer` ou `demo_moderador` e abra o chat da live de
+   demonstração. Mantenha a mesma sala aberta como espectador em outra sessão.
+2. Use **Excluir** na mensagem comum ou no Super Chat que deseja remover.
+   O sistema informa **Mensagem excluída** após concluir a operação.
+3. Confira a remoção do feed na outra sessão, na próxima atualização de até
+   dois segundos. Se o Super Chat estiver no carrossel, ele também sai do topo
+   e a fila é reorganizada. A exclusão não devolve a cota de envio do autor.
+4. Se houver um reporte da mensagem, abra **Mensagens reportadas**. O painel
+   mantém os dados e identifica a mensagem como excluída.
+
+A operação exige permissão atual de dono ou moderador naquele canal e live
+ativa. Repetir a exclusão informa que a mensagem já foi excluída, preservando
+o primeiro horário. O registro permanece no banco com `excluida_em`; o chat
+deixa de exibi-lo. As regras estão em
+[`excluir_mensagem`](apps/chat/services.py) e os testes em
+[`test_exclusao.py`](apps/chat/tests/test_exclusao.py).
+Veja a [spec da US07](docs/specs/us07/SPEC.md).
+
 ## Moderação — US05, US06 e US09
 
 1. Em **Canais**, siga um canal. Seguir é diferente de assinar: não dá acesso
@@ -289,12 +381,34 @@ Os contratos e a ordem dos locks estão no
 As bibliotecas de navegador são servidas localmente, com versões, origens e
 licenças em [static/vendor](static/vendor/README.md).
 
-Os apps próprios ficam em `apps/contas/`, `apps/transmissoes/` e `apps/chat/`;
+Os apps próprios ficam em `apps/contas/`, `apps/transmissoes/`, `apps/chat/` e
+`apps/reportes/`;
 `config/` permanece na raiz. Templates compartilhados ficam em `templates/` e o tema
 escuro definido em [UI.md](docs/specs/UI.md) fica em `static/css/app.css`.
 O [plano](docs/plans/us08-us10/PLANO.md) registra o recorte desta entrega.
 
-## Testes desta etapa
+## Recusas obrigatórias e localização das regras
+
+As quatro histórias com recusa possuem cenários permitidos e recusados na
+suíte. Os exemplos abaixo usam as contas da carga de demonstração.
+
+| História | Como reproduzir a recusa | Regra no servidor | Testes |
+| --- | --- | --- | --- |
+| US1 — slow mode | Ative o modo lento como moderador e tente enviar antes dos 10 segundos de espera; após um envio permitido, tente outro imediatamente. O chat informa a espera. | `motivo_recusa` e `enviar_mensagem`, em [apps/chat/services.py](apps/chat/services.py); configuração em `configurar_slow`, em [apps/transmissoes/slow.py](apps/transmissoes/slow.py). | [test_slow.py](apps/transmissoes/tests/test_slow.py) e [test_integracao.py](apps/chat/tests/test_integracao.py). |
+| US1 — timeout | Mantenha `demo_espectador` na sala, aplique timeout como moderador e tente enviar por essa conta. O chat informa a punição ativa. | `motivo_recusa` e `enviar_mensagem`, em [apps/chat/services.py](apps/chat/services.py); consulta em `timeout_ativo`, em [apps/transmissoes/moderacao.py](apps/transmissoes/moderacao.py). | [test_slow.py](apps/transmissoes/tests/test_slow.py). |
+| US2 | Abra uma das lives restritas como `demo_espectador` e tente enviar. O chat informa que apenas assinantes ativos do canal podem enviar. Como `demo_assinante`, o envio é permitido, respeitando slow mode e timeout. | `motivo_recusa` e `enviar_mensagem`, em [apps/chat/services.py](apps/chat/services.py). | [test_unitarios.py](apps/chat/tests/test_unitarios.py) e [test_integracao.py](apps/chat/tests/test_integracao.py). |
+| US5 | Como moderador, tente aplicar timeout ao dono ou a outro moderador, inclusive por POST direto à rota. A operação recusa alvos protegidos e informa o motivo. | `aplicar_timeout` e `pode_moderar`, em [apps/transmissoes/moderacao.py](apps/transmissoes/moderacao.py). | [test_moderacao.py](apps/transmissoes/tests/test_moderacao.py). |
+| US8 | Como `demo_streamer`, com a live já ativa, acesse novamente a rota de abertura. O painel informa que já há uma transmissão ativa, sem criar outra. | `iniciar`, em [apps/transmissoes/views.py](apps/transmissoes/views.py), e `iniciar_transmissao`, em [apps/transmissoes/services.py](apps/transmissoes/services.py); constraint de `Transmissao`, em [models.py](apps/transmissoes/models.py). | [test_unitarios.py](apps/transmissoes/tests/test_unitarios.py) e [test_integracao.py](apps/transmissoes/tests/test_integracao.py). |
+
+A interface não autoriza timeout contra os alvos protegidos; a recusa da US5
+pode ser demonstrada também no teste
+`ModeracaoTests.test_aplicar_exige_live_presenca_e_alvo_nao_protegido`.
+Depois de aplicar uma punição ou configurar slow mode, remova o timeout e
+volte ao modo normal antes de comparar os demais envios. Na US8, a live ativa
+da carga já permite demonstrar a recusa; para mostrar uma abertura permitida,
+encerre a sessão existente antes de iniciar outra.
+
+## Testes e cobertura
 
 Os testes usam o runner do Django e banco de teste independente do banco local:
 
@@ -308,6 +422,36 @@ sh scripts/com_postgres.sh uv run manage.py test apps.transmissoes.tests.test_co
 sh scripts/com_postgres.sh uv run coverage run manage.py test
 uv run coverage report
 ```
+
+### Validação integrada mais recente
+
+Na atualização da auditoria em 09/12/2026, os três testes novos passaram e a
+suíte chegou a 131 testes, passando também com `--shuffle`, seed `1766264253`.
+A cobertura permaneceu em 99% e `pre-commit run --all-files` passou. O hook
+real auditou a exportação do lock sem encontrar vulnerabilidades conhecidas.
+
+A análise do commit `dc89c69`, na `main`, em 08/12/2026 confirmou os resultados
+abaixo. São evidências daquele commit; o pipeline do commit final e o estado
+no momento da apresentação ainda precisam ser conferidos.
+
+| Verificação | Resultado |
+| --- | --- |
+| Dependências | `uv sync --locked` passou. |
+| Testes no PostgreSQL | 128 testes passaram, sem skips. |
+| Ordem embaralhada | 128 testes passaram com seed `6629865421`. |
+| Cobertura | 99%, com `fail_under = 95` e `show_missing = true`. |
+| Esteira completa | `pre-commit run --all-files` passou, incluindo Ruff, pip-audit, Django, migrations e cobertura. |
+| CI da `main` | [Execução concluída com sucesso](https://github.com/DaviAlencar2/dashCast/actions/runs/48199001611). |
+| Clone limpo local | Compose isolado com banco e volume novos, sem `.env`; build, migrations e healthchecks passaram. Home, Sobre, CSS e JavaScript responderam HTTP 200 na porta temporária 18008. |
+| Dados iniciais | Duas execuções de `preparar_demo` no banco novo mantiveram 74 contas, seis canais e seis lives, sem duplicação. |
+
+O clone foi criado a partir do repositório local e executado nesta máquina;
+essa verificação não comprova execução em outro computador nem ausência de
+todas as imagens em cache. Repetir o roteiro na máquina da apresentação é
+recomendado. Não houve nova conferência visual das dez histórias nessa análise.
+Os registros abaixo preservam as validações anteriores de cada etapa.
+
+### Histórico das validações
 
 A validação inicial da US03 em 08/12/2026 executou 61 testes, com 98% de cobertura.
 Além dos fluxos de conta e transmissão, a suíte verifica envio, feed
@@ -384,11 +528,41 @@ do uv disponível no `PATH`.
 | --- | --- | --- |
 | `ruff-check` | Ruff `v0.17.5`, com `--fix` | Analisa o código Python e aplica as correções automáticas disponíveis. |
 | `ruff-format` | Ruff `v0.17.5` | Formata o código Python. |
-| `pip-audit` | `v2.10.1`, com argumento `.` | Audita as dependências do projeto em busca de vulnerabilidades conhecidas. |
+| `pip-audit` | `v2.10.1`, via `sh scripts/auditar_dependencias.sh` | Exporta o `uv.lock` e audita as versões travadas com `-r`, hashes obrigatórios e sem nova resolução pelo pip. |
 | `django-check` | `sh scripts/com_postgres.sh uv run manage.py check` | Executa as verificações de configuração do Django. |
 | `django-migrations` | `sh scripts/com_postgres.sh uv run manage.py makemigrations --check` | Detecta alterações nos modelos que exigem novas migrations. |
 | `coverage` | Testes e relatório via `scripts/com_postgres.sh` | Executa os testes Django e exige cobertura mínima de 95%. |
 | `conventional-pre-commit` | `v4.5.0`, estágio `commit-msg` | Valida a mensagem conforme Conventional Commits. |
+
+### Estratégia de auditoria das dependências
+
+O hook usa [scripts/auditar_dependencias.sh](scripts/auditar_dependencias.sh)
+para exportar o `uv.lock` para um arquivo temporário no formato
+`requirements.txt`. A exportação usa `uv export --locked --format requirements.txt --no-emit-project`,
+mantendo as versões exatas, as dependências indiretas e os hashes do lock.
+`--locked` faz a checagem falhar se o lock estiver desatualizado, sem atualizá-lo
+durante a auditoria. O pacote local DashCast não é incluído na lista de
+dependências externas.
+
+Escolhemos essa estratégia porque ela é mais fiel ao que está de fato
+instalado após `uv sync --locked`: audita as versões travadas no projeto.
+Ao usar `pip-audit .`, as faixas do `pyproject.toml`, como `django>=6.1.3`, são
+resolvidas novamente e podem selecionar versões diferentes das usadas pela
+aplicação. A exportação segue os grupos padrão do uv e os marcadores de
+ambiente presentes no lock; pressupõe que a instalação foi sincronizada com
+esse mesmo lock.
+
+O `pip-audit` recebe o arquivo com `--require-hashes --disable-pip -r`, para
+auditar os requisitos fixados sem fazer outra resolução de dependências.
+O arquivo é removido ao terminar, inclusive em caso de falha. Não há
+`requirements.txt` mantido manualmente nem mudança nas dependências do projeto.
+O mesmo hook roda localmente e no CI. Para executar somente essa checagem:
+
+```bash
+pre-commit run pip-audit --all-files
+```
+
+### Checagens Django e cobertura
 
 As verificações Django e de cobertura usam `language: system` e
 `pass_filenames: false`: executam os comandos do projeto via uv sem receber uma

@@ -511,3 +511,93 @@ Prompt:
 > pronto, vamos terminar a ultima us agora
 
 Resultado: aceito como veio
+
+## 2026-12-08 — Arthur Araujo — revisão da documentação e resumo das pendências
+
+Prompt:
+> corrija os pontos faltantes da documentacao mas no readme nao faca a lista das 5 historias mas deixe o placeholder pronto e nem faca a justificativa do pip audit, de resto pode dale
+>
+> crie um md listando essa possiveis pendencias ainda faltantes de maneira mais resumida pra identificar facil
+
+Contexto: análise do estado da `main` em `dc89c69`, com 128 testes passando em
+PostgreSQL, 99% de cobertura, seed `6629865421`, pre-commit e CI verdes, clone
+local limpo com Compose e carga repetida sem duplicação. A análise também
+consultou as assinaturas dos 49 commits e a integração dos PRs no GitHub.
+
+Entrega: README com integrantes, proposta versionada, resumo das dez USs,
+fluxo da US07, mapa das recusas, evidências e espaço para a seleção das cinco
+histórias; descrição do projeto em `pyproject.toml`; checklist atualizado e
+resumo em `docs/PENDENCIAS.md`. Aprovação no Classroom, justificativa do
+pip-audit, escolha das cinco histórias e confirmações externas permanecem
+pendentes, sem presumir conclusão.
+
+Resultado: aceito como veio.
+
+## 2026-12-09 — Arthur Araujo — link e aprovação da proposta
+
+Prompt:
+> https://drive.google.com/file/d/1JvApZ6UtethuOhtzsqqVX2DUggUy4bk7/view
+>
+> o professor nao negou, entao creio que a proposta pode ser considerada  aprovada sim, caso haja algum pendencia ainda relacionada a isso, bote como resolvido e bote os prompts gerados agora como aceitos como vieram
+
+Contexto: link fornecido em resposta à indicação de que faltava no README
+uma referência à proposta submetida no Classroom.
+
+Entrega: link incluído no README e pendências correspondentes ajustadas no
+checklist e em `docs/PENDENCIAS.md`. A ferramenta de navegação não conseguiu
+abrir o arquivo. Após o esclarecimento do integrante sobre a ausência de
+recusa do professor, a proposta passou a ser considerada aprovada pelo grupo
+e as pendências relacionadas foram marcadas como resolvidas, com essa base
+declaratória identificada na documentação.
+
+Resultado: aceito como veio.
+
+## 2026-12-09 — Arthur Araujo — auditoria das dependências exportadas do lock
+
+Prompt:
+> mude o nosso pip-audit para a estrategia do export e coloque no readme a justificativa de que é mais fiel a realidade do que esta de fato instalado, ao inves de um range
+
+Entrega: hook da versão existente do pip-audit executa um script que exporta
+o `uv.lock` com `--locked` para um arquivo temporário e audita os requisitos
+com hashes obrigatórios, sem nova resolução pelo pip. O script remove a
+exportação ao terminar e propaga falhas. README, checklist e resumo de
+pendências atualizados; dependências e lock preservados.
+
+Validação TDD: os três testes novos falharam inicialmente pela ausência do
+script. Cobrem versões do lock sem alterá-lo, falha da auditoria, lock
+desatualizado e remoção da exportação temporária. Os três passaram após a
+implementação. Auditoria real sem vulnerabilidades conhecidas, esteira
+completa passando, cobertura de 99% e 131 testes passando com `--shuffle`,
+seed `1766264253`. Links da documentação e sintaxe do shell conferidos.
+
+Resultado: aceito como veio.
+
+## 2026-12-09 — Arthur Araujo — histórias da apresentação e pendências restantes
+
+Prompt:
+> coloque como us para apresentacao: 1, 4, 5, 7, 9 e a 8 como extra, depois me diga o que ainda falta
+>
+> as falas e etc vao ser feitas fora desse contexto entao coloque como feito, considere o commit inicial valido, foi um errinho de nada, confira os artefatos de IA commite tudo agora, deixe apenas questao de hook e maquina limpa nas pendencias
+>
+> em checklist a questao dos prs fechados precisa ser colocada como atendida pois esse pr sera fechado e nao podera ser editado depois que for
+
+Entrega: README com US1, US4, US5, US7 e US9 como histórias principais e
+US8 como extra, cenários e contas sugeridos, sem atribuir as falas aos
+integrantes. Checklist e resumo das pendências atualizados; ensaio e
+preparação da US8 continuam pendentes. Consulta ao GitHub confirmou o CI
+verde da branch em `5d4bd87` e o PR #11 ainda aberto. Links locais, seções
+e diff conferidos; alteração somente documental.
+
+Fechamento: falas e preparação consideradas resolvidas por orientação do
+integrante, fora desta sessão; commit inicial mantido como exceção histórica
+aceita pelo integrante, sem atribuir assinatura ou aceite ao professor.
+Conferidos 29 artefatos rastreados de instruções, prompts, documentação e
+scripts: nenhum ignorado e nenhuma credencial real encontrada na inspeção.
+O resumo de pendências mantém somente hooks e máquina limpa. Commit autorizado.
+O item de integração da documentação foi marcado como atendido no próprio
+PR #11 para seu fechamento, conforme orientação do integrante, sem registrar
+um merge remoto como já observado.
+
+Resultado: aceito com ajustes — apresentação tratada fora desta sessão,
+commit inicial aceito como exceção histórica, artefatos de IA conferidos e
+resumo limitado às verificações de hooks e máquina limpa.

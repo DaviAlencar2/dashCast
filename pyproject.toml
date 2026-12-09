@@ -1,7 +1,7 @@
 [project]
 name = "dashcast"
 version = "0.1.0"
-description = "Add your description here"
+description = "Chat e moderação de transmissões ao vivo por canal."
 readme = "README.md"
 authors = [{ name = "DaviAlencar2", email = "davilt.alencar@gmail.com" }]
 requires-python = ">=3.14"
