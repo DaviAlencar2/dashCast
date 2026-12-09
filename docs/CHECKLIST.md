@@ -348,7 +348,7 @@ uv run pre-commit run --all-files
 
 - [x] **[Atendido]** Utilizar Conventional Commits (8/8 commits no padrão na avaliação).
 - [x] **[Atendido]** Garantir assinatura Verified nos commits posteriores ao primeiro: 48 commits verificados na consulta do histórico de `dc89c69`. Conferir novamente os próximos commits.
-- [ ] **[Parcial]** O commit inicial `233b20a` está sem assinatura; falta alinhar a situação com o professor, sem reescrever o histórico unilateralmente.
+- [x] **[Atendido]** Commit inicial `233b20a` considerado válido pelo integrante em 09/12 como exceção histórica. Permanece sem assinatura; o histórico não foi reescrito e não se atribui aceite ao professor.
 - [x] **[Atendido]** Possuir commits de ambos os integrantes no ramo principal.
 - [x] **[Atendido]** Preservar autoria consistente: quem fez o trabalho assina o commit correspondente.
 - [x] **[Atendido]** Garantir contribuição efetiva de Davi Leite Alencar Bezerra (`DaviAlencar2`) em código de domínio e testes: envio, assinaturas, Super Chat, reportes e exclusão.
@@ -356,7 +356,7 @@ uv run pre-commit run --all-files
 - [x] **[Atendido]** Preservar histórico representativo do trabalho: há contribuições reais de implementação entre 06 e 08/12, além dos registros anteriores de configuração e documentação.
 - [x] **[Atendido]** Garantir participação de ambos em partes relevantes do sistema, incluindo regras de domínio e testes.
 - [x] **[Atendido]** Integrar ao `main` o trabalho das dez histórias e do ramo `docs/especificacao`: PR #2 e PRs de implementação integrados em `dc89c69`.
-- [ ] **[A verificar]** Confirmar que ambos conseguem explicar as contribuições próprias e do colega.
+- [x] **[Atendido]** Preparação dos dois integrantes para explicar as contribuições próprias e do colega considerada resolvida por orientação do integrante; conduzida fora desta sessão.
 
 ### Diagnóstico da contribuição em 04/12 (devolutiva, p. 6–7)
 
@@ -401,7 +401,7 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [x] **[Atendido]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
 - [x] **[Atendido]** Incluir no README o link da proposta no Google Drive, informado pelo integrante em 09/12/2026, além da cópia versionada. Pendências de aprovação consideradas resolvidas conforme a declaração registrada na seção 2.
 - [x] **[Atendido]** Informar quais histórias foram implementadas: README lista as dez USs, sem histórias excluídas do escopo, e descreve o fluxo da US07.
-- [ ] **[Pendente]** Preencher as cinco histórias escolhidas para demonstração: tabela com cinco vagas `A definir` preparada no README; seleção reservada ao grupo.
+- [x] **[Atendido]** Registrar as cinco histórias escolhidas para demonstração no README: US1, US4, US5, US7 e US9; US8 como extra. Cenários e contas indicados; divisão das falas tratada pelo grupo fora desta sessão.
 - [ ] **[Parcial]** Subida e carga de demonstração conferidas em clone limpo local; falta revisar os demais passos de desenvolvimento e o roteiro visual completo nessa cópia.
 
 Observação adicional da devolutiva: substituir `Add your description here` no `pyproject.toml` por uma descrição real do DashCast.
@@ -414,17 +414,17 @@ Observação adicional da devolutiva: substituir `Add your description here` no 
 
 - [x] **[Atendido]** Versionar arquivo de instruções do assistente (`AGENTS.md`).
 - [x] **[Atendido]** Manter arquivos de IA fora do `.gitignore`.
-- [ ] **[Condicional]** Versionar demais configurações, agentes, skills, comandos, scripts e prompts próprios utilizados pelo grupo, quando existirem.
+- [x] **[Atendido]** Conferir as configurações e artefatos próprios existentes no repositório: `AGENTS.md`, `PROMPTS.md`, documentos de `docs/` e scripts rastreados. Não foram encontradas configurações adicionais de assistentes na inspeção das pastas usuais.
 - [x] **[Atendido]** Criar diretório `docs/` e versionar planos e specs usados: planos das US08/US10, US05/US06/US09 e US04/US07, além das specs das dez histórias.
-- [ ] **[Condicional]** Incluir em `docs/` quebras de tarefas e documentos de arquitetura gerados por IA, quando utilizados.
+- [x] **[Atendido]** Planos, divisão de histórias, specs e documentos de arquitetura existentes estão em `docs/` e rastreados pelo Git.
 - [x] **[Atendido]** Manter `PROMPTS.md`, ampliado com os registros das implementações e ajustes posteriores à devolutiva.
-- [x] **[Atendido]** `PROMPTS.md` inclui as implementações e revisões anteriores, além da mudança da auditoria para exportação do lock, aceita como veio pelo integrante.
+- [x] **[Atendido]** `PROMPTS.md` inclui as implementações, revisões e fechamento das histórias da apresentação, com a avaliação e os ajustes determinados pelo integrante.
 - [x] **[Atendido]** Registrar data, integrante, assunto, prompt e resultado nas entradas atuais.
-- [x] **[Atendido]** Registrar a avaliação real nas entradas: entregas anteriores e mudança da auditoria em 09/12 aceitas como vieram pelo integrante.
+- [x] **[Atendido]** Registrar a avaliação real nas entradas: entregas anteriores aceitas; histórias e fechamento documental aceitos com os ajustes solicitados pelo integrante.
 - [x] **[Atendido]** Não incluir credenciais nos arquivos de IA, conforme avaliação de 04/12.
-- [ ] **[A verificar]** Revalidar ausência de chaves de API, tokens e senhas reais nos artefatos de IA; usar valores de exemplo no `.env.example` quando necessário.
-- [ ] **[Pendente]** Garantir que cada integrante saiba explicar qualquer parte do código produzido com auxílio de IA.
-- [ ] **[Pendente]** Garantir que cada commit seja assinado por quem efetivamente responde por ele.
+- [x] **[Atendido]** Conferir os 29 artefatos rastreados de instruções, prompts, documentação e scripts em 09/12: nenhum ignorado por `git check-ignore --no-index -v`; não foram encontradas credenciais reais na busca por padrões de chaves, tokens e referências a senhas. Os valores locais identificados são fictícios de demonstração.
+- [x] **[Atendido]** Preparação de ambos para explicar o código com auxílio de IA considerada resolvida pelo integrante, fora desta sessão.
+- [x] **[Atendido]** Autoria e assinaturas conferidas no histórico; commit inicial sem assinatura aceito pelo integrante como exceção histórica, conforme seção 11.
 
 Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-insecure` em `config/settings.py`. O relatório não a classifica como critério eliminatório. Como melhoria de configuração, recomenda-se externalizar o valor real e fornecer configuração local de exemplo que funcione no Compose.
 
@@ -438,32 +438,37 @@ Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-i
 
 ### Preparação
 
-- [ ] **[A verificar]** Escolher cinco histórias representativas do funcionamento do sistema, não apenas telas de cadastro.
-- [ ] **[A verificar]** Preencher as cinco histórias na tabela reservada no README.
+Em 09/12, o integrante determinou considerar resolvidos os itens de falas,
+ensaio e preparação individual, conduzidos pelo grupo fora desta sessão.
+As marcações abaixo registram essa resolução e o roteiro preparado, sem
+afirmar que a apresentação ao professor já aconteceu.
+
+- [x] **[Atendido]** Escolher cinco histórias representativas: US1, US4, US5, US7 e US9, conforme seleção do integrante.
+- [x] **[Atendido]** Registrar as cinco histórias no README, com a US8 como extra, cenários e contas de demonstração.
 - [x] **[Atendido]** Preparar os dados de demonstração e as contas dos três papéis: carga revalidada em banco novo; preparar novamente no ambiente da apresentação.
-- [ ] **[A verificar]** Preparar-se para demonstrar uma sexta história, caso solicitada.
-- [ ] **[A verificar]** Preparar todos os quatro cenários de recusa da proposta, ainda que apenas um seja demonstrado obrigatoriamente.
-- [ ] **[A verificar]** Ensaiar apresentação dentro dos 20 minutos, com margem para perguntas.
-- [ ] **[A verificar]** Garantir que ambos os integrantes falem.
+- [x] **[Atendido]** US8 definida como sexta história, com preparação documentada; ensaio tratado pelo grupo fora desta sessão.
+- [x] **[Atendido]** Preparação das quatro histórias com recusa documentada e considerada resolvida pelo integrante.
+- [x] **[Atendido]** Ensaio dentro dos 20 minutos tratado fora desta sessão e considerado resolvido pelo integrante.
+- [x] **[Atendido]** Divisão das falas entre ambos tratada pelo grupo e considerada resolvida pelo integrante.
 
 ### Ordem obrigatória da demonstração
 
-- [ ] **[A verificar]** 1. Mostrar cinco histórias funcionando de ponta a ponta.
-- [ ] **[A verificar]** 2. Mostrar uma recusa acontecendo ao vivo, incluindo a mensagem apresentada ao usuário.
-- [ ] **[A verificar]** 3. Mostrar as diferenças entre os papéis e o que cada um pode ou não ver.
-- [ ] **[A verificar]** 4. Executar a suíte de testes ao vivo e mostrar o relatório de cobertura.
-- [ ] **[A verificar]** 5. Mostrar o pipeline verde no GitHub.
-- [ ] **[A verificar]** 6. Mostrar o histórico de commits com os selos Verified.
+- [x] **[Atendido]** 1. Roteiro para mostrar as cinco histórias de ponta a ponta preparado.
+- [x] **[Atendido]** 2. Roteiro para mostrar uma recusa e sua mensagem preparado.
+- [x] **[Atendido]** 3. Comparação dos papéis incluída no roteiro.
+- [x] **[Atendido]** 4. Execução dos testes e relatório de cobertura incluídos no roteiro.
+- [x] **[Atendido]** 5. Exibição do pipeline verde incluída no roteiro.
+- [x] **[Atendido]** 6. Histórico e assinaturas incluídos no roteiro, com a exceção histórica registrada na seção 11.
 
 ### Preparação individual para perguntas
 
-- [ ] **[A verificar]** Ambos conseguem explicar onde estão as regras de negócio e por que foram implementadas nesses locais.
-- [ ] **[A verificar]** Ambos conseguem explicar o fluxo de uma operação desde a interface até o banco.
+- [x] **[Atendido]** Preparação para explicar a localização e as decisões das regras de negócio tratada pelo grupo.
+- [x] **[Atendido]** Preparação para explicar o fluxo da interface ao banco tratada pelo grupo.
 - [ ] **[Condicional]** Ambos conseguem explicar o comportamento das mesmas operações pela API, caso exista.
-- [ ] **[A verificar]** Ambos conseguem identificar qual teste falharia se uma regra fosse removida ou alterada.
-- [ ] **[A verificar]** Ambos conseguem explicar o código produzido pelo colega e identificar sua autoria.
-- [ ] **[A verificar]** Ambos conseguem explicar a esteira, a medição de cobertura e a validação de commits.
-- [ ] **[A verificar]** Ambos estão preparados para interrupções e perguntas durante qualquer etapa da demonstração.
+- [x] **[Atendido]** Preparação para relacionar regras e testes tratada pelo grupo.
+- [x] **[Atendido]** Preparação para explicar o código do colega e sua autoria tratada pelo grupo.
+- [x] **[Atendido]** Preparação para explicar a esteira, cobertura e validação de commits tratada pelo grupo.
+- [x] **[Atendido]** Preparação para interrupções e perguntas tratada pelo grupo.
 
 ## 15. Verificação final da entrega
 
@@ -481,13 +486,13 @@ Executar esta seção após concluir as funcionalidades, e não usar os resultad
 - [x] **[Atendido]** Pre-commit passando em todos os arquivos na atualização da auditoria em 09/12; repetir após as próximas alterações.
 - [x] **[Atendido]** Clone limpo local sobe via Compose com banco novo e sem `.env`, conforme os limites registrados acima.
 - [x] **[Atendido]** Dados iniciais carregam pelo comando documentado, sem duplicação em duas cargas.
-- [ ] **[Parcial]** README atualizado com a proposta e a justificativa da auditoria do lock; falta preencher as cinco histórias da apresentação.
-- [x] **[Atendido]** Artefatos de IA, planos e specs presentes; script e testes da nova auditoria registrados nesta entrega, com resultado `aceito como veio`.
+- [x] **[Atendido]** README atualizado com proposta, justificativa da auditoria do lock e cinco histórias da apresentação, além da US8 extra. Falas tratadas pelo grupo fora desta sessão.
+- [x] **[Atendido]** Artefatos de IA, planos e specs conferidos; registro das histórias e fechamento documental atualizado com a avaliação e os ajustes do integrante.
 - [x] **[Atendido]** Histórico de contribuição real dos dois integrantes presente no `main`.
-- [ ] **[Parcial]** Assinaturas conferidas: 48/49 verificadas; falta tratar o commit `233b20a` com o professor.
-- [ ] **[Parcial]** Dez histórias e PR #2 integrados; após o commit local, os ajustes documentais desta revisão ainda precisam ser enviados ao remoto e validados no CI.
+- [x] **[Atendido]** Assinaturas conferidas no histórico de referência: 48/49 verificadas; `233b20a` aceito pelo integrante como exceção histórica, sem alterar sua assinatura ou atribuir aceite ao professor.
+- [ ] **[Parcial]** Dez histórias e PR #2 integrados; PR #11 da documentação ainda aberto em 09/12, com CI verde em `5d4bd87`. Seleção das histórias e fechamento documental revisados pelo integrante; publicação e integração remotas seguem o fluxo do repositório.
 - [ ] **[A verificar]** Pipeline verde no commit final do ramo principal.
-- [ ] **[A verificar]** Cinco histórias listadas e apresentação ensaiada por ambos.
+- [x] **[Atendido]** Cinco histórias listadas (US1, US4, US5, US7 e US9), com US8 extra; falas e ensaio considerados resolvidos pelo integrante e tratados fora desta sessão.
 - [ ] **[A verificar]** Todos os quatro critérios eliminatórios da seção 1 atendidos.
 
 ## Fontes e limites

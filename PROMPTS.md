@@ -571,3 +571,28 @@ completa passando, cobertura de 99% e 131 testes passando com `--shuffle`,
 seed `1766264253`. Links da documentação e sintaxe do shell conferidos.
 
 Resultado: aceito como veio.
+
+## 2026-12-09 — Arthur Araujo — histórias da apresentação e pendências restantes
+
+Prompt:
+> coloque como us para apresentacao: 1, 4, 5, 7, 9 e a 8 como extra, depois me diga o que ainda falta
+>
+> as falas e etc vao ser feitas fora desse contexto entao coloque como feito, considere o commit inicial valido, foi um errinho de nada, confira os artefatos de IA commite tudo agora, deixe apenas questao de hook e maquina limpa nas pendencias
+
+Entrega: README com US1, US4, US5, US7 e US9 como histórias principais e
+US8 como extra, cenários e contas sugeridos, sem atribuir as falas aos
+integrantes. Checklist e resumo das pendências atualizados; ensaio e
+preparação da US8 continuam pendentes. Consulta ao GitHub confirmou o CI
+verde da branch em `5d4bd87` e o PR #11 ainda aberto. Links locais, seções
+e diff conferidos; alteração somente documental.
+
+Fechamento: falas e preparação consideradas resolvidas por orientação do
+integrante, fora desta sessão; commit inicial mantido como exceção histórica
+aceita pelo integrante, sem atribuir assinatura ou aceite ao professor.
+Conferidos 29 artefatos rastreados de instruções, prompts, documentação e
+scripts: nenhum ignorado e nenhuma credencial real encontrada na inspeção.
+O resumo de pendências mantém somente hooks e máquina limpa. Commit autorizado.
+
+Resultado: aceito com ajustes — apresentação tratada fora desta sessão,
+commit inicial aceito como exceção histórica, artefatos de IA conferidos e
+resumo limitado às verificações de hooks e máquina limpa.

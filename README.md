@@ -122,16 +122,24 @@ para testar a presença real pelo feed. Esses comandos são para demonstração 
 
 ### Histórias escolhidas para demonstração
 
-**A preencher pelo grupo antes da apresentação.** A seleção das cinco histórias
-ainda não foi feita. Registrar o identificador da US, o cenário e quem apresenta.
+As cinco histórias escolhidas são **US1, US4, US5, US7 e US9**, nessa ordem.
+A **US8** fica como história extra. A divisão das falas e a preparação da
+apresentação são conduzidas diretamente pelos integrantes, fora desta sessão,
+e consideradas resolvidas conforme orientação do integrante em 09/12/2026.
 
-| Ordem | História | Cenário e conta utilizada | Integrante |
-| --- | --- | --- | --- |
-| 1 | A definir | A definir | A definir |
-| 2 | A definir | A definir | A definir |
-| 3 | A definir | A definir | A definir |
-| 4 | A definir | A definir | A definir |
-| 5 | A definir | A definir | A definir |
+| Ordem | História | Cenário e conta utilizada |
+| --- | --- | --- |
+| 1 | US1 — Enviar mensagem no chat | `demo_espectador` envia; outra sessão acompanha a atualização do feed. |
+| 2 | US4 — Reportar mensagem ofensiva | `demo_espectador` reporta uma mensagem; `demo_moderador` consulta o reporte. |
+| 3 | US5 — Aplicar timeout | `demo_moderador` aplica timeout em `demo_espectador`, presente na sala; o envio pela conta punida é recusado. |
+| 4 | US7 — Excluir mensagem inadequada | `demo_moderador` exclui a mensagem reportada; a outra sessão confirma a remoção do feed e o reporte mantém o registro. |
+| 5 | US9 — Gerenciar moderadores | `demo_streamer` concede e revoga moderação de `demo_espectador_01`, seguidor sem timeout ativo. |
+| Extra | US8 — Iniciar transmissão | `demo_streamer` abre uma live em seu canal sem sessão ativa e demonstra a recusa de abertura duplicada. |
+
+Para preparar a US8, encerre a live existente do canal de demonstração antes
+de mostrar uma abertura permitida: a carga inicial já cria uma sessão ativa.
+O timeout da US5 deve atingir uma conta diferente da candidata à moderação
+na US9, conforme os cenários acima.
 
 ### Preparação do ambiente
 
@@ -174,7 +182,8 @@ sh scripts/com_postgres.sh uv run manage.py simular_espectadores
 
 A apresentação de 09/12/2026, às 14h40, dura 20 minutos, incluindo perguntas.
 Ambos os integrantes devem falar e conseguir explicar as regras, os testes e
-o código do colega. O grupo deve ensaiar esta sequência:
+o código do colega. A preparação é tratada pelo grupo fora desta sessão; a
+sequência de referência é:
 
 1. Demonstrar as cinco histórias escolhidas de ponta a ponta.
 2. Mostrar uma recusa ao vivo e a mensagem apresentada ao usuário.
@@ -183,8 +192,8 @@ o código do colega. O grupo deve ensaiar esta sequência:
 5. Abrir o pipeline verde no GitHub.
 6. Mostrar o histórico de commits e os selos Verified.
 
-Deixar uma sexta história e os cenários das quatro histórias com recusa
-preparados para perguntas. A validação do Compose é feita à parte.
+Deixar a US8, escolhida como história extra, e os cenários das quatro histórias
+com recusa preparados para perguntas. A validação do Compose é feita à parte.
 
 ## Desenvolvimento com uv e PostgreSQL
 
