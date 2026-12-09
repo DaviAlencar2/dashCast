@@ -38,8 +38,10 @@ Os comandos e limites estão no [README](../README.md#validação-integrada-mais
 O histórico da `main` contém código e testes dos dois integrantes. Dos 49
 commits consultados no GitHub, 48 estavam verificados; o primeiro, `233b20a`,
 permanece sem assinatura. O PR #2 e os PRs das dez histórias foram integrados.
-Estas evidências não antecipam o CI do próximo commit nem as confirmações do
-Classroom, da máquina do colega ou da apresentação.
+Estas evidências não antecipam o CI do próximo commit nem as confirmações da
+máquina do colega ou da apresentação. Em 09/12, o integrante informou que o
+professor não recusou a proposta e determinou considerar resolvidas as
+pendências relacionadas à sua aprovação. Essa resolução é declaratória.
 
 ## 1. Critérios eliminatórios (§12)
 
@@ -58,15 +60,15 @@ Todos devem estar atendidos no momento da apresentação, independentemente dos 
 
 **Situação inicial:** Atendido: 5 | Pendente: 2 | A verificar: 2.
 
-- [ ] **[A verificar]** Confirmar aprovação registrada da proposta até 16/11/2026, no documento submetido ao Classroom.
+- [x] **[Atendido]** Aprovação da proposta considerada resolvida pelo integrante em 09/12/2026, com base na ausência de recusa do professor e no link informado da proposta submetida.
 - [x] **[Atendido]** Definir o sistema DashCast e os papéis Espectador, Moderador e Streamer.
 - [x] **[Atendido]** Definir dez histórias de usuário.
 - [x] **[Atendido]** Garantir pelo menos duas histórias por papel (Espectador: 4; Moderador: 3; Streamer: 3).
 - [x] **[Atendido]** Incluir pelo menos três histórias com critérios de recusa (a proposta tem quatro: US1, US2, US5 e US8).
-- [ ] **[Parcial]** A proposta versionada contém nome, finalidade, papéis, nomes completos, usuários GitHub e link do repositório; falta confirmar o acesso do professor à versão submetida.
+- [x] **[Atendido]** Proposta com nome, finalidade, papéis, nomes completos, usuários GitHub e link do repositório; referência da versão submetida incluída no README, com a pendência de apresentação ao professor considerada resolvida pelo integrante.
 - [x] **[Atendido]** Identificar os usuários GitHub de todos os integrantes.
 - [x] **[Atendido]** Manter as dez histórias no formato papel, ação e objetivo, sem descrever funcionamento interno como história: proposta e `docs/historias-de-usuario.md` conferidos.
-- [ ] **[Parcial]** As dez histórias da proposta versionada possuem implementação e testes; falta confirmar a correspondência com o documento efetivamente aprovado no Classroom.
+- [x] **[Atendido]** As dez histórias da proposta versionada possuem implementação e testes; correspondência com a proposta considerada aprovada pelo grupo, conforme a resolução declarada em 09/12.
 
 ## 3. Implementação das histórias de usuário
 
@@ -393,7 +395,7 @@ Assinatura SSH é recomendada, não exclusiva: GPG e S/MIME também são aceitos
 - [x] **[Atendido]** Explicar como o pipeline valida mensagens de commit.
 - [ ] **[Pendente]** Informar estratégia do `pip-audit` e justificativa da escolha (§6.2).
 - [x] **[Atendido]** Informar percentual real e atualizado de cobertura, não apenas o valor de `fail_under`.
-- [ ] **[Parcial]** README referencia a proposta versionada; falta incluir o link do registro de aprovação no Classroom, ainda não fornecido.
+- [x] **[Atendido]** Incluir no README o link da proposta no Google Drive, informado pelo integrante em 09/12/2026, além da cópia versionada. Pendências de aprovação consideradas resolvidas conforme a declaração registrada na seção 2.
 - [x] **[Atendido]** Informar quais histórias foram implementadas: README lista as dez USs, sem histórias excluídas do escopo, e descreve o fluxo da US07.
 - [ ] **[Pendente]** Preencher as cinco histórias escolhidas para demonstração: tabela com cinco vagas `A definir` preparada no README; seleção reservada ao grupo.
 - [ ] **[Parcial]** Subida e carga de demonstração conferidas em clone limpo local; falta revisar os demais passos de desenvolvimento e o roteiro visual completo nessa cópia.
@@ -412,9 +414,9 @@ Observação adicional da devolutiva: substituir `Add your description here` no 
 - [x] **[Atendido]** Criar diretório `docs/` e versionar planos e specs usados: planos das US08/US10, US05/US06/US09 e US04/US07, além das specs das dez histórias.
 - [ ] **[Condicional]** Incluir em `docs/` quebras de tarefas e documentos de arquitetura gerados por IA, quando utilizados.
 - [x] **[Atendido]** Manter `PROMPTS.md`, ampliado com os registros das implementações e ajustes posteriores à devolutiva.
-- [x] **[Atendido]** `PROMPTS.md` inclui os registros das implementações e desta revisão documental, avaliada como `aceito como veio` pelo integrante.
+- [x] **[Atendido]** `PROMPTS.md` inclui as implementações, a revisão documental de 08/12 e a inclusão do link e resolução da aprovação em 09/12, com avaliações registradas.
 - [x] **[Atendido]** Registrar data, integrante, assunto, prompt e resultado nas entradas atuais.
-- [x] **[Atendido]** Registrar a avaliação real nas entradas: revisão documental aceita como veio, assim como os aceites e ajustes já registrados nas entregas anteriores.
+- [x] **[Atendido]** Registrar a avaliação real nas entradas: revisão documental de 08/12 e atualização da proposta em 09/12 aceitas como vieram pelo integrante.
 - [x] **[Atendido]** Não incluir credenciais nos arquivos de IA, conforme avaliação de 04/12.
 - [ ] **[A verificar]** Revalidar ausência de chaves de API, tokens e senhas reais nos artefatos de IA; usar valores de exemplo no `.env.example` quando necessário.
 - [ ] **[Pendente]** Garantir que cada integrante saiba explicar qualquer parte do código produzido com auxílio de IA.
@@ -465,7 +467,7 @@ Observação adicional da devolutiva (p. 7): há uma `SECRET_KEY` fixa `django-i
 
 Executar esta seção após concluir as funcionalidades, e não usar os resultados do esqueleto inicial como evidência final.
 
-- [ ] **[A verificar]** Todas as dez histórias funcionam e correspondem à proposta aprovada.
+- [x] **[Atendido]** As dez histórias possuem implementação e testes conforme a proposta versionada, considerada aprovada pelo grupo; a conferência visual final permanece na preparação da apresentação.
 - [x] **[Atendido]** As quatro histórias com recusa possuem regras e testes de sucesso e recusa.
 - [x] **[Atendido]** As permissões dos três papéis funcionam e estão testadas.
 - [x] **[Atendido]** Dependências travadas e migrations versionadas e atualizadas em `dc89c69`.
@@ -475,8 +477,8 @@ Executar esta seção após concluir as funcionalidades, e não usar os resultad
 - [x] **[Atendido]** Pre-commit passando em todos os arquivos na revalidação de `dc89c69`; repetir após as próximas alterações.
 - [x] **[Atendido]** Clone limpo local sobe via Compose com banco novo e sem `.env`, conforme os limites registrados acima.
 - [x] **[Atendido]** Dados iniciais carregam pelo comando documentado, sem duplicação em duas cargas.
-- [ ] **[Parcial]** README atualizado; faltam a escolha das cinco histórias, a justificativa do pip-audit e o link de aprovação no Classroom.
-- [x] **[Atendido]** Artefatos de IA, planos e specs presentes; registro de prompts atualizado e revisão documental aceita como veio para versionamento nesta entrega.
+- [ ] **[Parcial]** README atualizado com o link e a resolução declarada da aprovação da proposta; faltam a escolha das cinco histórias e a justificativa do pip-audit.
+- [x] **[Atendido]** Artefatos de IA, planos e specs presentes; atualização da proposta em 09/12 registrada nesta entrega com resultado `aceito como veio`.
 - [x] **[Atendido]** Histórico de contribuição real dos dois integrantes presente no `main`.
 - [ ] **[Parcial]** Assinaturas conferidas: 48/49 verificadas; falta tratar o commit `233b20a` com o professor.
 - [ ] **[Parcial]** Dez histórias e PR #2 integrados; após o commit local, os ajustes documentais desta revisão ainda precisam ser enviados ao remoto e validados no CI.
@@ -491,8 +493,10 @@ Executar esta seção após concluir as funcionalidades, e não usar os resultad
 
 As histórias e recusas foram extraídas da devolutiva. Na revalidação de 08/12,
 também foram consultados a proposta versionada em `docs/dashcast-especificacao.md`,
-o código, os testes, o README e o histórico da `main`. A consulta não comprova
-a aprovação no Classroom. Não foram adicionados requisitos como pagamento
+o código, os testes, o README e o histórico da `main`. A aprovação da proposta
+foi considerada resolvida por declaração do integrante em 09/12, baseada na
+ausência de recusa do professor; não houve confirmação independente pela
+ferramenta. Não foram adicionados requisitos como pagamento
 real de super chat, streaming de vídeo, WebSockets obrigatórios, deploy público
 ou arquitetura específica. Os subitens técnicos são decomposições para permitir
 acompanhamento, não novas exigências formais do professor. As evidências atuais

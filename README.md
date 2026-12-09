@@ -14,10 +14,11 @@ O projeto usa Python e Django, com ambiente e dependências gerenciados por
 | Davi Leite Alencar Bezerra | [DaviAlencar2](https://github.com/DaviAlencar2) |
 | Arthur Felipe Araujo da Silva | [araujofs](https://github.com/araujofs) |
 
-A [proposta do DashCast](docs/dashcast-especificacao.md) está versionada no
-repositório, com os papéis e as dez histórias. O grupo ainda precisa confirmar
-o registro de aprovação no Classroom e o acesso do professor ao documento
-submetido. O link desse registro deve ser incluído quando estiver disponível.
+A [proposta do DashCast no Google Drive](https://drive.google.com/file/d/1JvApZ6UtethuOhtzsqqVX2DUggUy4bk7/view)
+é a referência da proposta submetida. O grupo a considera aprovada, conforme
+declaração do integrante em 09/12/2026 de que não houve recusa do professor.
+A [cópia versionada](docs/dashcast-especificacao.md) contém os papéis e as dez
+histórias.
 
 ## Histórias implementadas
 

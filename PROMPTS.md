@@ -532,3 +532,22 @@ pip-audit, escolha das cinco histórias e confirmações externas permanecem
 pendentes, sem presumir conclusão.
 
 Resultado: aceito como veio.
+
+## 2026-12-09 — Arthur Araujo — link e aprovação da proposta
+
+Prompt:
+> https://drive.google.com/file/d/1JvApZ6UtethuOhtzsqqVX2DUggUy4bk7/view
+>
+> o professor nao negou, entao creio que a proposta pode ser considerada  aprovada sim, caso haja algum pendencia ainda relacionada a isso, bote como resolvido e bote os prompts gerados agora como aceitos como vieram
+
+Contexto: link fornecido em resposta à indicação de que faltava no README
+uma referência à proposta submetida no Classroom.
+
+Entrega: link incluído no README e pendências correspondentes ajustadas no
+checklist e em `docs/PENDENCIAS.md`. A ferramenta de navegação não conseguiu
+abrir o arquivo. Após o esclarecimento do integrante sobre a ausência de
+recusa do professor, a proposta passou a ser considerada aprovada pelo grupo
+e as pendências relacionadas foram marcadas como resolvidas, com essa base
+declaratória identificada na documentação.
+
+Resultado: aceito como veio.
